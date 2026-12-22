@@ -8,7 +8,9 @@ The screenshots show the app’s Chinese interface. Chinese menu labels are incl
 
 Download the DMG from [Releases](https://github.com/meteordu/bubuddy/releases/latest), open it, and drag bubuddy into Applications. You’ll need an Apple silicon Mac (M series) on macOS 13 or later. The app is locally signed and Apple notarization is pending. If macOS flags the developer, check where you downloaded the file before following the system prompt.
 
-To check an update, download the DMG and `RELEASE.json` from the same release. In About (关于), open Check Update Package (核对更新包) and select both files. The app compares versions and checks the file size and SHA-256 on your Mac. Once you’ve checked the source, quit the old copy and replace it manually.
+In About (关于), click Check for Updates (检查更新). Choose Download Now (立即下载) to open the DMG in your browser, or Later (稍后) to cancel. Compare the output of `shasum -a 256` followed by the downloaded file’s path with the checksum on the release page. Quit the old version and replace it in Applications. Nothing installs automatically.
+
+The last page of the welcome guide lets you open API Settings (打开 API 设置) or Set up Companion (设置陪伴). Both are optional.
 
 ## Rewrite a first draft
 
@@ -17,7 +19,10 @@ To check an update, download the DMG and `RELEASE.json` from the same release. I
 3. Back in AI Writing, click Start Writing (开始润色) and paste in a draft. The everyday rewrite (日常润色) and standard level (标准润色) are good starting points.
 4. Compare the result with the original. You can keep individual edits or click Copy This Result (复制此结果).
 
-<img src="./images/polish.png" width="720" alt="The writing panel, with the draft field above the rewrite mode and editing strength controls.">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./images/polish-dark.png">
+  <img src="./images/polish.png" width="720" alt="AI writing panel">
+</picture>
 
 Everyday rewrites, shorter rewrites, translation, and prompt editing each have their own editing strength. For translation, pick the output language. For prompt editing, you can supply context for the current task under Additional Instructions (补充要求).
 
@@ -37,15 +42,24 @@ To keep a product name or term as written, open Start Writing (开始润色) →
 
 ## Desktop pet
 
+In Companion (陪伴), choose Weekday (工作日) or Weekend (周末). Click Edit (编辑) beside a time slot to choose what your pet does.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./images/companion-dark.png">
+  <img src="./images/companion.png" width="720" alt="Weekday schedule">
+</picture>
+
 You can skip model setup if you just want the pet. In Desktop Pet (桌宠), adjust its size, opacity, keyboard and mouse reactions, and sound. If its schedule, outfit, and input reactions are all off, the pet hides. You can reopen settings from the menu bar.
 
 Go to Desktop Pet (桌宠) → Wardrobe (衣橱) → Add Companion Reactions (新增陪伴表情). Pick a scene, click Add Reaction (新增表情), and choose a PNG or GIF up to 16 MB. This adds the image to the library and uses it for that scene. You can also pick an image you’ve already added.
 
 ## Rewrite history
 
-Automatic saving is off by default. Enable it in Rewrite History (润色历史) if you want to keep drafts and results. The history page displays the actual database path. The default is:
+Automatic saving is off by default. Enable it in Rewrite History (润色历史) if you want to keep drafts and results. Each line of the local JSONL file contains a draft, the result and metadata in plain text. The history page shows the file location, normally
 
-`~/Library/Application Support/bubu-pet/polish-saved.sqlite3`
+`~/Library/Application Support/bubu-pet/polish-saved.jsonl`
+
+On upgrade, bubuddy imports existing history once. Old SQLite and JSON files remain as backups. Clearing history affects the current JSONL file only. Keep all copies private.
 
 Press Shift-Command-G in Finder and paste the parent directory to find the file. Turning off automatic saving keeps existing entries. You can delete one entry or clear the entire history. Clearing the history also removes entries outside the current search.
 
@@ -57,4 +71,4 @@ A longer draft may take several requests. If you stop, a request that’s alread
 
 ## Feedback
 
-Copy the app version from About (关于) and include your macOS version and the steps to reproduce the issue. A made-up example is enough. [Report an issue](https://github.com/meteordu/bubuddy/issues)
+Look up the app version in About (关于) and include your macOS version and the steps to reproduce the issue. A made-up example is enough. [Report an issue](https://github.com/meteordu/bubuddy/issues)

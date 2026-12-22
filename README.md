@@ -11,39 +11,53 @@ Apple 芯片 Mac · macOS 13 或更新版本
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./images/welcome-dark.png">
-  <img src="./images/welcome-light.png" width="840" alt="bubuddy 欢迎页，展示选中文字、润色预览和布布">
+  <img src="./images/welcome-light.png" width="680" alt="bubuddy 欢迎页，展示选中文字、润色预览和布布">
 </picture>
 </div>
 
 ## AI 润色
 
-想回一条工作消息，可以先按平时说话的方式写。比如「那个，方案我尽量周五前发你，报价还得等供应商确认」，润色后可以写成「方案我会尽量在周五前发给你。报价还要等供应商确认。」周五是方案的时间，报价还没定。
+> 原文　那个，方案我尽量周五前发你，报价还得等供应商确认。
+>
+> 润色　方案我会尽量在周五前发给你。报价还需等供应商确认。
 
-- 在其他 App 里选中文字，按自定义快捷键。也可以把草稿粘到润色面板里。
-- 常用方式有日常润色、精简压缩、翻译和提示词优化。每种方式可以单独设定改写力度和提示词。
-- bubuddy 会核对识别出的数字、日期和限制条件。写回前若无法确认目标输入框，请按提示手动采用。
+在其他 App 里选中文字，按快捷键就能润色。也可以把草稿粘进面板，只修错别字，或把一整段话写得更清楚。要缩短消息、翻译或整理提示词，直接切换润色方式。
 
-<img src="./images/polish.png" width="760" alt="AI 润色面板，显示原文、润色方式和修改力度">
+bubuddy 会核对识别出的数字、日期和限制条件。如果无法确认写回位置，可以检查结果后手动粘贴。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./images/polish-dark.png">
+  <img src="./images/polish.png" width="720" alt="AI 润色面板与修改力度">
+</picture>
 
 ## 桌宠陪伴
 
-布布会跟着键盘和鼠标动作做出反应。你可以调大小和透明度，换造型，给不同日程场景配表情。在「桌宠 → 衣橱」里就能添加自己的 PNG 或 GIF。只想用桌宠的话，跳过模型配置即可。
+上午陪你工作，中午换成吃饭的表情，周末另排一张时间表。在「陪伴」里选一个预设，就能按时段调整布布的动作。
 
-## 新手引导
+布布也会跟着你敲键盘、点鼠标。在「桌宠」里可以调整大小和透明度，去衣橱换造型，或添加自己的 PNG、GIF。只用桌宠，无需配置模型。
 
-1. 从 Releases 下载 DMG，把 bubuddy 拖进「应用程序」。
-2. 点「开始使用」。需要跨 App 快捷润色时，按引导开启输入监控和辅助功能。
-3. 点「试着润色」看一条离线示例。这一步无需 API Key。
-4. 要润色自己的文字，到「API 设置」连接云端服务商或本机 Ollama。随后打开「开始润色」试一段自己的草稿。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./images/companion-dark.png">
+  <img src="./images/companion.png" width="720" alt="桌宠陪伴的工作日日程">
+</picture>
 
-以后可以在「关于」重新打开引导。安装包采用本地签名，尚未通过 Apple 公证。
+## 安装与新手引导
 
-<img src="./images/onboarding-demo.png" width="760" alt="新手引导里的离线示例和试着润色按钮">
+1. [下载 DMG](https://github.com/meteordu/bubuddy/releases/latest)，打开后把 bubuddy 拖进「应用程序」。安装包使用本地签名，尚未通过 Apple 公证。
+2. 首次打开点「开始使用」。可以先跳过权限，到示例页点「试着润色」，离线看看效果。
+3. 最后一步，点「设置陪伴」安排布布的一天，或点「打开 API 设置」接入云端模型或本机 Ollama。云端请求可能收费。
 
-## 数据和反馈
+以后在「关于」里可以重看引导、检查更新。[查看详细步骤](./使用说明.md)
 
-使用云端模型时，发起润色会把正文和附加要求发送给你选的服务商。历史自动保存默认关闭，开启后，原文和结果留在本机。数据库位置可在「润色历史」里查看。[数据与操作说明](./使用说明.md#润色历史)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./images/onboarding-demo-dark.png">
+  <img src="./images/onboarding-demo.png" width="720" alt="新手引导中的离线润色示例">
+</picture>
 
-遇到问题时，可以在应用的「关于」里复制版本号。提供 macOS 版本、复现步骤和一段虚构示例即可。[提交反馈](https://github.com/meteordu/bubuddy/issues)
+## 数据与反馈
 
-这个仓库发布安装包和文档。核心源码保持私有。[版本记录](https://github.com/meteordu/bubuddy/releases) · [第三方许可](./licenses/)
+使用云端模型润色时，正文和补充要求会发给你选的服务商。历史自动保存默认关闭，开启后每条原文和结果会写入本机的 [JSONL 文件](./使用说明.md#润色历史)。
+
+[提交反馈](https://github.com/meteordu/bubuddy/issues/new)时，请附上「关于」里的版本号、macOS 版本和复现步骤。用虚构的例子就好，请勿贴出私人消息或密钥。
+
+本仓库提供安装包和文档，核心源码暂不公开。[版本记录](https://github.com/meteordu/bubuddy/releases) · [第三方许可](./licenses/)
