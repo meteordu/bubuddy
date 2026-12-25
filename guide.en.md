@@ -8,7 +8,7 @@ The screenshots show the app’s Chinese interface. Chinese menu labels are incl
 
 Download the DMG from [Releases](https://github.com/meteordu/bubuddy/releases/latest), open it, and drag bubuddy into Applications. You’ll need an Apple silicon Mac (M series) on macOS 13 or later. The app is locally signed and Apple notarization is pending. If macOS flags the developer, check where you downloaded the file before following the system prompt.
 
-In About (关于), click Check for Updates (检查更新). Choose Download Now (立即下载) to open the DMG in your browser, or Later (稍后) to cancel. Compare the output of `shasum -a 256` followed by the downloaded file’s path with the checksum on the release page. Quit the old version and replace it in Applications. Nothing installs automatically.
+Starting with 0.2.100, open About and click Check for Updates. When an update is available, choose Download and Update. bubuddy shows progress, verifies the signature, installs the update, and prompts you to reopen the app. If you have 0.2.99 or earlier, install the new DMG manually once.
 
 The last page of the welcome guide lets you open API Settings (打开 API 设置) or Set up Companion (设置陪伴). Both are optional.
 
