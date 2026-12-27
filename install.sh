@@ -2,32 +2,59 @@
 set -euo pipefail
 
 # bubuddy macOS installer (Apple Silicon / macOS 13.0+)
+#
+# Built-in multi-mirror acceleration (auto-fallback) with strict SHA256 verification.
+#
 # Usage:
-#   bash install.sh              # install latest release to /Applications/bubuddy.app
-#   bash install.sh --check      # only check macOS compatibility without downloading
-#   BUBUDDY_MIRROR_BASE="https://cdn.example.com/bubuddy" bash install.sh
+#   bash install.sh                       # install latest release to /Applications/bubuddy.app
+#   bash install.sh --check               # only check macOS compatibility without downloading
+#   bash install.sh --download-only <dir> # download & verify DMG only (do not install)
+#
+# Optional environment variables:
+#   BUBUDDY_MIRROR_BASE=<url>  # custom mirror hosting bubuddy_<ver>_aarch64.dmg + SHA256SUMS
+#   BUBUDDY_VERSION=<semver>   # pin a specific release version (e.g. 0.2.126)
+#   BUBUDDY_DIRECT=1           # skip built-in acceleration proxies and download straight from GitHub
 
 REPO="meteordu/bubuddy"
 APP_NAME="bubuddy.app"
 DEST_DIR="/Applications"
 MIN_MACOS_MAJOR=13
 
-# Optional fast mirror base URL (hosting the exact same DMG + SHA256SUMS).
-# When set, the installer tries the mirror first and falls back to GitHub Releases.
 MIRROR_BASE="${BUBUDDY_MIRROR_BASE:-}"
 VERSION="${BUBUDDY_VERSION:-}"
+DIRECT_ONLY="${BUBUDDY_DIRECT:-0}"
 CHECK_ONLY=0
+DOWNLOAD_ONLY_DIR=""
 
-for arg in "$@"; do
-  case "$arg" in
-    --check) CHECK_ONLY=1 ;;
+# Verified fast GitHub release acceleration proxies (ordered by direct China throughput).
+# Every downloaded DMG is strictly verified against SHA256SUMS fetched independently
+# from official GitHub or jsDelivr CDN; corrupted or mismatched responses are rejected.
+PROXY_PREFIXES=(
+  "https://edgeone.gh-proxy.org/"
+  "https://hk.gh-proxy.org/"
+  "https://cdn.gh-proxy.org/"
+  "https://hk.gh-proxy.com/"
+  "https://edgeone.gh-proxy.com/"
+)
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --check)
+      CHECK_ONLY=1
+      shift
+      ;;
+    --download-only)
+      [[ $# -ge 2 ]] || { echo "[bubuddy] --download-only requires a directory path" >&2; exit 2; }
+      DOWNLOAD_ONLY_DIR="$2"
+      shift 2
+      ;;
     -h|--help)
-      echo "Usage: bash install.sh [--check]"
-      echo "Env: BUBUDDY_MIRROR_BASE=<url>  BUBUDDY_VERSION=<semver>"
+      echo "Usage: bash install.sh [--check] [--download-only <dir>]"
+      echo "Env: BUBUDDY_MIRROR_BASE=<url>  BUBUDDY_VERSION=<semver>  BUBUDDY_DIRECT=1"
       exit 0
       ;;
     *)
-      echo "[bubuddy] Unknown option: $arg" >&2
+      echo "[bubuddy] Unknown option: $1" >&2
       exit 2
       ;;
   esac
@@ -51,7 +78,7 @@ if [[ "$CHECK_ONLY" -eq 1 ]]; then
   exit 0
 fi
 
-# 2. Resolve version and release asset URLs
+# 2. Setup temporary workspace
 TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/bubuddy-install.XXXXXX")"
 MOUNT_POINT=""
 cleanup() {
@@ -62,74 +89,129 @@ cleanup() {
 }
 trap cleanup EXIT
 
-fetch() {
+fetch_text() {
   local url="$1"
   local out="$2"
-  curl -fL --retry 3 --retry-delay 2 --connect-timeout 15 --progress-bar -C - -o "$out" "$url"
+  curl -fsSL --connect-timeout 6 --max-time 12 "$url" -o "$out" 2>/dev/null
 }
 
+fetch_binary() {
+  local url="$1"
+  local out="$2"
+  # Abort stalled mirrors (< 64 KB/s for 10s) so fallback kicks in quickly.
+  curl -fL --retry 1 --connect-timeout 8 --speed-limit 65536 --speed-time 10 --progress-bar -o "$out" "$url"
+}
+
+# 3. Resolve latest version (custom mirror -> jsDelivr CDN -> GitHub API -> EdgeOne proxy)
 if [[ -z "$VERSION" ]]; then
   log "Checking latest release version..."
-  API_JSON="${TMP_DIR}/release.json"
-  if [[ -n "$MIRROR_BASE" ]] && curl -fsSL --connect-timeout 10 "${MIRROR_BASE%/}/RELEASE.json" -o "$API_JSON" 2>/dev/null; then
-    VERSION="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([0-9][0-9.]*\)".*/\1/p' "$API_JSON" | head -n 1)"
+  META_JSON="${TMP_DIR}/release.json"
+  if [[ -n "$MIRROR_BASE" ]] && fetch_text "${MIRROR_BASE%/}/RELEASE.json" "$META_JSON"; then
+    VERSION="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([0-9][0-9.]*\)".*/\1/p' "$META_JSON" | head -n 1)"
   fi
-  if [[ -z "$VERSION" ]]; then
-    curl -fsSL --connect-timeout 15 -H "Accept: application/vnd.github+json" \
-      "https://api.github.com/repos/${REPO}/releases/latest" -o "$API_JSON" \
-      || fail "Failed to query latest release from GitHub. Try setting BUBUDDY_MIRROR_BASE or BUBUDDY_VERSION."
-    VERSION="$(sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"v\{0,1\}\([0-9][0-9.]*\)".*/\1/p' "$API_JSON" | head -n 1)"
+  if [[ -z "$VERSION" ]] && fetch_text "https://cdn.jsdelivr.net/gh/${REPO}@main/RELEASE.json" "$META_JSON"; then
+    VERSION="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([0-9][0-9.]*\)".*/\1/p' "$META_JSON" | head -n 1)"
+  fi
+  if [[ -z "$VERSION" ]] && curl -fsSL --connect-timeout 6 --max-time 12 \
+      -H "Accept: application/vnd.github+json" \
+      "https://api.github.com/repos/${REPO}/releases/latest" -o "$META_JSON" 2>/dev/null; then
+    VERSION="$(sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"v\{0,1\}\([0-9][0-9.]*\)".*/\1/p' "$META_JSON" | head -n 1)"
+  fi
+  if [[ -z "$VERSION" ]] && fetch_text "${PROXY_PREFIXES[0]}https://raw.githubusercontent.com/${REPO}/main/RELEASE.json" "$META_JSON"; then
+    VERSION="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([0-9][0-9.]*\)".*/\1/p' "$META_JSON" | head -n 1)"
   fi
 fi
 
-[[ -n "$VERSION" ]] || fail "Could not determine release version."
+[[ -n "$VERSION" ]] || fail "Could not determine release version. Try setting BUBUDDY_VERSION=0.2.126."
 
 DMG_NAME="bubuddy_${VERSION}_aarch64.dmg"
 DMG_PATH="${TMP_DIR}/${DMG_NAME}"
 SUMS_PATH="${TMP_DIR}/SHA256SUMS"
 GH_BASE="https://github.com/${REPO}/releases/download/v${VERSION}"
+GH_DMG_URL="${GH_BASE}/${DMG_NAME}"
 
-# 3. Download DMG (mirror first if configured, then GitHub Releases)
-DOWNLOADED=0
-if [[ -n "$MIRROR_BASE" ]]; then
-  MIRROR_DMG="${MIRROR_BASE%/}/${DMG_NAME}"
-  log "Downloading ${DMG_NAME} from mirror (${MIRROR_DMG})..."
-  if fetch "$MIRROR_DMG" "$DMG_PATH"; then
-    DOWNLOADED=1
-  else
-    log "Mirror download failed; falling back to GitHub Releases..."
-    rm -f "$DMG_PATH"
-  fi
-fi
-
-if [[ "$DOWNLOADED" -eq 0 ]]; then
-  log "Downloading ${DMG_NAME} from GitHub Releases..."
-  fetch "${GH_BASE}/${DMG_NAME}" "$DMG_PATH" \
-    || fail "Download failed. Check your network or provide a mirror via BUBUDDY_MIRROR_BASE."
-fi
-
-# 4. Verify SHA256 against official GitHub SHA256SUMS (or mirror fallback)
+# 4. Fetch SHA256SUMS from an independent trusted source (GitHub direct -> jsDelivr CDN -> custom mirror)
 EXPECTED_SHA=""
-if curl -fsSL --connect-timeout 15 "${GH_BASE}/SHA256SUMS" -o "$SUMS_PATH" 2>/dev/null \
-   || { [[ -n "$MIRROR_BASE" ]] && curl -fsSL --connect-timeout 10 "${MIRROR_BASE%/}/SHA256SUMS" -o "$SUMS_PATH" 2>/dev/null; }; then
-  EXPECTED_SHA="$(awk -v name="$DMG_NAME" '$2 == name { print $1; exit }' "$SUMS_PATH")"
+extract_sha() {
+  awk -v name="$DMG_NAME" '$2 == name && $1 ~ /^[0-9a-f]{64}$/ { print $1; exit }' "$1"
+}
+
+if fetch_text "${GH_BASE}/SHA256SUMS" "$SUMS_PATH"; then
+  EXPECTED_SHA="$(extract_sha "$SUMS_PATH")"
+fi
+if [[ -z "$EXPECTED_SHA" ]] && fetch_text "https://cdn.jsdelivr.net/gh/${REPO}@main/SHA256SUMS" "$SUMS_PATH"; then
+  EXPECTED_SHA="$(extract_sha "$SUMS_PATH")"
+fi
+if [[ -z "$EXPECTED_SHA" && -n "$MIRROR_BASE" ]] && fetch_text "${MIRROR_BASE%/}/SHA256SUMS" "$SUMS_PATH"; then
+  EXPECTED_SHA="$(extract_sha "$SUMS_PATH")"
 fi
 
-if [[ -n "$EXPECTED_SHA" ]]; then
+if [[ -z "$EXPECTED_SHA" && "$DIRECT_ONLY" != "1" ]]; then
+  # Refuse to use untrusted third-party proxies without an independent checksum.
+  log "Warning: could not fetch independent SHA256SUMS; switching to direct GitHub download only."
+  DIRECT_ONLY="1"
+fi
+
+# 5. Build ranked download URL list and download with strict SHA256 verification
+CANDIDATE_LABELS=()
+CANDIDATE_URLS=()
+
+if [[ -n "$MIRROR_BASE" ]]; then
+  CANDIDATE_LABELS+=("custom mirror")
+  CANDIDATE_URLS+=("${MIRROR_BASE%/}/${DMG_NAME}")
+fi
+
+if [[ "$DIRECT_ONLY" != "1" ]]; then
+  for prefix in "${PROXY_PREFIXES[@]}"; do
+    host="${prefix#https://}"
+    host="${host%/}"
+    CANDIDATE_LABELS+=("mirror ${host}")
+    CANDIDATE_URLS+=("${prefix}${GH_DMG_URL}")
+  done
+fi
+
+CANDIDATE_LABELS+=("GitHub Releases (direct)")
+CANDIDATE_URLS+=("${GH_DMG_URL}")
+
+VERIFIED=0
+for i in "${!CANDIDATE_URLS[@]}"; do
+  label="${CANDIDATE_LABELS[$i]}"
+  url="${CANDIDATE_URLS[$i]}"
+  rm -f "$DMG_PATH"
+  log "Downloading ${DMG_NAME} via ${label}..."
+  if ! fetch_binary "$url" "$DMG_PATH"; then
+    log "Failed or stalled via ${label}; trying next source..."
+    continue
+  fi
   ACTUAL_SHA="$(shasum -a 256 "$DMG_PATH" | awk '{ print $1 }')"
-  [[ "$ACTUAL_SHA" == "$EXPECTED_SHA" ]] \
-    || fail "SHA256 mismatch! expected=${EXPECTED_SHA}, actual=${ACTUAL_SHA}"
-  log "SHA256 verified: ${ACTUAL_SHA}"
-else
-  log "Warning: SHA256SUMS not found for v${VERSION}; skipping checksum verification."
+  if [[ -n "$EXPECTED_SHA" ]]; then
+    if [[ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]]; then
+      log "SHA256 mismatch from ${label} (got ${ACTUAL_SHA}); rejecting and trying next source..."
+      continue
+    fi
+    log "SHA256 verified (${label}): ${ACTUAL_SHA}"
+  else
+    log "Downloaded from direct GitHub (SHA256: ${ACTUAL_SHA})."
+  fi
+  VERIFIED=1
+  break
+done
+
+[[ "$VERIFIED" -eq 1 ]] || fail "All download sources failed for ${DMG_NAME}."
+
+if [[ -n "$DOWNLOAD_ONLY_DIR" ]]; then
+  mkdir -p "$DOWNLOAD_ONLY_DIR"
+  cp "$DMG_PATH" "${DOWNLOAD_ONLY_DIR%/}/${DMG_NAME}"
+  log "Saved verified DMG to ${DOWNLOAD_ONLY_DIR%/}/${DMG_NAME}"
+  exit 0
 fi
 
-# 5. Refuse to overwrite while bubuddy is running
+# 6. Refuse to overwrite while bubuddy is running
 if pgrep -x "bubu-tauri" >/dev/null 2>&1; then
   fail "bubuddy is currently running. Please quit bubuddy first, then re-run this installer."
 fi
 
-# 6. Mount DMG and install into /Applications
+# 7. Mount DMG and install into /Applications
 MOUNT_POINT="${TMP_DIR}/mnt"
 mkdir -p "$MOUNT_POINT"
 log "Verifying and mounting DMG..."

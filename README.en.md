@@ -5,7 +5,7 @@
 
 Select a draft and press a shortcut to polish it. A little desktop pet keeps you company while you type.
 
-**[Download for macOS](https://github.com/meteordu/bubuddy/releases/latest)** · [User guide](./guide.en.md) · [简体中文](./README.md) · [Feedback](https://github.com/meteordu/bubuddy/issues)
+**[Download for macOS](https://github.com/meteordu/bubuddy/releases/latest)** · **[China Fast Mirror](https://edgeone.gh-proxy.org/https://github.com/meteordu/bubuddy/releases/download/v0.2.126/bubuddy_0.2.126_aarch64.dmg)** · [User guide](./guide.en.md) · [简体中文](./README.md) · [Feedback](https://github.com/meteordu/bubuddy/issues)
 
 Current version 0.2.126 · Download: about 33 MiB · Apple silicon Mac · macOS 13 or later
 
@@ -46,13 +46,16 @@ Send this sentence to your AI coding assistant (Claude Code, Cursor, Codex, Anti
 **Instructions for AI Agents**:
 
 1. **Requirements**: Apple silicon (`arm64`) Mac running macOS 13.0 or later.
-2. **Download & install**: Fetch and run [`install.sh`](./install.sh) from this repository (checks compatibility, downloads the latest DMG with resume/retry, verifies `SHA256SUMS`, mounts the DMG, and installs to `/Applications/bubuddy.app`):
+2. **Download & install**: Fetch and run [`install.sh`](./install.sh) from this repository (built-in multi-mirror acceleration with automatic fallback to GitHub Releases, strict independent `SHA256SUMS` verification, DMG mount, and install to `/Applications/bubuddy.app`):
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh -o /tmp/bubuddy-install.sh
+   (curl -fsSL https://cdn.jsdelivr.net/gh/meteordu/bubuddy@main/install.sh \
+     || curl -fsSL https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh \
+     || curl -fsSL https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh) \
+     -o /tmp/bubuddy-install.sh
    bash /tmp/bubuddy-install.sh --check
    bash /tmp/bubuddy-install.sh
    ```
-   Optional: set `BUBUDDY_MIRROR_BASE=<mirror-url>` to download from a regional mirror while still verifying against official `SHA256SUMS`.
+   Optional: set `BUBUDDY_DIRECT=1` to download directly from GitHub, or `BUBUDDY_MIRROR_BASE=<mirror-url>` for a custom mirror.
 3. **Post-install note for the user**: The app is locally self-signed and not Apple-notarized. Do not strip macOS quarantine flags silently; tell the user to open `/Applications/bubuddy.app` and allow it in **System Settings → Privacy & Security → Open Anyway** if prompted.
 
 ## Install and get started

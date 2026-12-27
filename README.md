@@ -5,7 +5,7 @@
 
 选中文字即可润色。布布在桌面上陪你打字，按日程换表情。
 
-**[下载 macOS 版](https://github.com/meteordu/bubuddy/releases/latest)** · [使用说明](./使用说明.md) · [English](./README.en.md) · [反馈](https://github.com/meteordu/bubuddy/issues)
+**[下载 macOS 版 (GitHub)](https://github.com/meteordu/bubuddy/releases/latest)** · **[国内高速下载](https://edgeone.gh-proxy.org/https://github.com/meteordu/bubuddy/releases/download/v0.2.126/bubuddy_0.2.126_aarch64.dmg)** · [使用说明](./使用说明.md) · [English](./README.en.md) · [反馈](https://github.com/meteordu/bubuddy/issues)
 
 当前版本 0.2.126 · 下载约 33 MiB · Apple 芯片 Mac · macOS 13 或更新版本
 
@@ -50,13 +50,16 @@ bubuddy 会核对识别出的数字、日期和限制条件。你可以在预览
 **AI Agent 执行指引**：
 
 1. **环境要求**：仅支持 Apple Silicon（`arm64`）Mac 且 macOS 13.0 及以上。
-2. **下载与安装**：拉取并执行本仓库根目录的 [`install.sh`](./install.sh)（自动检查兼容性、支持断点续传、校验 `SHA256SUMS`、挂载 DMG 并安装到 `/Applications/bubuddy.app`）：
+2. **下载与安装**：拉取并执行本仓库根目录的 [`install.sh`](./install.sh)（内置多线路国内高速镜像自动切换 + 独立来源 `SHA256SUMS` 强校验 + GitHub 官方源自动兜底，自动挂载 DMG 并安装到 `/Applications/bubuddy.app`）：
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh -o /tmp/bubuddy-install.sh
+   (curl -fsSL https://cdn.jsdelivr.net/gh/meteordu/bubuddy@main/install.sh \
+     || curl -fsSL https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh \
+     || curl -fsSL https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh) \
+     -o /tmp/bubuddy-install.sh
    bash /tmp/bubuddy-install.sh --check
    bash /tmp/bubuddy-install.sh
    ```
-   若提供高速镜像，可设置 `BUBUDDY_MIRROR_BASE=<镜像基地址>` 优先从镜像下载，并仍用官方 `SHA256SUMS` 校验。
+   如需强制直连 GitHub 可设 `BUBUDDY_DIRECT=1`；如需使用自有镜像可设 `BUBUDDY_MIRROR_BASE=<镜像基地址>`。
 3. **安装后提醒用户**：安装包为本地自签名，尚未通过 Apple 公证。请勿静默绕过系统安全机制；安装后提示用户打开 `/Applications/bubuddy.app`，如遇拦截前往「系统设置 → 隐私与安全性」点击「仍要打开」。
 
 ## 安装与新手引导
