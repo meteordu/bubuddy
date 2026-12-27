@@ -7,13 +7,13 @@
 
 **[下载 macOS 版](https://github.com/meteordu/bubuddy/releases/latest)** · [使用说明](./使用说明.md) · [English](./README.en.md) · [反馈](https://github.com/meteordu/bubuddy/issues)
 
-当前版本 0.2.122 · Apple 芯片 Mac · macOS 13 或更新版本
+当前版本 0.2.123 · Apple 芯片 Mac · macOS 13 或更新版本
 
 </div>
 
 ## 从右键菜单快速润色
 
-选中文字后，右键点击布布或菜单栏图标，点第一项即可按默认方式润色。展开「润色设置」，可以直接点选默认方式或调整力度，勾号标出当前选项。
+选中文字后，右键点击布布或菜单栏图标，点第一项即可按默认方式润色。打开「润色设置」，移到想用的方式上，再从展开的菜单选力度，一次保存方式与档位。勾号标出当前档位。
 
 ## 对照原文，采用满意的结果
 

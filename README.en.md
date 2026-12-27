@@ -7,13 +7,13 @@ Select a draft and press a shortcut to polish it. A little desktop pet keeps you
 
 **[Download for macOS](https://github.com/meteordu/bubuddy/releases/latest)** · [User guide](./guide.en.md) · [简体中文](./README.md) · [Feedback](https://github.com/meteordu/bubuddy/issues)
 
-Current version 0.2.122 · Apple silicon Mac · macOS 13 or later
+Current version 0.2.123 · Apple silicon Mac · macOS 13 or later
 
 </div>
 
 ## Rewrite from the right-click menu
 
-Select text, then right-click the pet or the menu bar icon. The first item runs your default rewrite. Open 润色设置 to select a mode or strength directly. Checkmarks show the current choices.
+Select text, then right-click the pet or the menu bar icon. The first item runs your default rewrite. Open 润色设置, move to a rewrite mode, and choose a strength from its submenu. This saves both choices together. A checkmark shows the current strength.
 
 ## Review changes before using the result
 

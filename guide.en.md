@@ -30,7 +30,7 @@ Everyday rewrites, shorter rewrites, translation, and prompt editing each have t
 
 Set a key combination or a modifier double-tap at the top of Custom Settings (自定义设置). Follow the in-app instructions to enable Input Monitoring and Accessibility. Select text in the app you’re writing in, then use your shortcut. You can also paste the draft into bubuddy’s own editor.
 
-You can also right-click the pet or the menu bar icon, then choose the first item, marked （默认）. Open 润色设置 to pick a default mode or adjust its strength in the same submenu. Checkmarks show the current choices.
+You can also right-click the pet or the menu bar icon, then choose the first item, marked （默认）. Open 润色设置, move to a rewrite mode, then choose its strength from the submenu. This saves the mode and strength together. A checkmark shows the current strength.
 
 If bubuddy can’t read the selection, try selecting the text again or enter it by hand. Bubuddy checks numbers, dates, and conditions it can identify. If it detects a change to protected text, it blocks the result. If it can’t verify the target field, follow the prompt to adopt the result by hand. If the app says that paste was sent or that replacement couldn’t be verified, check the original field before trying again.
 
