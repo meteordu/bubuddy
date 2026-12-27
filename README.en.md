@@ -7,7 +7,7 @@ Select a draft and press a shortcut to polish it. A little desktop pet keeps you
 
 **[Download for macOS](https://github.com/meteordu/bubuddy/releases/latest)** · [User guide](./guide.en.md) · [简体中文](./README.md) · [Feedback](https://github.com/meteordu/bubuddy/issues)
 
-Current version 0.2.124 · Download: about 97 MiB · Apple silicon Mac · macOS 13 or later
+Current version 0.2.125 · Download: about 97 MiB · Apple silicon Mac · macOS 13 or later
 
 </div>
 
@@ -43,7 +43,7 @@ Choose a weekday or weekend preset and set an activity for each time slot, from 
 2. Click Get Started (开始使用). Try a Rewrite runs the example with a built-in draft.
 3. Choose Set up Companion (设置陪伴) for the pet or API Settings (打开 API 设置) to connect a cloud provider or local Ollama.
 
-Already using bubuddy? Open About (关于) to check for updates or revisit the guide. The interface is in Chinese. [Step-by-step guide](./guide.en.md)
+If you have 0.2.124 or earlier, replace the app once using the DMG. In newer versions, About (关于) checks automatically and shows an update button when a release is available. [Step-by-step guide](./guide.en.md)
 
 ## Privacy and feedback
 

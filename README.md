@@ -7,7 +7,7 @@
 
 **[下载 macOS 版](https://github.com/meteordu/bubuddy/releases/latest)** · [使用说明](./使用说明.md) · [English](./README.en.md) · [反馈](https://github.com/meteordu/bubuddy/issues)
 
-当前版本 0.2.124 · 下载约 97 MiB · Apple 芯片 Mac · macOS 13 或更新版本
+当前版本 0.2.125 · 下载约 97 MiB · Apple 芯片 Mac · macOS 13 或更新版本
 
 </div>
 
@@ -47,7 +47,7 @@ bubuddy 会核对识别出的数字、日期和限制条件。你可以在预览
 2. 首次打开点「开始使用」。到示例页点「试着润色」，用内置草稿试一次。
 3. 最后一步，点「设置陪伴」安排布布的一天，或点「打开 API 设置」接入云端模型或本机 Ollama。
 
-已经安装 bubuddy？打开「关于 → 检查更新」即可安装新版。[查看详细步骤](./使用说明.md)
+从 0.2.124 或更早版本升级，请用 DMG 替换一次。新版会在「关于」自动检查，发现新版时显示「更新至」。[查看详细步骤](./使用说明.md)
 
 ## 数据与反馈
 
