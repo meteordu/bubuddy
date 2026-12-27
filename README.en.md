@@ -7,7 +7,7 @@ Select a draft and press a shortcut to polish it. A little desktop pet keeps you
 
 **[Download for macOS](https://github.com/meteordu/bubuddy/releases/latest)** · [User guide](./guide.en.md) · [简体中文](./README.md) · [Feedback](https://github.com/meteordu/bubuddy/issues)
 
-Current version 0.2.123 · Apple silicon Mac · macOS 13 or later
+Current version 0.2.124 · Apple silicon Mac · macOS 13 or later
 
 </div>
 
@@ -22,6 +22,8 @@ Select a rough draft in another app and press your shortcut, or paste it into th
 bubuddy checks the numbers, dates and conditions it recognizes. Review the result alongside the original and keep the edits you want.
 
 ## Desktop companion
+
+The installer includes the complete character library, 60 outfits, companion scenes, and keyboard sounds. Choose an outfit or schedule after installing.
 
 ### Watch it type with you
 

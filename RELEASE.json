@@ -1,13 +1,13 @@
 {
-  "version": "0.2.123",
+  "version": "0.2.124",
   "distribution": "installers-only-core-source-private",
   "macOS": {
-    "file": "bubuddy_0.2.123_aarch64.dmg",
+    "file": "bubuddy_0.2.124_aarch64.dmg",
     "minimumOS": "13.0",
     "architecture": "arm64",
     "signing": "local-self-signed-not-notarized",
-    "sha256": "1a3f4ad0c1d27497a4b94fd99eb4e2626d41fefdc47977b1a80dd816828ccbcb",
-    "bytes": 7058693,
+    "sha256": "cef905f452b519647405480638c73dd7b93fcc8312c412108add6ba7f1752bb5",
+    "bytes": 171948262,
     "nativeAcceptance": "pending"
   },
   "windows": {
@@ -15,6 +15,10 @@
     "targetOS": "Windows 10+",
     "architecture": "x64",
     "reason": "toolchain and native adapters incomplete"
+  },
+  "bundledAssets": {
+    "bytes": 165591133,
+    "files": 2009
   },
   "privacy": {
     "coreSourceIncluded": false,

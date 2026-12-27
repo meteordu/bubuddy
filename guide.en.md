@@ -44,6 +44,8 @@ To keep a product name or term as written, open Start Writing (开始润色) →
 
 ## Desktop pet
 
+The installer includes the character artwork, outfits, companion scenes, typing animation, and keyboard sounds. Open Companion (陪伴) to choose what to use.
+
 In Companion (陪伴), choose Weekday (工作日) or Weekend (周末). Click Edit (编辑) beside a time slot to choose what your pet does.
 
 <picture>
