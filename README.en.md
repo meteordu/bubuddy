@@ -5,9 +5,9 @@
 
 Select a draft and press a shortcut to polish it. A little desktop pet keeps you company while you type.
 
-**[Download for macOS](https://github.com/meteordu/bubuddy/releases/latest)** · **[China Fast Mirror](https://edgeone.gh-proxy.org/https://github.com/meteordu/bubuddy/releases/download/v0.2.126/bubuddy_0.2.126_aarch64.dmg)** · [User guide](./guide.en.md) · [简体中文](./README.md) · [Feedback](https://github.com/meteordu/bubuddy/issues)
+**[Download for macOS](https://github.com/meteordu/bubuddy/releases/latest)** · **[China Fast Mirror](https://edgeone.gh-proxy.org/https://github.com/meteordu/bubuddy/releases/download/v0.2.127/bubuddy_0.2.127_aarch64.dmg)** · [User guide](./guide.en.md) · [简体中文](./README.md) · [Feedback](https://github.com/meteordu/bubuddy/issues)
 
-Current version 0.2.126 · Download: about 33 MiB · Apple silicon Mac · macOS 13 or later
+Current version 0.2.127 · Download: about 33 MiB · Apple silicon Mac · macOS 13 or later
 
 </div>
 

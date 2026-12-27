@@ -1,8 +1,8 @@
 cask "bubuddy" do
   arch arm: "aarch64"
 
-  version "0.2.126"
-  sha256 "d70557e0f10f5af22fbff1b2950b3136783a029c829693a1ca38a5beeb179165"
+  version "0.2.127"
+  sha256 "b3651f7d0d9f5d27a41deac52d85ce233cbb8f4cf2d89ea3ee3cfe2f21b2d3cf"
 
   # Replace url with your domestic CDN / Cloudflare R2 mirror for faster downloads in China.
   url "https://github.com/meteordu/bubuddy/releases/download/v#{version}/bubuddy_#{version}_#{arch}.dmg"
