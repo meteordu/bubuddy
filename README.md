@@ -7,7 +7,7 @@
 
 **[下载 macOS 版](https://github.com/meteordu/bubuddy/releases/latest)** · [使用说明](./使用说明.md) · [English](./README.en.md) · [反馈](https://github.com/meteordu/bubuddy/issues)
 
-当前版本 0.2.125 · 下载约 97 MiB · Apple 芯片 Mac · macOS 13 或更新版本
+当前版本 0.2.126 · 下载约 33 MiB · Apple 芯片 Mac · macOS 13 或更新版本
 
 </div>
 
@@ -27,7 +27,7 @@ bubuddy 会核对识别出的数字、日期和限制条件。你可以在预览
 
 ## 桌宠陪伴
 
-安装包内置完整角色、60 套衣橱造型、陪伴场景和音效，安装后即可使用。图片经过无损压缩，重复素材共用存储，保留原有清晰度和动画。程序也合并了重复依赖，并精简了随包文件。
+安装包内置完整角色、60 套衣橱造型、陪伴场景和音效，安装后即可使用。内置素材采用高压缩率 WebP 编码并合并重复存储，安装包已从 97 MiB 精简至约 33 MiB，保留全部素材离线可用。
 
 ### 跟着你打字
 
@@ -40,6 +40,24 @@ bubuddy 会核对识别出的数字、日期和限制条件。你可以在预览
 ### 按日程切换表情
 
 上午陪你工作，中午换成吃饭的表情，周末另排一张时间表。在「陪伴」里选一个预设，再按时段调整布布的动作。
+
+## 让 AI Agent 帮我安装
+
+把下面这句话发给你的 AI 助手（Claude Code、Cursor、Codex、Antigravity 等）：
+
+> 帮我读取 `https://github.com/meteordu/bubuddy` 的 Agent 安装指引，检查我的 Mac 是否兼容，并帮我下载安装 bubuddy。
+
+**AI Agent 执行指引**：
+
+1. **环境要求**：仅支持 Apple Silicon（`arm64`）Mac 且 macOS 13.0 及以上。
+2. **下载与安装**：拉取并执行本仓库根目录的 [`install.sh`](./install.sh)（自动检查兼容性、支持断点续传、校验 `SHA256SUMS`、挂载 DMG 并安装到 `/Applications/bubuddy.app`）：
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh -o /tmp/bubuddy-install.sh
+   bash /tmp/bubuddy-install.sh --check
+   bash /tmp/bubuddy-install.sh
+   ```
+   若提供高速镜像，可设置 `BUBUDDY_MIRROR_BASE=<镜像基地址>` 优先从镜像下载，并仍用官方 `SHA256SUMS` 校验。
+3. **安装后提醒用户**：安装包为本地自签名，尚未通过 Apple 公证。请勿静默绕过系统安全机制；安装后提示用户打开 `/Applications/bubuddy.app`，如遇拦截前往「系统设置 → 隐私与安全性」点击「仍要打开」。
 
 ## 安装与新手引导
 

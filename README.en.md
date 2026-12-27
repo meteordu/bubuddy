@@ -7,7 +7,7 @@ Select a draft and press a shortcut to polish it. A little desktop pet keeps you
 
 **[Download for macOS](https://github.com/meteordu/bubuddy/releases/latest)** · [User guide](./guide.en.md) · [简体中文](./README.md) · [Feedback](https://github.com/meteordu/bubuddy/issues)
 
-Current version 0.2.125 · Download: about 97 MiB · Apple silicon Mac · macOS 13 or later
+Current version 0.2.126 · Download: about 33 MiB · Apple silicon Mac · macOS 13 or later
 
 </div>
 
@@ -23,7 +23,7 @@ bubuddy checks the numbers, dates and conditions it recognizes. Review the resul
 
 ## Desktop companion
 
-The installer includes the complete character library, 60 outfits, companion scenes, and keyboard sounds. Lossless image compression and shared storage for duplicates keep the download smaller while preserving every asset and animation. The app also shares network dependencies and ships only runtime files.
+The installer includes the complete character library, 60 outfits, companion scenes, and keyboard sounds. Compact WebP encoding and shared storage for duplicates shrink the DMG from 97 MiB to about 33 MiB while keeping every asset offline-ready.
 
 ### Watch it type with you
 
@@ -36,6 +36,24 @@ Open Companion (陪伴) → Reactions Library (表情库), then double-click an 
 ### Give it a schedule
 
 Choose a weekday or weekend preset and set an activity for each time slot, from work to lunch and breaks.
+
+## Install with an AI Agent
+
+Send this sentence to your AI coding assistant (Claude Code, Cursor, Codex, Antigravity, etc.):
+
+> Read the AI Agent install guide at `https://github.com/meteordu/bubuddy`, check if my Mac is compatible, and install bubuddy for me.
+
+**Instructions for AI Agents**:
+
+1. **Requirements**: Apple silicon (`arm64`) Mac running macOS 13.0 or later.
+2. **Download & install**: Fetch and run [`install.sh`](./install.sh) from this repository (checks compatibility, downloads the latest DMG with resume/retry, verifies `SHA256SUMS`, mounts the DMG, and installs to `/Applications/bubuddy.app`):
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh -o /tmp/bubuddy-install.sh
+   bash /tmp/bubuddy-install.sh --check
+   bash /tmp/bubuddy-install.sh
+   ```
+   Optional: set `BUBUDDY_MIRROR_BASE=<mirror-url>` to download from a regional mirror while still verifying against official `SHA256SUMS`.
+3. **Post-install note for the user**: The app is locally self-signed and not Apple-notarized. Do not strip macOS quarantine flags silently; tell the user to open `/Applications/bubuddy.app` and allow it in **System Settings → Privacy & Security → Open Anyway** if prompted.
 
 ## Install and get started
 
