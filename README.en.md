@@ -37,7 +37,27 @@ bubuddy checks the numbers, dates and conditions it recognizes. Review the resul
 
 ## Desktop companion
 
-Set a weekday schedule for work, lunch and breaks. Switch to a different one on weekends. Your pet can react to typing and mouse clicks, wear a different outfit, or use a PNG or GIF you add to the wardrobe. Open Companion to start using the pet.
+### Watch it type with you
+
+The pet reaches for the same key you press. In Desktop Pet (桌宠), adjust its size, keyboard direction, and key sounds.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./images/typing-poster.png">
+  <img src="./images/typing-demo.gif" width="650" alt="The pet moves its hands across the keyboard as individual keycaps light up">
+</picture>
+
+### Change its outfit
+
+Open Companion (陪伴) → Reactions Library (表情库), then double-click an outfit. Choose Add Reaction (新增表情) to import a PNG or GIF.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./images/wardrobe-poster.png">
+  <img src="./images/wardrobe-demo.gif" width="700" alt="Double-clicking an outfit switches the paper companion from a scarf to a blue beret">
+</picture>
+
+### Give it a schedule
+
+Choose a weekday or weekend preset and set an activity for each time slot, from work to lunch and breaks.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./images/companion-dark.png">

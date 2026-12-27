@@ -41,9 +41,27 @@ bubuddy 会核对识别出的数字、日期和限制条件。你可以在预览
 
 ## 桌宠陪伴
 
-上午陪你工作，中午换成吃饭的表情，周末另排一张时间表。在「陪伴」里选一个预设，就能按时段调整布布的动作。
+### 跟着你打字
 
-布布也会跟着你敲键盘、点鼠标。在「桌宠」里可以调整大小和透明度，去衣橱换造型，或添加自己的 PNG、GIF。从「陪伴」开始就能体验桌宠。
+你按下哪个键，桌宠就伸手敲对应的键帽。在「桌宠」里可以调大小、键盘方向和音效。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./images/typing-poster.png">
+  <img src="./images/typing-demo.gif" width="650" alt="桌宠左右手随按键移动，键帽弹起并带有光束">
+</picture>
+
+### 给桌宠换个造型
+
+进入「陪伴 → 表情库」，双击想用的造型。点「新增表情」可以导入自己的 PNG 或 GIF。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./images/wardrobe-poster.png">
+  <img src="./images/wardrobe-demo.gif" width="700" alt="在表情库双击围巾和贝雷帽造型，左侧桌宠随选择更换外观">
+</picture>
+
+### 按日程切换表情
+
+上午陪你工作，中午换成吃饭的表情，周末另排一张时间表。在「陪伴」里选一个预设，再按时段调整布布的动作。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./images/companion-dark.png">
