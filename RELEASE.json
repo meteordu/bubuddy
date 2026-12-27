@@ -6,8 +6,8 @@
     "minimumOS": "13.0",
     "architecture": "arm64",
     "signing": "local-self-signed-not-notarized",
-    "sha256": "cef905f452b519647405480638c73dd7b93fcc8312c412108add6ba7f1752bb5",
-    "bytes": 171948262,
+    "sha256": "afd5552bfbabf7e170cbc4eb6458e80f90263bd827913028089c8d9b27bfced9",
+    "bytes": 102174703,
     "nativeAcceptance": "pending"
   },
   "windows": {
@@ -17,7 +17,9 @@
     "reason": "toolchain and native adapters incomplete"
   },
   "bundledAssets": {
-    "bytes": 165591133,
+    "sharedFiles": 281,
+    "savedBytes": 27473943,
+    "bytes": 140382807,
     "files": 2009
   },
   "privacy": {

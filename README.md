@@ -7,7 +7,7 @@
 
 **[下载 macOS 版](https://github.com/meteordu/bubuddy/releases/latest)** · [使用说明](./使用说明.md) · [English](./README.en.md) · [反馈](https://github.com/meteordu/bubuddy/issues)
 
-当前版本 0.2.124 · Apple 芯片 Mac · macOS 13 或更新版本
+当前版本 0.2.124 · 下载约 97 MiB · Apple 芯片 Mac · macOS 13 或更新版本
 
 </div>
 
@@ -27,7 +27,7 @@ bubuddy 会核对识别出的数字、日期和限制条件。你可以在预览
 
 ## 桌宠陪伴
 
-安装包内置完整角色、60 套衣橱造型、陪伴场景和音效，安装后即可使用。
+安装包内置完整角色、60 套衣橱造型、陪伴场景和音效，安装后即可使用。图片经过无损压缩，重复素材共用存储，保留原有清晰度和动画。程序也合并了重复依赖，并精简了随包文件。
 
 ### 跟着你打字
 
