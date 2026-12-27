@@ -7,7 +7,7 @@ Select a draft and press a shortcut to polish it. A little desktop pet keeps you
 
 **[Download for macOS](https://github.com/meteordu/bubuddy/releases/latest)** · [User guide](./guide.en.md) · [简体中文](./README.md) · [Feedback](https://github.com/meteordu/bubuddy/issues)
 
-Apple silicon Mac · macOS 13 or later
+Current version 0.2.122 · Apple silicon Mac · macOS 13 or later
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./images/welcome-dark.png">
@@ -15,11 +15,20 @@ Apple silicon Mac · macOS 13 or later
 </picture>
 </div>
 
-## AI writing
+## Rewrite from the right-click menu
+
+Select text, then right-click the pet or the menu bar icon. The first item runs your default rewrite. Open 润色设置 to select a mode or strength directly. Checkmarks show the current choices.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./images/polish-menu-v0.2.122.png">
+  <img src="./images/polish-menu-demo.gif" width="660" alt="Animation showing how to select a shorter rewrite and set its strength">
+</picture>
+
+## Review changes before using the result
 
 Select a rough draft in another app and press your shortcut, or paste it into the writing panel. Choose how much to change, from fixing typos to rewriting a paragraph. You can also shorten a message, translate it, or turn it into a prompt.
 
-bubuddy checks the numbers, dates and conditions it recognizes. If it can’t verify the destination field, review the result and paste it yourself.
+bubuddy checks the numbers, dates and conditions it recognizes. Review the result alongside the original and keep the edits you want.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./images/polish-dark.png">
@@ -28,7 +37,7 @@ bubuddy checks the numbers, dates and conditions it recognizes. If it can’t ve
 
 ## Desktop companion
 
-Set a weekday schedule for work, lunch and breaks. Switch to a different one on weekends. Your pet can react to typing and mouse clicks, wear a different outfit, or use a PNG or GIF you add to the wardrobe. You can use the pet without a model or an API key.
+Set a weekday schedule for work, lunch and breaks. Switch to a different one on weekends. Your pet can react to typing and mouse clicks, wear a different outfit, or use a PNG or GIF you add to the wardrobe. Open Companion to start using the pet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./images/companion-dark.png">
@@ -37,11 +46,11 @@ Set a weekday schedule for work, lunch and breaks. Switch to a different one on 
 
 ## Install and get started
 
-1. [Download the DMG](https://github.com/meteordu/bubuddy/releases/latest), open it and drag bubuddy into Applications. The app is locally signed and hasn’t been notarized by Apple.
-2. Click Get Started (开始使用). You can skip permissions and try the offline writing example first.
-3. Choose Set up Companion (设置陪伴) for the pet or API Settings (打开 API 设置) to connect a cloud provider or local Ollama. Cloud requests may incur charges.
+1. [Download the DMG](https://github.com/meteordu/bubuddy/releases/latest), open it and drag bubuddy into Applications.
+2. Click Get Started (开始使用). Try a Rewrite runs the example with a built-in draft.
+3. Choose Set up Companion (设置陪伴) for the pet or API Settings (打开 API 设置) to connect a cloud provider or local Ollama.
 
-Reopen the guide or check for updates in About (关于). The interface is in Chinese. [Step-by-step guide](./guide.en.md)
+Already using bubuddy? Open About (关于) to check for updates or revisit the guide. The interface is in Chinese. [Step-by-step guide](./guide.en.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./images/onboarding-demo-dark.png">
@@ -50,8 +59,8 @@ Reopen the guide or check for updates in About (关于). The interface is in Chi
 
 ## Privacy and feedback
 
-Cloud rewrites send the draft and your instructions to the provider you choose. Automatic history is off by default. If enabled, each draft and result is saved in a local [JSONL file](./guide.en.md#rewrite-history).
+Cloud rewrites send the draft and your instructions to the provider you choose. Enable automatic saving in Rewrite History to keep drafts and results on your Mac.
 
-[Report a problem](https://github.com/meteordu/bubuddy/issues/new) with your app and macOS versions, the steps you took and a fictional example. Please leave out private text and keys.
+[Report a problem](https://github.com/meteordu/bubuddy/issues/new) with your app and macOS versions, the steps you took and a fictional example.
 
-This repository hosts installers and documentation. The core source code is private. [Release notes](https://github.com/meteordu/bubuddy/releases) · [Third-party notices](./licenses/)
+[Latest release and checksums](https://github.com/meteordu/bubuddy/releases/latest) · [Third-party notices](./licenses/)

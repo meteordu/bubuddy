@@ -3,11 +3,11 @@
 
 # bubuddy
 
-选中文字，按快捷键润色。平时，布布就在桌面上陪你打字。
+选中文字即可润色。布布在桌面上陪你打字，按日程换表情。
 
 **[下载 macOS 版](https://github.com/meteordu/bubuddy/releases/latest)** · [使用说明](./使用说明.md) · [English](./README.en.md) · [反馈](https://github.com/meteordu/bubuddy/issues)
 
-Apple 芯片 Mac · macOS 13 或更新版本
+当前版本 0.2.122 · Apple 芯片 Mac · macOS 13 或更新版本
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./images/welcome-dark.png">
@@ -15,15 +15,24 @@ Apple 芯片 Mac · macOS 13 或更新版本
 </picture>
 </div>
 
-## AI 润色
+## 从右键菜单快速润色
+
+选中文字后，右键点击布布或菜单栏图标，点第一项即可按默认方式润色。展开「润色设置」，可以直接点选默认方式或调整力度，勾号标出当前选项。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./images/polish-menu-v0.2.122.png">
+  <img src="./images/polish-menu-demo.gif" width="660" alt="动画演示在润色设置里选择精简压缩，再选择深度精简">
+</picture>
+
+## 对照原文，采用满意的结果
 
 > 原文　那个，方案我尽量周五前发你，报价还得等供应商确认。
 >
 > 润色　方案我会尽量在周五前发给你。报价还需等供应商确认。
 
-在其他 App 里选中文字，按快捷键就能润色。也可以把草稿粘进面板，只修错别字，或把一整段话写得更清楚。要缩短消息、翻译或整理提示词，直接切换润色方式。
+也可以按快捷键润色选中的文字，或把草稿粘到润色面板。日常润色、精简压缩、翻译和提示词优化各有独立的力度设置。
 
-bubuddy 会核对识别出的数字、日期和限制条件。如果无法确认写回位置，可以检查结果后手动粘贴。
+bubuddy 会核对识别出的数字、日期和限制条件。你可以在预览里对照原文，选用满意的结果。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./images/polish-dark.png">
@@ -34,7 +43,7 @@ bubuddy 会核对识别出的数字、日期和限制条件。如果无法确认
 
 上午陪你工作，中午换成吃饭的表情，周末另排一张时间表。在「陪伴」里选一个预设，就能按时段调整布布的动作。
 
-布布也会跟着你敲键盘、点鼠标。在「桌宠」里可以调整大小和透明度，去衣橱换造型，或添加自己的 PNG、GIF。只用桌宠，无需配置模型。
+布布也会跟着你敲键盘、点鼠标。在「桌宠」里可以调整大小和透明度，去衣橱换造型，或添加自己的 PNG、GIF。从「陪伴」开始就能体验桌宠。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./images/companion-dark.png">
@@ -43,11 +52,11 @@ bubuddy 会核对识别出的数字、日期和限制条件。如果无法确认
 
 ## 安装与新手引导
 
-1. [下载 DMG](https://github.com/meteordu/bubuddy/releases/latest)，打开后把 bubuddy 拖进「应用程序」。安装包使用本地签名，尚未通过 Apple 公证。
-2. 首次打开点「开始使用」。可以先跳过权限，到示例页点「试着润色」，离线看看效果。
-3. 最后一步，点「设置陪伴」安排布布的一天，或点「打开 API 设置」接入云端模型或本机 Ollama。云端请求可能收费。
+1. [下载 DMG](https://github.com/meteordu/bubuddy/releases/latest)，打开后把 bubuddy 拖进「应用程序」。
+2. 首次打开点「开始使用」。到示例页点「试着润色」，用内置草稿试一次。
+3. 最后一步，点「设置陪伴」安排布布的一天，或点「打开 API 设置」接入云端模型或本机 Ollama。
 
-以后在「关于」里可以重看引导、检查更新。[查看详细步骤](./使用说明.md)
+已经安装 bubuddy？打开「关于 → 检查更新」即可安装新版。[查看详细步骤](./使用说明.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./images/onboarding-demo-dark.png">
@@ -56,8 +65,8 @@ bubuddy 会核对识别出的数字、日期和限制条件。如果无法确认
 
 ## 数据与反馈
 
-使用云端模型润色时，正文和补充要求会发给你选的服务商。历史自动保存默认关闭，开启后每条原文和结果会写入本机的 [JSONL 文件](./使用说明.md#润色历史)。
+使用云端模型润色时，正文和补充要求会发给你选的服务商。在「润色历史」开启自动保存后，原文和结果会保存在本机。
 
-[提交反馈](https://github.com/meteordu/bubuddy/issues/new)时，请附上「关于」里的版本号、macOS 版本和复现步骤。用虚构的例子就好，请勿贴出私人消息或密钥。
+[提交反馈](https://github.com/meteordu/bubuddy/issues/new)时，请附上「关于」里的版本号、macOS 版本和复现步骤。附一段虚构的示例文字，方便复现。
 
-本仓库提供安装包和文档，核心源码暂不公开。[版本记录](https://github.com/meteordu/bubuddy/releases) · [第三方许可](./licenses/)
+[最新发行版与校验值](https://github.com/meteordu/bubuddy/releases/latest) · [第三方许可](./licenses/)
