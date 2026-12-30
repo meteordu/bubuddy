@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://meteordu.github.io/bubuddy/sitemap.xml
