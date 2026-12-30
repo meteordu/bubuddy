@@ -1,9 +1,9 @@
 <div align="center">
 <img src="./images/app-icon.png" width="96" alt="bubuddy app icon">
 
-# bubuddy
+# Bubuddy — macOS AI Writing Assistant & Desktop Pet
 
-Select a draft and press a shortcut to polish it. A little desktop pet keeps you company while you type.
+Bubuddy is a macOS desktop app uniting an AI writing assistant, a desktop pet (布布), a keyboard companion, and schedule-based expression management. Select any draft, press a hotkey, and use one-click actions to polish, rewrite, shorten, translate, or improve prompts inside your workflow.
 
 **[Download for macOS](https://github.com/meteordu/bubuddy/releases/latest)** · **[China Fast Mirror](https://edgeone.gh-proxy.org/https://github.com/meteordu/bubuddy/releases/download/v0.2.127/bubuddy_0.2.127_aarch64.dmg)** · [User guide](./guide.en.md) · [简体中文](./README.md) · [Feedback](https://github.com/meteordu/bubuddy/issues)
 
