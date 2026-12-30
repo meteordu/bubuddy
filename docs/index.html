@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bubuddy — macOS AI Writing Assistant &amp; Desktop Pet</title>
+  <meta name="description" content="Bubuddy is a macOS desktop app uniting an AI writing assistant, a desktop pet (布布), a keyboard companion, and schedule-based expression management. Select any draft, press a hotkey, and use one-click actions to polish, rewrite, shorten, translate, or improve prompts.">
+  <meta name="keywords" content="Bubuddy, bubuddy, macOS, AI writing assistant, writing assistant, desktop pet, keyboard companion, schedule expression management, text polishing, one-click polish, prompt optimization">
+  <link rel="canonical" href="https://meteordu.github.io/bubuddy/">
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/meteordu/bubuddy/main/images/app-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bubuddy — macOS AI Writing Assistant &amp; Desktop Pet">
+  <meta property="og:description" content="macOS desktop app combining an AI writing assistant (select draft, press shortcut, one-click polish), a desktop pet (布布), keyboard companion, and schedule-based expression management.">
+  <meta property="og:url" content="https://meteordu.github.io/bubuddy/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/meteordu/bubuddy/main/images/polish.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bubuddy — macOS AI Writing Assistant &amp; Desktop Pet">
+  <meta name="twitter:description" content="Select a draft, press a hotkey, and get one-click polish, rewrite, shorten, translate, or improve prompts — with Bubu desktop pet on macOS.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/meteordu/bubuddy/main/images/polish.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Bubuddy",
+    "alternateName": ["bubuddy", "布布"],
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "macOS 13.0+ (Apple silicon)",
+    "softwareVersion": "0.2.127",
+    "description": "macOS desktop app combining an AI writing assistant (select draft, press shortcut, one-click polish), a desktop pet (布布), keyboard companion, and schedule-based expression management.",
+    "url": "https://meteordu.github.io/bubuddy/",
+    "downloadUrl": "https://github.com/meteordu/bubuddy/releases/latest",
+    "image": "https://raw.githubusercontent.com/meteordu/bubuddy/main/images/app-icon.png",
+    "sameAs": [
+      "https://github.com/meteordu/bubuddy"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #18181b;
+      --accent-text: #ffffff;
+      --code-bg: #f4f4f5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #09090b;
+        --card: #121215;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --border: #27272a;
+        --accent: #f4f4f5;
+        --accent-text: #09090b;
+        --code-bg: #18181b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: var(--text); }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .lang-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    header.hero { text-align: center; padding: 56px 0 36px; }
+    header.hero img.icon { width: 88px; height: 88px; border-radius: 20px; margin-bottom: 18px; }
+    h1 { font-size: clamp(28px, 4.5vw, 42px); line-height: 1.2; margin: 0 0 16px; letter-spacing: -0.02em; }
+    .lead { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 17px; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 16px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--card);
+    }
+    .btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .meta { font-size: 13px; color: var(--muted); }
+    section { margin-top: 52px; }
+    h2 { font-size: 24px; margin: 0 0 18px; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .shot {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 0;
+    }
+    .shot img { width: 100%; height: auto; display: block; }
+    .shot figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .note {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    [data-lang="zh"] { display: none; }
+    body.zh [data-lang="en"] { display: none; }
+    body.zh [data-lang="zh"] { display: initial; }
+    body.zh div[data-lang="zh"], body.zh section[data-lang="zh"] { display: block; }
+    body.zh p[data-lang="zh"], body.zh h1[data-lang="zh"], body.zh h2[data-lang="zh"] { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="brand" href="https://meteordu.github.io/bubuddy/">
+        <img src="https://raw.githubusercontent.com/meteordu/bubuddy/main/images/app-icon.png" alt="Bubuddy icon">
+        <span>Bubuddy</span>
+      </a>
+      <div class="nav-links">
+        <a href="https://github.com/meteordu/bubuddy">GitHub</a>
+        <a href="https://github.com/meteordu/bubuddy/releases/latest">Releases</a>
+        <a href="https://github.com/meteordu/bubuddy/issues">Issues</a>
+        <button class="lang-btn" id="langToggle" type="button">中文</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <img class="icon" src="https://raw.githubusercontent.com/meteordu/bubuddy/main/images/app-icon.png" alt="Bubuddy macOS app icon">
+      <h1 data-lang="en">Bubuddy — macOS AI Writing Assistant &amp; Desktop Pet</h1>
+      <h1 data-lang="zh">Bubuddy — macOS AI 写作助手与桌面宠物（布布）</h1>
+
+      <p class="lead" data-lang="en">
+        Bubuddy is a macOS desktop app uniting an AI writing assistant, a desktop pet (布布), a keyboard companion, and schedule-based expression management. Select any draft, press a hotkey, and use one-click actions to polish, rewrite, shorten, translate, or improve prompts inside your workflow.
+      </p>
+      <p class="lead" data-lang="zh">
+        运行在 macOS 上的桌面应用，融合 AI 文本润色、桌面宠物（布布）、键盘陪伴与日程表情管理。选中草稿、按快捷键即可一键润色、改写、精简、翻译或优化提示词，布布在桌面上陪你打字并按日程切换表情。
+      </p>
+
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/meteordu/bubuddy/releases/latest">
+          <span data-lang="en">Download for macOS (v0.2.127)</span>
+          <span data-lang="zh">下载 macOS 版 (v0.2.127)</span>
+        </a>
+        <a class="btn" href="https://edgeone.gh-proxy.org/https://github.com/meteordu/bubuddy/releases/download/v0.2.127/bubuddy_0.2.127_aarch64.dmg">
+          <span data-lang="en">China Fast Mirror</span>
+          <span data-lang="zh">国内高速下载</span>
+        </a>
+        <a class="btn" href="https://github.com/meteordu/bubuddy">
+          <span data-lang="en">View on GitHub</span>
+          <span data-lang="zh">查看 GitHub 仓库</span>
+        </a>
+      </div>
+      <div class="meta">
+        <span data-lang="en">Version 0.2.127 · ~33 MiB DMG · Apple silicon (arm64) · macOS 13.0 or later</span>
+        <span data-lang="zh">当前版本 0.2.127 · 约 33 MiB DMG · Apple 芯片 (arm64) · macOS 13.0 或更新版本</span>
+      </div>
+    </header>
+
+    <section>
+      <h2 data-lang="en">Core Capabilities</h2>
+      <h2 data-lang="zh">核心能力</h2>
+      <div class="grid">
+        <div class="card">
+          <h3><span data-lang="en">AI Writing Assistant</span><span data-lang="zh">AI 文本润色</span></h3>
+          <p data-lang="en">Select a draft, press a hotkey or right-click, and run one-click polish, rewrite, shorten, translate, or improve prompts. Review diffs before replacing.</p>
+          <p data-lang="zh">选中草稿，按快捷键或右键菜单即可一键润色、改写、精简、翻译或优化提示词。支持对照原文预览与核对数字、日期和限制条件。</p>
+        </div>
+        <div class="card">
+          <h3><span data-lang="en">Desktop Pet (布布)</span><span data-lang="zh">桌面宠物（布布）</span></h3>
+          <p data-lang="en">Includes 60 built-in outfits, companion scenes, and offline-ready assets. Import your own PNG or GIF reactions.</p>
+          <p data-lang="zh">内置完整角色、60 套衣橱造型与陪伴场景，离线可用。支持导入自定义 PNG 或 GIF 表情。</p>
+        </div>
+        <div class="card">
+          <h3><span data-lang="en">Keyboard Companion</span><span data-lang="zh">键盘陪伴</span></h3>
+          <p data-lang="en">Reaches for the same key you press while typing. Adjust pet size, keyboard direction, and key sound effects.</p>
+          <p data-lang="zh">实时跟着你敲击对应键帽。支持调整桌宠大小、键盘方向和按键音效。</p>
+        </div>
+        <div class="card">
+          <h3><span data-lang="en">Schedule Expressions</span><span data-lang="zh">日程表情管理</span></h3>
+          <p data-lang="en">Set weekday and weekend presets so Bubuddy switches expressions from work to lunch and breaks automatically.</p>
+          <p data-lang="zh">按工作日与周末预设时间表，让布布在不同时段自动切换对应动作和表情。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-lang="en">Screenshots</h2>
+      <h2 data-lang="zh">界面预览</h2>
+      <div class="shots">
+        <figure class="shot">
+          <img src="https://raw.githubusercontent.com/meteordu/bubuddy/main/images/polish.png" alt="Bubuddy AI text polishing preview on macOS" loading="lazy">
+          <figcaption><span data-lang="en">One-click AI polish and diff preview</span><span data-lang="zh">一键 AI 润色与原文对照预览</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="https://raw.githubusercontent.com/meteordu/bubuddy/main/images/companion.png" alt="Bubuddy desktop pet and schedule management on macOS" loading="lazy">
+          <figcaption><span data-lang="en">Desktop pet, outfits, and schedule presets</span><span data-lang="zh">桌面宠物造型与日程表情管理</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="https://raw.githubusercontent.com/meteordu/bubuddy/main/images/onboarding-demo.png" alt="Bubuddy macOS onboarding demo" loading="lazy">
+          <figcaption><span data-lang="en">Built-in onboarding draft demo</span><span data-lang="zh">内置新手引导示例草稿</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-lang="en">Quick Install (CLI / AI Agent)</h2>
+      <h2 data-lang="zh">快速安装（终端 / AI Agent）</h2>
+      <pre><code>(curl -fsSL https://cdn.jsdelivr.net/gh/meteordu/bubuddy@main/install.sh   || curl -fsSL https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh   || curl -fsSL https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh)   -o /tmp/bubuddy-install.sh
+bash /tmp/bubuddy-install.sh --check
+bash /tmp/bubuddy-install.sh</code></pre>
+      <div class="note">
+        <span data-lang="en">Self-signed notice: the installer is locally self-signed and not Apple-notarized. Open <code>/Applications/bubuddy.app</code> and allow it in <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> if prompted. SHA-256 checksums are verified in <code>install.sh</code> against <code>SHA256SUMS</code>.</span>
+        <span data-lang="zh">签名说明：安装包为本地自签名，尚未通过 Apple 公证。安装后打开 <code>/Applications/bubuddy.app</code>，如遇拦截请前往「系统设置 → 隐私与安全性」点击「仍要打开」。脚本会基于仓库 <code>SHA256SUMS</code> 进行校验。</span>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <a href="https://github.com/meteordu/bubuddy">github.com/meteordu/bubuddy</a> ·
+        <a href="https://github.com/meteordu/bubuddy/blob/main/guide.en.md">English Guide</a> ·
+        <a href="https://github.com/meteordu/bubuddy/blob/main/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md">使用说明</a>
+      </div>
+      <div>Bubuddy v0.2.127 · macOS 13.0+ (arm64)</div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('langToggle');
+      function setLang(lang) {
+        if (lang === 'zh') {
+          document.body.classList.add('zh');
+          document.documentElement.lang = 'zh-CN';
+          btn.textContent = 'English';
+        } else {
+          document.body.classList.remove('zh');
+          document.documentElement.lang = 'en';
+          btn.textContent = '中文';
+        }
+      }
+      if ((navigator.language || '').toLowerCase().indexOf('zh') === 0) {
+        setLang('zh');
+      }
+      btn.addEventListener('click', function () {
+        setLang(document.body.classList.contains('zh') ? 'en' : 'zh');
+      });
+    })();
+  </script>
+</body>
+</html>
