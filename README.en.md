@@ -1,11 +1,11 @@
 <div align="center">
 <img src="./images/app-icon.png" width="96" alt="bubuddy app icon">
 
-# Bubuddy — macOS AI Writing Assistant & Desktop Pet
+# Bubuddy — macOS Desktop Pet, AI Prompt Optimizer & Writing Assistant
 
 Bubuddy is a macOS desktop app uniting an AI writing assistant, a desktop pet (布布), a keyboard companion, and schedule-based expression management. Select any draft, press a hotkey, and use one-click actions to polish, rewrite, shorten, translate, or improve prompts inside your workflow.
 
-**[Download for macOS](https://github.com/meteordu/bubuddy/releases/latest)** · **[China Fast Mirror](https://edgeone.gh-proxy.org/https://github.com/meteordu/bubuddy/releases/download/v0.2.127/bubuddy_0.2.127_aarch64.dmg)** · [User guide](./guide.en.md) · [简体中文](./README.md) · [Feedback](https://github.com/meteordu/bubuddy/issues)
+**[Download for macOS](https://github.com/meteordu/bubuddy/releases/latest)** · **[China Fast Mirror](https://edgeone.gh-proxy.org/https://github.com/meteordu/bubuddy/releases/download/v0.2.127/bubuddy_0.2.127_aarch64.dmg)** · [Website](https://meteordu.github.io/bubuddy/) · [User guide](./guide.en.md) · [简体中文](./README.md) · [Feedback](https://github.com/meteordu/bubuddy/issues)
 
 Current version 0.2.127 · Download: about 33 MiB · Apple silicon Mac · macOS 13 or later
 
