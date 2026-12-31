@@ -1,9 +1,11 @@
 <div align="center">
 <img src="./images/app-icon.png" width="96" alt="bubuddy 图标">
 
-# Bubuddy — macOS AI 写作助手与桌面宠物（布布）
+# Bubuddy — 布布一二桌面宠物与 macOS AI 提示词优化工具
 
-运行在 macOS 上的桌面应用，融合 **AI 文本润色**、**桌面宠物（布布）**、**键盘陪伴**与**日程表情管理**。选中草稿、按快捷键即可一键润色，布布在桌面上陪你打字并按日程切换表情。
+**布布一二桌宠 · macOS AI 提示词优化 · AI 文本润色写作助手 · 跟着打字的桌宠**
+
+运行在 macOS 上的桌面应用，融合 **AI 提示词优化与文本润色**、**桌面宠物（布布）**、**键盘陪伴**与**日程表情管理**。选中草稿、按快捷键即可一键润色或优化提示词，布布在桌面上陪你打字并按日程切换表情。
 
 **[下载 macOS 版 (GitHub)](https://github.com/meteordu/bubuddy/releases/latest)** · **[国内高速下载](https://edgeone.gh-proxy.org/https://github.com/meteordu/bubuddy/releases/download/v0.2.127/bubuddy_0.2.127_aarch64.dmg)** · [使用说明](./使用说明.md) · [English](./README.en.md) · [反馈](https://github.com/meteordu/bubuddy/issues)
 
