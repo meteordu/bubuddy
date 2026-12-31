@@ -1,0 +1,17 @@
+# Bubuddy (布布一二桌宠)
+
+> macOS desktop app combining an AI prompt optimizer & writing assistant (select draft, press shortcut, one-click polish), a desktop pet (布布 / Bubuddy), a keyboard companion, and schedule-based expression management.
+
+- Website: https://meteordu.github.io/bubuddy/
+- GitHub Repository: https://github.com/meteordu/bubuddy
+- Latest Releases: https://github.com/meteordu/bubuddy/releases/latest
+- Platform: macOS 13+ (Apple Silicon)
+- License / Pricing: Open source, free
+
+## Core Features
+- **One-click AI Prompt Optimization & Text Polishing**: Select any draft in any macOS app, press a global hotkey or right-click the desktop pet/menu bar icon, and polish, rewrite, shorten, translate, or optimize prompts with side-by-side diff and number/date/constraint verification.
+- **Desktop Pet & Keyboard Companion (布布 / 布布一二桌宠)**: An interactive desktop pet that types along with your real keystrokes. Includes 60 built-in outfits, scenes, sound effects (~33 MiB offline DMG), and custom PNG/GIF imports.
+- **Schedule-based Expression Management**: Automatically switch desktop pet animations and expressions across work hours, meals, and weekends.
+
+## 中文简介
+Bubuddy（布布一二桌宠）是一款运行在 macOS 13+（Apple 芯片）上的开源桌面应用，融合 AI 提示词优化、一键文本润色、跟着打字的桌面宠物（布布）与日程表情管理。选中草稿、按快捷键即可一键优化提示词或润色文本，支持对照原文并核对数字、日期和限制条件。
