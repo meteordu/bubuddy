@@ -53,6 +53,14 @@
       --accent: #18181b;
       --accent-text: #ffffff;
       --code-bg: #f4f4f5;
+      --dur-1: 140ms;
+      --dur-2: 260ms;
+      --dur-3: 520ms;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
+      --ease-jelly: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --lift-shadow: 0 16px 34px -22px rgb(0 0 0 / 0.45);
+      --spot: rgb(24 24 27 / 0.07);
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -64,15 +72,20 @@
         --accent: #f4f4f5;
         --accent-text: #09090b;
         --code-bg: #18181b;
+        --lift-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.85);
+        --spot: rgb(255 255 255 / 0.09);
       }
     }
     * { box-sizing: border-box; }
+    html { overflow-x: hidden; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
     nav {
@@ -86,22 +99,64 @@
     .brand img { width: 32px; height: 32px; border-radius: 8px; }
     .nav-links { display: flex; align-items: center; gap: 16px; font-size: 14px; }
     .nav-links a { color: var(--muted); text-decoration: none; }
-    .nav-links a:hover { color: var(--text); }
+    @media (hover: hover) and (pointer: fine) { .nav-links a:hover { color: var(--text); } }
     .lang-btn {
       background: transparent;
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 6px;
-      padding: 4px 10px;
+      min-height: 30px;
+      padding: 5px 12px;
       cursor: pointer;
       font-size: 13px;
+      transition: background-color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), transform var(--dur-1) var(--ease-jelly);
+    }
+    @media (hover: hover) and (pointer: fine) { .lang-btn:hover { background: var(--code-bg); } }
+    .lang-btn:active { transform: scale(0.94); }
+    .btn:focus-visible, .lang-btn:focus-visible, a:focus-visible, .copy-btn:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 3px;
+      border-radius: 8px;
     }
     header.hero { text-align: center; padding: 56px 0 36px; }
-    header.hero img.icon { width: 88px; height: 88px; border-radius: 20px; margin-bottom: 18px; }
-    h1 { font-size: clamp(28px, 4.5vw, 42px); line-height: 1.2; margin: 0 0 16px; letter-spacing: -0.02em; }
-    .lead { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 17px; }
+    header.hero { position: relative; isolation: isolate; }
+    header.hero::before {
+      content: "";
+      position: absolute;
+      inset: -120px -10% auto;
+      height: 420px;
+      z-index: -1;
+      background:
+        radial-gradient(38% 55% at 30% 40%, rgb(120 130 255 / 0.13), transparent 70%),
+        radial-gradient(34% 50% at 68% 32%, rgb(255 150 190 / 0.11), transparent 72%),
+        radial-gradient(30% 45% at 50% 62%, rgb(120 220 210 / 0.10), transparent 70%);
+      animation: drift 22s ease-in-out infinite alternate;
+      will-change: transform;
+      pointer-events: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      header.hero::before {
+        background:
+          radial-gradient(38% 55% at 30% 40%, rgb(110 120 255 / 0.20), transparent 70%),
+          radial-gradient(34% 50% at 68% 32%, rgb(255 120 190 / 0.14), transparent 72%),
+          radial-gradient(30% 45% at 50% 62%, rgb(90 220 210 / 0.12), transparent 70%);
+      }
+    }
+    header.hero img.icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px -16px rgb(0 0 0 / 0.5);
+      animation: hero-pop 760ms var(--ease-soft) both, float 7.5s 1s ease-in-out infinite;
+    }
+    h1 { font-size: clamp(28px, 4.5vw, 42px); line-height: 1.2; margin: 0 0 16px; letter-spacing: -0.02em; text-wrap: balance; word-break: keep-all; }
+    .lead { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 17px; text-wrap: pretty; }
     .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 16px; }
     .btn {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
       display: inline-block;
       padding: 11px 22px;
       border-radius: 10px;
@@ -111,31 +166,113 @@
       border: 1px solid var(--border);
       color: var(--text);
       background: var(--card);
+      transition:
+        transform var(--dur-1) var(--ease-jelly),
+        box-shadow var(--dur-2) var(--ease-out),
+        border-color var(--dur-2) var(--ease-out),
+        background-color var(--dur-2) var(--ease-out);
     }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { box-shadow: 0 8px 22px -14px rgb(0 0 0 / 0.55); border-color: color-mix(in srgb, var(--text) 22%, var(--border)); }
+    }
+    .btn:active { transform: scale(0.965); }
     .btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn.primary:hover { box-shadow: 0 10px 26px -14px rgb(0 0 0 / 0.6); }
+    }
+    .btn.primary::after {
+      content: "";
+      position: absolute;
+      inset: -60% -40%;
+      z-index: -1;
+      background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.34) 50%, transparent 62%);
+      transform: translateX(-70%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn.primary:hover::after { animation: sheen 620ms var(--ease-out); }
+    }
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.26;
+      transform: scale(0.25);
+      animation: ripple 560ms var(--ease-out) forwards;
+      pointer-events: none;
+      z-index: -1;
+    }
     .meta { font-size: 13px; color: var(--muted); }
     section { margin-top: 52px; }
-    h2 { font-size: 24px; margin: 0 0 18px; letter-spacing: -0.01em; }
+    h2 { font-size: 24px; margin: 0 0 18px; letter-spacing: -0.01em; text-wrap: balance; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
     .card {
+      position: relative;
+      overflow: hidden;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 20px;
+      transition:
+        transform 220ms var(--ease-out),
+        box-shadow 220ms var(--ease-out),
+        border-color 160ms ease;
     }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 68%);
+      opacity: 0;
+      transition: opacity var(--dur-2) var(--ease-out);
+      pointer-events: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .card:hover { transform: translateY(-3px); box-shadow: var(--lift-shadow); border-color: color-mix(in srgb, var(--text) 16%, var(--border)); }
+      .card:hover::before { opacity: 1; }
+    }
+    .card > * { position: relative; }
     .card h3 { margin: 0 0 8px; font-size: 16px; }
     .card p { margin: 0; color: var(--muted); font-size: 14px; }
     .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .shot {
+      position: relative;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
       margin: 0;
+      transform-style: preserve-3d;
+      transition:
+        transform 200ms var(--ease-out),
+        box-shadow 260ms var(--ease-out),
+        border-color 160ms ease;
     }
-    .shot img { width: 100%; height: auto; display: block; }
-    .shot figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+    .shot img { width: 100%; height: auto; display: block; transition: transform 320ms var(--ease-soft); }
+    .shot figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      transition: color var(--dur-2) var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .shot:hover { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); box-shadow: var(--lift-shadow); }
+      .shot:hover img { transform: scale(1.028); }
+      .shot:hover figcaption { color: var(--text); }
+      .shot:hover::after { animation: sheen 620ms var(--ease-out); }
+    }
+    .shot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 0.18) 50%, transparent 60%);
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
     pre {
+      position: relative;
       background: var(--code-bg);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -144,6 +281,31 @@
       font-size: 13px;
       line-height: 1.5;
     }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      font: inherit;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out), color var(--dur-2), background-color var(--dur-2);
+    }
+    @media (hover: hover) and (pointer: fine) { pre:hover .copy-btn { opacity: 1; transform: none; } }
+    .copy-btn:focus-visible { opacity: 1; transform: none; }
+    @media (hover: none) { .copy-btn { opacity: 1; transform: none; } }
+    @media (hover: hover) and (pointer: fine) { .copy-btn:hover { color: var(--text); background: var(--code-bg); } }
+    .copy-btn.copied { color: var(--text); }
+    .copy-btn svg { width: 13px; height: 13px; flex: none; }
     .note {
       background: var(--card);
       border: 1px solid var(--border);
@@ -164,15 +326,97 @@
       color: var(--muted);
     }
     footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--text); }
+    @media (hover: hover) and (pointer: fine) { footer a:hover { color: var(--text); } }
+    footer a { transition: color var(--dur-2) var(--ease-out); }
     [data-lang="zh"] { display: none; }
     body.zh [data-lang="en"] { display: none; }
     body.zh [data-lang="zh"] { display: initial; }
     body.zh div[data-lang="zh"], body.zh section[data-lang="zh"] { display: block; }
     body.zh p[data-lang="zh"], body.zh h1[data-lang="zh"], body.zh h2[data-lang="zh"] { display: block; }
+    @media (max-width: 620px) {
+      nav { flex-wrap: wrap; row-gap: 10px; }
+      .nav-links { width: 100%; justify-content: flex-start; gap: 14px; }
+      .lang-btn { margin-left: auto; }
+    }
+    .scroll-progress {
+      position: fixed;
+      inset: 0 0 auto;
+      height: 2px;
+      z-index: 50;
+      pointer-events: none;
+    }
+    .scroll-progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--text) 35%, transparent), var(--text));
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      opacity: 0.75;
+    }
+    /* Motion layer. Class is added before first paint, so no-JS and reduced-motion users see static content. */
+    html.js-motion :where(
+      .hero h1, .hero .lead, .hero .cta-row, .hero .meta,
+      section > h2, .card, .shot, pre, .note, footer > div
+    ) { opacity: 0; transform: translate3d(0, 16px, 0); }
+    html.js-motion .is-in {
+      opacity: 1;
+      transform: none;
+      transition: opacity 480ms var(--ease-soft), transform 480ms var(--ease-soft);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      html.js-motion .card.is-in:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--lift-shadow);
+        border-color: color-mix(in srgb, var(--text) 16%, var(--border));
+        transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), border-color 160ms ease;
+        transition-delay: 0ms;
+      }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      html.js-motion .shot.is-in:hover {
+        transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+        box-shadow: var(--lift-shadow);
+        transition: transform 200ms var(--ease-out), box-shadow 260ms var(--ease-out), border-color 160ms ease;
+        transition-delay: 0ms;
+      }
+    }
+    @keyframes drift {
+      from { transform: translate3d(-2%, 0, 0) scale(1); }
+      to { transform: translate3d(2%, -2%, 0) scale(1.06); }
+    }
+    @keyframes hero-pop {
+      from { opacity: 0; transform: scale(0.9) translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes ripple {
+      to { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes sheen {
+      from { transform: translateX(-120%); opacity: 1; }
+      to { transform: translateX(120%); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+      .btn:active, .lang-btn:active,
+      .card:hover, .shot:hover, .shot:hover img,
+      html.js-motion .card.is-in:hover, html.js-motion .shot.is-in:hover { transform: none !important; }
+      .btn.primary:hover::after, .shot:hover::after { display: none !important; }
+      .btn, .lang-btn, .copy-btn, .shot, .shot img { transition-property: opacity, color, background-color, border-color, box-shadow; }
+    }
   </style>
+  <script>
+    if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-motion');
+    }
+  </script>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <div class="container">
     <nav>
       <a class="brand" href="https://meteordu.github.io/bubuddy/">
@@ -289,6 +533,7 @@ bash /tmp/bubuddy-install.sh</code></pre>
   <script>
     (function () {
       var btn = document.getElementById('langToggle');
+      var reduce = !document.documentElement.classList.contains('js-motion');
       function setLang(lang) {
         if (lang === 'zh') {
           document.body.classList.add('zh');
@@ -299,12 +544,167 @@ bash /tmp/bubuddy-install.sh</code></pre>
           document.documentElement.lang = 'en';
           btn.textContent = '中文';
         }
+        try { localStorage.setItem('bubuddy.lang', lang); } catch (e) {}
+        updateCopyLabel();
       }
-      if ((navigator.language || '').toLowerCase().indexOf('zh') === 0) {
-        setLang('zh');
+      var saved = null;
+      try { saved = localStorage.getItem('bubuddy.lang'); } catch (e) {}
+      var initial = saved || (((navigator.language || '').toLowerCase().indexOf('zh') === 0) ? 'zh' : 'en');
+      setLang(initial);
+
+      function animateSwap(fromLang) {
+        if (reduce) return;
+        var selector = 'body.zh [data-lang="zh"], body:not(.zh) [data-lang="en"]';
+        var i = 0;
+        Array.prototype.forEach.call(document.querySelectorAll(selector), function (el) {
+          if (!el.offsetParent) return;
+          el.animate(
+            [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+            { duration: 320, delay: Math.min(i++ * 18, 180), easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
+          );
+        });
       }
       btn.addEventListener('click', function () {
-        setLang(document.body.classList.contains('zh') ? 'en' : 'zh');
+        var next = document.body.classList.contains('zh') ? 'en' : 'zh';
+        setLang(next);
+        animateSwap(next);
+      });
+
+      // Copy button for the install snippet.
+      var pre = document.querySelector('pre');
+      var copyBtn = null;
+      function updateCopyLabel() {
+        if (!copyBtn) return;
+        var zh = document.body.classList.contains('zh');
+        copyBtn.setAttribute('aria-label', zh ? '复制安装命令' : 'Copy install commands');
+        if (!copyBtn.classList.contains('copied')) {
+          copyBtn.querySelector('span').textContent = zh ? '复制命令' : 'Copy';
+        }
+      }
+      if (pre && navigator.clipboard) {
+        copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'copy-btn';
+        copyBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span></span>';
+        pre.appendChild(copyBtn);
+        var resetTimer = 0;
+        copyBtn.addEventListener('click', function () {
+          var text = (pre.querySelector('code') || pre).innerText;
+          navigator.clipboard.writeText(text).then(function () {
+            copyBtn.classList.add('copied');
+            copyBtn.querySelector('span').textContent = document.body.classList.contains('zh') ? '已复制' : 'Copied';
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(function () {
+              copyBtn.classList.remove('copied');
+              updateCopyLabel();
+            }, 1800);
+          }, function () {});
+        });
+      }
+      updateCopyLabel();
+
+      if (reduce) return;
+
+      // Scroll progress indicator.
+      var bar = document.querySelector('.scroll-progress span');
+      var ticking = false;
+      function drawProgress() {
+        ticking = false;
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - doc.clientHeight;
+        var p = max > 0 ? Math.min(1, Math.max(0, doc.scrollTop / max)) : 0;
+        bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(drawProgress); }
+      }, { passive: true });
+      window.addEventListener('resize', drawProgress, { passive: true });
+      drawProgress();
+
+      // Scroll reveal with per-group stagger.
+      var targets = Array.prototype.slice.call(document.querySelectorAll(
+        '.hero h1, .hero .lead, .hero .cta-row, .hero .meta, section > h2, .card, .shot, pre, .note, footer > div'
+      ));
+      var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          var group = el.parentElement;
+          var siblings = targets.filter(function (t) { return t.parentElement === group && !t.classList.contains('seen'); });
+          var index = Math.max(0, siblings.indexOf(el));
+          var step = group && group.classList && group.classList.contains('hero') ? 55 : 65;
+          el.style.setProperty('--reveal-delay', Math.min(index, 5) * step + 'ms');
+          el.classList.add('seen', 'is-in');
+          io.unobserve(el);
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }) : null;
+      if (io) {
+        targets.forEach(function (t) { io.observe(t); });
+      } else {
+        targets.forEach(function (t) { t.classList.add('seen', 'is-in'); });
+      }
+
+      // Pointer spotlight on cards.
+      var fine = window.matchMedia('(pointer: fine)').matches;
+      if (fine) {
+        Array.prototype.forEach.call(document.querySelectorAll('.card'), function (card) {
+          var queued = false;
+          var px = 0, py = 0;
+          card.addEventListener('pointermove', function (e) {
+            var rect = card.getBoundingClientRect();
+            px = e.clientX - rect.left;
+            py = e.clientY - rect.top;
+            if (!queued) {
+              queued = true;
+              requestAnimationFrame(function () {
+                queued = false;
+                card.style.setProperty('--mx', px + 'px');
+                card.style.setProperty('--my', py + 'px');
+              });
+            }
+          }, { passive: true });
+        });
+
+        // Subtle 3D tilt on screenshots (kept under 2 degrees for legibility).
+        Array.prototype.forEach.call(document.querySelectorAll('.shot'), function (shot) {
+          var queued = false;
+          var rx = 0, ry = 0;
+          shot.addEventListener('pointermove', function (e) {
+            var rect = shot.getBoundingClientRect();
+            var nx = (e.clientX - rect.left) / rect.width - 0.5;
+            var ny = (e.clientY - rect.top) / rect.height - 0.5;
+            rx = (-ny * 2.4).toFixed(2) + 'deg';
+            ry = (nx * 2.4).toFixed(2) + 'deg';
+            if (!queued) {
+              queued = true;
+              requestAnimationFrame(function () {
+                queued = false;
+                shot.style.setProperty('--rx', rx);
+                shot.style.setProperty('--ry', ry);
+              });
+            }
+          }, { passive: true });
+          shot.addEventListener('pointerleave', function () {
+            shot.style.setProperty('--rx', '0deg');
+            shot.style.setProperty('--ry', '0deg');
+          }, { passive: true });
+        });
+      }
+
+      // Ripple on buttons (React Bits style).
+      Array.prototype.forEach.call(document.querySelectorAll('.btn'), function (el) {
+        el.addEventListener('pointerdown', function (e) {
+          if (e.button !== 0) return;
+          var rect = el.getBoundingClientRect();
+          var size = Math.max(rect.width, rect.height) * 1.2;
+          var ripple = document.createElement('span');
+          ripple.className = 'ripple';
+          ripple.style.width = ripple.style.height = size + 'px';
+          ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+          ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+          el.appendChild(ripple);
+          ripple.addEventListener('animationend', function () { ripple.remove(); });
+        });
       });
     })();
   </script>
