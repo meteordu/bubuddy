@@ -204,6 +204,20 @@
       z-index: -1;
     }
     .meta { font-size: 13px; color: var(--muted); }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin: 16px 0 0; padding: 5px 13px;
+      border: 1px solid var(--border); border-radius: 999px;
+      background: var(--card); color: var(--muted); font-size: 13px;
+    }
+    .hero-demo { margin: 30px auto 0; max-width: 780px; }
+    .hero-demo .frame {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 10px; box-shadow: var(--lift-shadow);
+    }
+    .hero-demo img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    .hero-demo figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+    .compare .card p { font-size: 14.5px; }
     section { margin-top: 52px; }
     h2 { font-size: 24px; margin: 0 0 18px; letter-spacing: -0.01em; text-wrap: balance; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
@@ -435,6 +449,10 @@
       <img class="icon" src="https://raw.githubusercontent.com/meteordu/bubuddy/main/images/app-icon.png" alt="Bubuddy macOS app icon">
       <h1 data-lang="en">Bubuddy — macOS AI Writing Assistant &amp; Desktop Pet</h1>
       <h1 data-lang="zh">Bubuddy — macOS AI 写作助手与桌面宠物（布布）</h1>
+      <p class="kicker">
+        <span data-lang="en">Before you send: the facts stay put.</span>
+        <span data-lang="zh">发送前，把话理顺：数字、日期、条件一个不改。</span>
+      </p>
 
       <p class="lead" data-lang="en">
         Bubuddy is a macOS desktop app uniting an AI writing assistant, a desktop pet (布布), a keyboard companion, and schedule-based expression management. Select any draft, press a hotkey, and use one-click actions to polish, rewrite, shorten, translate, or improve prompts inside your workflow.
@@ -461,6 +479,16 @@
         <span data-lang="en">Version 0.2.127 · ~33 MiB DMG · Apple silicon (arm64) · macOS 13.0 or later</span>
         <span data-lang="zh">当前版本 0.2.127 · 约 33 MiB DMG · Apple 芯片 (arm64) · macOS 13.0 或更新版本</span>
       </div>
+
+      <figure class="hero-demo">
+        <div class="frame">
+          <img src="assets/hero-demo.gif" alt="Bubuddy demo: a draft is selected, Control is double-tapped, the result appears and the two protected facts are kept" width="1280" height="800" loading="eager">
+        </div>
+        <figcaption>
+          <span data-lang="en">Select → double-tap Control → polish: numbers, dates and conditions stay exactly as written (interaction sample).</span>
+          <span data-lang="zh">选中 → 双击 Control → 润色：数字、日期与限制条件原样保留（交互演示样张）。</span>
+        </figcaption>
+      </figure>
     </header>
 
     <section>
@@ -486,6 +514,28 @@
           <h3><span data-lang="en">Schedule Expressions</span><span data-lang="zh">日程表情管理</span></h3>
           <p data-lang="en">Set weekday and weekend presets so Bubuddy switches expressions from work to lunch and breaks automatically.</p>
           <p data-lang="zh">按工作日与周末预设时间表，让布布在不同时段自动切换对应动作和表情。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="compare">
+      <h2 data-lang="en">Why not just ask an AI?</h2>
+      <h2 data-lang="zh">为什么不是直接问 AI？</h2>
+      <div class="grid">
+        <div class="card">
+          <h3><span data-lang="en">Ask an AI directly</span><span data-lang="zh">直接问 AI</span></h3>
+          <p data-lang="en">Copy, switch windows, paste, copy back. It tends to rewrite, expand and change the tone; whether your numbers survive depends on the prompt.</p>
+          <p data-lang="zh">复制 → 切窗口 → 粘贴 → 再复制回来。它倾向重写、扩写、换语气；数字能不能保住，取决于提示词。</p>
+        </div>
+        <div class="card">
+          <h3><span data-lang="en">With bubuddy</span><span data-lang="zh">用 bubuddy</span></h3>
+          <p data-lang="en">Select in the original box and double-tap Control. It only smooths the wording: numbers, dates and conditions are locked before the request and checked after it. If a check fails, nothing is written back.</p>
+          <p data-lang="zh">在原输入框里选中，双击 Control。只理表达：数字、日期和限制条件在请求前锁定、返回后核对；核验不过就不写回。</p>
+        </div>
+        <div class="card">
+          <h3><span data-lang="en">Who it is for</span><span data-lang="zh">适合谁</span></h3>
+          <p data-lang="en">People who send messages every day and cannot afford a wrong number: client replies, requirements, parent notices, and drafts handed to an AI.</p>
+          <p data-lang="zh">每天要发消息、又怕改错一个数字的人：客户回复、需求说明、家长通知，以及发给 AI 的草稿。</p>
         </div>
       </div>
     </section>
