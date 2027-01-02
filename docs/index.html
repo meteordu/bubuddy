@@ -80,6 +80,7 @@
       }
     }
     * { box-sizing: border-box; }
+    [hidden] { display:none !important; }
     html { -webkit-text-size-adjust: 100%; }
     html, body { overflow-x: hidden; overflow-x: clip; }
     body {
@@ -176,18 +177,68 @@
     @media (hover: hover) and (pointer: fine) { .lang-btn:hover { color: var(--ink); border-color: var(--line-strong); } }
 
     /* ---- Hero --------------------------------------------------------- */
-    .hero { display: grid; gap: clamp(28px, 5vw, 64px); padding-block: clamp(44px, 7vw, 96px) clamp(32px, 5vw, 64px); align-items: center; }
-    @media (min-width: 980px) { .hero { grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); } }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; color: var(--muted); font-size: 13px; }
-    .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--warm); }
-    .display { margin: 0 0 22px; font-size: clamp(32px, 4.6vw, 56px); line-height: 1.06; letter-spacing: -0.038em; font-weight: 640; }
-    html.zh .display { font-size: clamp(28px, 4vw, 48px); line-height: 1.2; letter-spacing: -0.02em; word-break: keep-all; }
-    .display .line { display: block; overflow: hidden; padding-block: 0.04em; }
+    .hero { display: grid; gap: clamp(20px, 3vw, 30px); padding-block: clamp(27px, 4vw, 45px) 36px; }
+    .hero-copy { text-align: center; }
+    .eyebrow { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+    .display { margin: 0; font-size: clamp(36px, 5.5vw, 76px); line-height: 1.04; letter-spacing: -.055em; font-weight: 650; }
+    html.zh .display { font-size: clamp(32px, 5vw, 68px); line-height: 1.13; letter-spacing: -.042em; }
+    .display .line { display: block; overflow: hidden; padding-block: .045em; }
     .display .line > span[data-lang] { display: block; }
-    .lead { max-width: 46ch; margin: 0 0 30px; color: var(--ink-soft); font-size: 17px; }
-    html.zh .lead { font-size: 16px; max-width: 34em; }
-    .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .display .line:nth-child(2) { color: var(--warm); }
+    .lead { max-width: 58ch; margin: 17px auto 23px; color: var(--ink-soft); font-size: clamp(15px, 1.55vw, 19px); }
+    html.zh .lead { max-width: 42em; }
+    .cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     .meta { margin: 0; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+    .product-preview { margin: 0; min-width: 0; }
+    .preview-stage {
+      position: relative; isolation: isolate; display: grid; place-items: center;
+      min-width: 0; min-height: clamp(360px, 48vw, 590px); overflow: hidden;
+      padding: clamp(22px, 3vw, 38px) clamp(32px, 7vw, 108px);
+      border: 1px solid var(--line-strong); border-radius: clamp(16px, 3vw, 28px);
+      background: radial-gradient(circle at 32% 10%, #fff2d8 0, transparent 55%),
+        radial-gradient(circle at 83% 92%, #bb7955 0, transparent 59%), #dfb690;
+    }
+    .preview-stage::before {
+      content: ""; pointer-events: none; position: absolute; inset: 0; z-index: -1;
+      background: radial-gradient(circle, rgb(82 48 34 / .23) 1px, transparent 1px) 0 0 / 16px 16px;
+      mask-image: linear-gradient(150deg, #0000 20%, #000 100%);
+    }
+    .preview-window {
+      display:block; width:min(100%, 750px); justify-self:center;
+      border:1px solid rgb(48 32 23 / .78); border-radius:12px; overflow:hidden;
+      background:var(--surface); box-shadow:0 6px 0 rgb(63 42 29 / .2), 0 24px 56px rgb(63 42 29 / .23);
+    }
+    .preview-window img { display:block; width:100%; height:auto; }
+    .preview-window.polish-preview { width:min(100%, 480px); }
+    .preview-character {
+      position:absolute; right:clamp(3px, 2vw, 28px); top:clamp(18px, 6vw, 88px);
+      width:clamp(66px, 13vw, 166px); pointer-events:none;
+      transform-origin:bottom center; filter:drop-shadow(0 8px 12px rgb(79 49 31 / .22));
+    }
+    .preview-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 12px; }
+    .preview-controls .btn { min-height:40px; padding:0 15px; border-radius:8px; font:inherit; font-size:14px; font-weight:600; }
+    .preview-controls [aria-pressed=true] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+    .preview-note { margin:10px 0 0; color:var(--muted); text-align:center; font-size:12px; }
+    @media (max-width: 600px) {
+      .preview-stage { min-height:0; padding:20px 24px 57px; }
+      .preview-window { width:min(100%, 340px); border-radius:9px; }
+      .preview-character { top:auto; right:12px; bottom:5px; width:54px; }
+      .cta .btn { min-height:44px; padding-inline:14px; font-size:13px; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .preview-stage { background:radial-gradient(circle at 30% 0%, #614636 0, transparent 63%), #32251e; }
+      .preview-stage::before { background:radial-gradient(circle, rgb(242 198 153 / .24) 1px, transparent 1px) 0 0 / 16px 16px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-visual.is-in .preview-character { animation:preview-pet-settle 850ms var(--ease-out) 240ms both; }
+    }
+    @keyframes preview-pet-settle {
+      0%, 100% { transform:none; }
+      28% { transform:translateY(1px) rotate(-1.5deg) scale(1.02,.97); }
+      56% { transform:translateY(-4px) rotate(2deg) scale(.99,1.025); }
+      80% { transform:translateY(1px) rotate(-.7deg) scale(1.01,.99); }
+    }
 
     /* ---- Hero demo ---------------------------------------------------- */
     .hero-visual { position: relative; min-width: 0; }
@@ -212,14 +263,7 @@
     .demo-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 16px; border-top: 1px solid var(--line); }
     .demo-foot p { flex: 1 1 220px; margin: 0; color: var(--muted); font-size: 12.5px; }
     .demo-foot .btn { min-height: 36px; padding: 0 14px; font-size: 13px; }
-    .keycaps { display: none; gap: 6px; justify-content: flex-end; margin-top: 14px; padding-inline-end: 6px; }
-    .keycaps span {
-      display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px;
-      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500;
-      box-shadow: 0 1px 0 var(--line);
-    }
-    @media (min-width: 980px) { .keycaps { display: flex; } }
+    #polishExample { margin:0 auto clamp(26px, 4vw, 42px); max-width:750px; }
 
     /* ---- Facts -------------------------------------------------------- */
     .facts { display: grid; gap: 20px; padding-block: 8px 4px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -417,14 +461,13 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-lang="en">macOS 13+ · Apple silicon · works offline</span><span data-lang="zh">macOS 13+ · Apple 芯片 · 离线可用</span></p>
+        <p class="eyebrow"><span data-lang="en">Bubuddy for macOS</span><span data-lang="zh">Bubuddy · macOS 桌面搭档</span></p>
         <h1 class="display" id="heroTitle">
-          <span class="line"><span data-lang="en">Bubuddy — macOS</span><span data-lang="zh">Bubuddy — macOS</span></span>
-          <span class="line"><span data-lang="en">AI Writing Assistant</span><span data-lang="zh">AI 写作助手</span></span>
-          <span class="line"><span data-lang="en">&amp; Desktop Pet</span><span data-lang="zh">与桌面宠物（布布）</span></span>
+          <span class="line"><span data-lang="en">Polish what you write.</span><span data-lang="zh">把话写顺。</span></span>
+          <span class="line"><span data-lang="en">Let Bubu keep you company.</span><span data-lang="zh">让布布陪你打字。</span></span>
         </h1>
-        <p class="lead" data-lang="en">Select any draft, press a shortcut, and polish it in place. Numbers, dates and conditions are locked before the request and checked after it — 布布 keeps you company while you type.</p>
-        <p class="lead" data-lang="zh">选中任意草稿，按快捷键就地润色。数字、日期和限制条件在请求前锁定、返回后核对；布布在桌面上陪你打字。</p>
+        <p class="lead" data-lang="en">Use a shortcut to polish selected text and review the changes. Set up Bubu's look, keystroke reactions and sounds in one place.</p>
+        <p class="lead" data-lang="zh">按快捷键润色选中文字，先看对照再采用。桌宠造型、键盘动作和音效都能在设置里调整。</p>
         <div class="cta">
           <a class="btn primary" href="https://github.com/meteordu/bubuddy/releases/latest">
             <span data-lang="en">Download for macOS (v0.2.127)</span>
@@ -439,34 +482,25 @@
       </div>
 
       <div class="hero-visual">
-        <div class="demo-card" role="group" aria-label="Polishing example" id="polishExample">
-          <div class="demo-top">
-            <span class="dot" aria-hidden="true"></span>
-            <span data-lang="en">WeChat · replying to a client</span>
-            <span data-lang="zh">微信 · 回复客户</span>
-            <span class="grow"></span>
-            <span class="tag"><span data-lang="en">Example</span><span data-lang="zh">示例</span></span>
+        <figure class="product-preview">
+          <div class="preview-controls" role="group" aria-labelledby="previewCaption" hidden>
+            <button class="btn" type="button" aria-pressed="true" aria-controls="previewSettings"><span data-lang="en">Pet settings</span><span data-lang="zh">桌宠设置</span></button>
+            <button class="btn" type="button" aria-pressed="false" aria-controls="previewPolish"><span data-lang="en">AI polishing</span><span data-lang="zh">AI 润色</span></button>
           </div>
-          <div class="demo-body">
-            <div class="demo-block">
-              <p class="demo-label"><span data-lang="en">Original</span><span data-lang="zh">原文</span></p>
-              <p class="demo-line"><span data-lang="en">So, I’ll try to get you the proposal by Friday, but the quote still needs the supplier.</span><span data-lang="zh">那个，方案我尽量周五前发你，报价还得等供应商确认。</span></p>
+          <div class="preview-stage">
+            <picture class="preview-window" id="previewSettings">
+              <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/candidate/settings-narrow-dark.png" width="390" height="760">
+              <source media="(max-width: 600px)" srcset="assets/candidate/settings-narrow.png" width="390" height="760">
+              <source media="(prefers-color-scheme: dark)" srcset="assets/candidate/settings-dark.png">
+              <img src="assets/candidate/settings-light.png" width="1080" height="720" alt="Bubuddy desktop pet settings with appearance, window and keyboard controls">
+            </picture>
+            <div class="preview-window polish-preview" id="previewPolish" hidden>
+              <img src="assets/candidate/polish-result.png" width="760" height="760" alt="Bubuddy polishing panel showing the original text beside the revised result">
             </div>
-            <div class="demo-block">
-              <p class="demo-label"><span data-lang="en">Polished</span><span data-lang="zh">润色后</span><span class="badge"><span data-lang="en">facts kept</span><span data-lang="zh">原意保留</span></span></p>
-              <p class="demo-line" id="polishedExample"><span data-lang="en">I’ll <mark>send the proposal by Friday</mark>. The <mark>quote still needs supplier confirmation</mark>.</span><span data-lang="zh">方案我会<mark>尽量在周五前</mark>发给你。<mark>报价还需等供应商确认</mark>。</span></p>
-            </div>
+            <img class="preview-character" src="assets/candidate/companion.webp" alt="" aria-hidden="true">
           </div>
-          <div class="demo-foot">
-            <p><span data-lang="en">Friday is the target; the quote is pending.</span><span data-lang="zh">尽量周五前发，报价仍待确认。</span></p>
-            <button type="button" class="btn" id="playPolish" hidden>
-              <span data-lang="en">Play example</span><span data-lang="zh">播放演示</span>
-            </button>
-          </div>
-        </div>
-        <div class="keycaps" aria-hidden="true">
-          <span>E</span><span>N</span><span>K</span><span>A</span>
-        </div>
+          <figcaption class="preview-note" id="previewCaption"><span data-lang="en">App preview · captured from the candidate interface</span><span data-lang="zh">应用预览 · 候选版界面</span></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -482,6 +516,31 @@
         <h2 id="featuresTitle"><span data-lang="en">Four things, one small app</span><span data-lang="zh">四件事，一个小应用</span></h2>
         <p><span data-lang="en">Each one removes a step you would otherwise do by hand.</span><span data-lang="zh">每一件，都替你省掉一步手动操作。</span></p>
       </div>
+      <div class="demo-card" role="group" aria-label="Polishing example" id="polishExample">
+          <div class="demo-top">
+            <span class="dot" aria-hidden="true"></span>
+            <span data-lang="en">WeChat · replying to a client</span>
+            <span data-lang="zh">微信 · 回复客户</span>
+            <span class="grow"></span>
+            <span class="tag"><span data-lang="en">Example</span><span data-lang="zh">示例</span></span>
+          </div>
+          <div class="demo-body">
+            <div class="demo-block">
+              <p class="demo-label"><span data-lang="en">Original</span><span data-lang="zh">原文</span></p>
+              <p class="demo-line"><span data-lang="en">So, I’ll try to get you the proposal by Friday, but the quote still needs the supplier.</span><span data-lang="zh">那个，方案我尽量周五前发你，报价还得等供应商确认。</span></p>
+            </div>
+            <div class="demo-block">
+              <p class="demo-label"><span data-lang="en">Polished</span><span data-lang="zh">润色后</span><span class="badge"><span data-lang="en">facts kept</span><span data-lang="zh">原意保留</span></span></p>
+              <p class="demo-line" id="polishedExample"><span data-lang="en">I’ll <mark>aim to send the proposal by Friday</mark>. The <mark>quote still needs supplier confirmation</mark>.</span><span data-lang="zh">方案我会<mark>尽量在周五前</mark>发给你。<mark>报价还需等供应商确认</mark>。</span></p>
+            </div>
+          </div>
+          <div class="demo-foot">
+            <p><span data-lang="en">Friday is the target. The quote is pending.</span><span data-lang="zh">尽量周五前发，报价仍待确认。</span></p>
+            <button type="button" class="btn" id="playPolish" hidden>
+              <span data-lang="en">Play example</span><span data-lang="zh">播放演示</span>
+            </button>
+          </div>
+        </div>
       <div class="rows">
         <div class="row" data-reveal>
           <span class="num">01</span>
@@ -535,16 +594,16 @@
       <div class="section-head" data-reveal>
         <span class="index mono">03</span>
         <h2 id="shotsTitle"><span data-lang="en">What it looks like</span><span data-lang="zh">界面长什么样</span></h2>
-        <p><span data-lang="en">Three real screens: polishing, the pet and schedule, and the first-run guide.</span><span data-lang="zh">三张真实界面：润色、桌宠与日程、首次打开的引导。</span></p>
+        <p><span data-lang="en">Polishing, the new pet settings and the first-run guide.</span><span data-lang="zh">润色对照、新版桌宠设置和首次打开的引导。</span></p>
       </div>
       <div class="plates">
         <figure class="plate" data-reveal>
-          <img src="assets/polish.png" width="1520" height="1052" alt="Bubuddy AI text polishing panel with a diff between the original and polished text" loading="lazy" decoding="async">
+          <img src="assets/candidate/polish-result.png" width="760" height="760" alt="Bubuddy AI text polishing panel with a diff between the original and polished text" loading="lazy" decoding="async">
           <figcaption><span class="n">01</span><span data-lang="en">Polish in place, then compare before replacing</span><span data-lang="zh">就地润色，替换前先对照</span></figcaption>
         </figure>
         <figure class="plate" data-reveal>
-          <img src="assets/companion.png" width="1284" height="1180" alt="Bubuddy desktop pet, outfits and schedule presets" loading="lazy" decoding="async">
-          <figcaption><span class="n">02</span><span data-lang="en">The pet, the wardrobe and the schedule</span><span data-lang="zh">桌宠、衣橱与日程预设</span></figcaption>
+          <img src="assets/candidate/settings-light.png" width="1080" height="720" alt="Bubuddy desktop pet appearance, window and keyboard settings" loading="lazy" decoding="async">
+          <figcaption><span class="n">02</span><span data-lang="en">Appearance, window and keyboard settings</span><span data-lang="zh">外观、窗口与键盘设置</span></figcaption>
         </figure>
         <figure class="plate wide" data-reveal>
           <img src="assets/onboarding-demo.png" width="1260" height="1048" alt="Bubuddy first-run guide with a built-in offline example" loading="lazy" decoding="async">
@@ -613,6 +672,19 @@
         demo.classList.remove('is-playing');
         overlay.remove();
       }
+
+      var previewControls = document.querySelector('.preview-controls');
+      var previewButtons = Array.from(previewControls.querySelectorAll('button'));
+      previewControls.hidden = false;
+      previewButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          previewButtons.forEach(function (item) {
+            var active = item === button;
+            item.setAttribute('aria-pressed', String(active));
+            document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+          });
+        });
+      });
 
       var copyState = '';
       var copying = false;
