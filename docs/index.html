@@ -43,413 +43,334 @@
   }
   </script>
   <style>
+    /* ---- Tokens ------------------------------------------------------- */
     :root {
       color-scheme: light dark;
-      --bg: #fafafa;
-      --card: #ffffff;
-      --text: #18181b;
-      --muted: #52525b;
-      --border: #e4e4e7;
-      --accent: #18181b;
-      --accent-text: #ffffff;
-      --code-bg: #f4f4f5;
-      --dur-1: 140ms;
-      --dur-2: 260ms;
-      --dur-3: 520ms;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg: #f7f6f4;
+      --surface: #fffefc;
+      --ink: #14130f;
+      --ink-soft: #3f3b34;
+      --muted: #6b665c;
+      --line: #e2ded6;
+      --line-strong: #cdc6ba;
+      --field: #f1eee8;
+      --warm: #a1652a;
+      --shadow-soft: 0 18px 40px -30px rgb(28 22 12 / 0.55);
+      --shadow-lift: 0 26px 60px -34px rgb(28 22 12 / 0.5);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
       --ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
-      --ease-jelly: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --lift-shadow: 0 16px 34px -22px rgb(0 0 0 / 0.45);
-      --spot: rgb(24 24 27 / 0.07);
+      --dur-1: 140ms;
+      --dur-2: 220ms;
+      --dur-3: 480ms;
+      --wrap: 1240px;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #09090b;
-        --card: #121215;
-        --text: #f4f4f5;
-        --muted: #a1a1aa;
-        --border: #27272a;
-        --accent: #f4f4f5;
-        --accent-text: #09090b;
-        --code-bg: #18181b;
-        --lift-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.85);
-        --spot: rgb(255 255 255 / 0.09);
+        --bg: #0c0b0a;
+        --surface: #161412;
+        --ink: #f6f2ea;
+        --ink-soft: #d9d2c6;
+        --muted: #a49c8e;
+        --line: #2a2621;
+        --line-strong: #3b352d;
+        --field: #1d1a16;
+        --warm: #e0a45f;
+        --shadow-soft: 0 18px 40px -30px rgb(0 0 0 / 0.9);
+        --shadow-lift: 0 26px 60px -30px rgb(0 0 0 / 0.9);
       }
     }
     * { box-sizing: border-box; }
-    html { overflow-x: hidden; }
+    html { -webkit-text-size-adjust: 100%; }
+    html, body { overflow-x: hidden; overflow-x: clip; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      text-rendering: optimizeLegibility;
     }
-    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
+    :root:lang(zh-CN) body,
+    html.zh body { line-height: 1.75; }
+    a { color: inherit; }
+    img { max-width: 100%; }
+    .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: clamp(20px, 4vw, 44px); }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: var(--text); }
-    .brand img { width: 32px; height: 32px; border-radius: 8px; }
-    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 14px; }
-    .nav-links a { color: var(--muted); text-decoration: none; }
-    @media (hover: hover) and (pointer: fine) { .nav-links a:hover { color: var(--text); } }
-    .lang-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 6px;
-      min-height: 44px;
-      padding: 5px 12px;
-      cursor: pointer;
-      font-size: 13px;
-      transition: background-color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), transform var(--dur-1) var(--ease-jelly);
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap;
     }
-    @media (hover: hover) and (pointer: fine) { .lang-btn:hover { background: var(--code-bg); } }
-    .lang-btn:active { transform: scale(0.94); }
-    .btn:focus-visible, .lang-btn:focus-visible, a:focus-visible, .copy-btn:focus-visible {
-      outline: 2px solid var(--text);
-      outline-offset: 3px;
-      border-radius: 8px;
+    .skip {
+      position: absolute; left: 16px; top: -60px; z-index: 100;
+      padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg);
+      text-decoration: none; font-size: 14px; transition: top var(--dur-2) var(--ease-out);
     }
-    header.hero { text-align: center; padding: 56px 0 36px; }
-    header.hero { position: relative; isolation: isolate; }
-    header.hero::before {
-      content: "";
-      position: absolute;
-      inset: -120px -10% auto;
-      height: 420px;
-      z-index: -1;
-      background:
-        radial-gradient(38% 55% at 30% 40%, rgb(120 130 255 / 0.13), transparent 70%),
-        radial-gradient(34% 50% at 68% 32%, rgb(255 150 190 / 0.11), transparent 72%),
-        radial-gradient(30% 45% at 50% 62%, rgb(120 220 210 / 0.10), transparent 70%);
-      animation: drift 22s ease-in-out infinite alternate;
-      will-change: transform;
-      pointer-events: none;
+    .skip:focus-visible { top: 12px; }
+    :focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; border-radius: 4px; }
+
+    /* ---- Language switch --------------------------------------------- */
+    html:not(.zh) [data-lang="zh"] { display: none !important; }
+    html.zh [data-lang="en"] { display: none !important; }
+
+    /* ---- Header ------------------------------------------------------- */
+    .site-head {
+      position: sticky; top: 0; z-index: 40;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out);
     }
-    @media (prefers-color-scheme: dark) {
-      header.hero::before {
-        background:
-          radial-gradient(38% 55% at 30% 40%, rgb(110 120 255 / 0.20), transparent 70%),
-          radial-gradient(34% 50% at 68% 32%, rgb(255 120 190 / 0.14), transparent 72%),
-          radial-gradient(30% 45% at 50% 62%, rgb(90 220 210 / 0.12), transparent 70%);
-      }
+    @supports (backdrop-filter: blur(3px)) {
+      .site-head { backdrop-filter: blur(16px) saturate(1.15); }
     }
-    header.hero img.icon {
-      width: 88px;
-      height: 88px;
-      border-radius: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 12px 28px -16px rgb(0 0 0 / 0.5);
-      animation: hero-pop 760ms var(--ease-soft) both, float 7.5s 1s ease-in-out infinite;
+    .site-head.is-stuck { border-bottom-color: var(--line); }
+    .head-inner { display: flex; align-items: center; gap: 18px; min-height: 68px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -0.01em; text-decoration: none; }
+    .brand img { width: 26px; height: 26px; border-radius: 7px; }
+    .head-nav { display: none; margin-inline-start: 26px; gap: 24px; }
+    .head-nav a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color var(--dur-2) var(--ease-out); }
+    @media (hover: hover) and (pointer: fine) { .head-nav a:hover { color: var(--ink); } }
+    .head-actions { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+    .head-actions .plain { color: var(--muted); text-decoration: none; font-size: 14px; padding: 8px 6px; }
+    @media (min-width: 860px) { .head-nav { display: flex; } }
+    @media (max-width: 620px) {
+      .head-actions .plain { display: none; }
+      .head-actions .btn { padding: 0 14px; }
+      .head-inner { gap: 10px; min-height: 60px; }
     }
-    h1 { font-size: clamp(28px, 4.5vw, 42px); line-height: 1.2; margin: 0 0 16px; letter-spacing: -0.02em; text-wrap: balance; word-break: keep-all; }
-    .lead { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 17px; text-wrap: pretty; }
-    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 16px; }
+
+    /* ---- Buttons ------------------------------------------------------ */
     .btn {
-      position: relative;
-      overflow: hidden;
-      isolation: isolate;
-      display: inline-block;
-      padding: 11px 22px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: var(--card);
-      transition:
-        transform var(--dur-1) var(--ease-jelly),
-        box-shadow var(--dur-2) var(--ease-out),
-        border-color var(--dur-2) var(--ease-out),
-        background-color var(--dur-2) var(--ease-out);
+      position: relative; overflow: hidden; isolation: isolate;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 48px; padding: 0 22px; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+      font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer;
+      transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-2) var(--ease-out),
+        background-color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
     }
-    @media (hover: hover) and (pointer: fine) {
-      .btn:hover { box-shadow: 0 8px 22px -14px rgb(0 0 0 / 0.55); border-color: color-mix(in srgb, var(--text) 22%, var(--border)); }
-    }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+    .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .btn.sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
     .btn:active { transform: scale(0.965); }
-    .btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
     @media (hover: hover) and (pointer: fine) {
-      .btn.primary:hover { box-shadow: 0 10px 26px -14px rgb(0 0 0 / 0.6); }
+      .btn:hover { box-shadow: var(--shadow-soft); border-color: var(--muted); }
+      .btn.primary:hover { box-shadow: var(--shadow-lift); border-color: var(--ink); }
     }
     .btn.primary::after {
-      content: "";
-      position: absolute;
-      inset: -60% -40%;
-      z-index: -1;
-      background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.34) 50%, transparent 62%);
-      transform: translateX(-70%);
-      opacity: 0;
-      pointer-events: none;
+      content: ""; position: absolute; inset: -60% -40%; z-index: -1; pointer-events: none;
+      background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.22) 50%, transparent 62%);
+      transform: translateX(-70%); opacity: 0;
     }
-    @media (hover: hover) and (pointer: fine) {
-      .btn.primary:hover::after { animation: sheen 620ms var(--ease-out); }
+    @media (hover: hover) and (pointer: fine) { .btn.primary:hover::after { animation: sheen 720ms var(--ease-out); } }
+    .lang-btn {
+      min-height: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--line); background: transparent; color: var(--muted);
+      font: inherit; font-size: 13px;
+      transition: color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
     }
-    .ripple {
-      position: absolute;
-      border-radius: 50%;
-      background: currentColor;
-      opacity: 0.26;
-      transform: scale(0.25);
-      animation: ripple 560ms var(--ease-out) forwards;
-      pointer-events: none;
-      z-index: -1;
+    @media (hover: hover) and (pointer: fine) { .lang-btn:hover { color: var(--ink); border-color: var(--line-strong); } }
+
+    /* ---- Hero --------------------------------------------------------- */
+    .hero { display: grid; gap: clamp(28px, 5vw, 64px); padding-block: clamp(44px, 7vw, 96px) clamp(32px, 5vw, 64px); align-items: center; }
+    @media (min-width: 980px) { .hero { grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); } }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; color: var(--muted); font-size: 13px; }
+    .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--warm); }
+    .display { margin: 0 0 22px; font-size: clamp(32px, 4.6vw, 56px); line-height: 1.06; letter-spacing: -0.038em; font-weight: 640; }
+    html.zh .display { font-size: clamp(28px, 4vw, 48px); line-height: 1.2; letter-spacing: -0.02em; word-break: keep-all; }
+    .display .line { display: block; overflow: hidden; padding-block: 0.04em; }
+    .display .line > span[data-lang] { display: block; }
+    .lead { max-width: 46ch; margin: 0 0 30px; color: var(--ink-soft); font-size: 17px; }
+    html.zh .lead { font-size: 16px; max-width: 34em; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .meta { margin: 0; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+    /* ---- Hero demo ---------------------------------------------------- */
+    .hero-visual { position: relative; min-width: 0; }
+    .demo-card {
+      position: relative; z-index: 1; min-width: 0;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      box-shadow: var(--shadow-lift); overflow: hidden;
     }
-    .meta { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .kicker {
-      display: inline-flex; align-items: center; gap: 8px;
-      margin: 16px 0 0; padding: 5px 13px;
-      border: 1px solid var(--border); border-radius: 999px;
-      background: var(--card); color: var(--muted); font-size: 13px;
-    }
-    .hero-demo { margin: 30px auto 0; max-width: 780px; text-align: start; }
-    .demo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .demo-example {
-      min-width: 0;
-      padding: 14px 16px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-    .demo-example h3 { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
-    .demo-line { position: relative; margin: 0; overflow-wrap: anywhere; }
-    .demo-line mark {
-      background: var(--code-bg);
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: .2em;
-    }
-    .demo-line.is-playing > :not(.demo-typing) { color: transparent; background: transparent; text-decoration: none; }
-    .demo-line.is-playing mark { background: transparent; }
+    .demo-top { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .demo-top .dot { width: 8px; height: 8px; border-radius: 3px; background: #07c160; }
+    .demo-top .grow { flex: 1; }
+    .demo-top .tag { padding: 1px 7px; border: 1px solid var(--line); border-radius: 5px; font-size: 10.5px; }
+    .demo-body { display: grid; gap: 0; }
+    .demo-block { padding: 16px 18px; min-width: 0; }
+    .demo-block + .demo-block { border-top: 1px solid var(--line); background: var(--field); }
+    .demo-label { display: flex; align-items: center; gap: 8px; margin: 0 0 7px; color: var(--muted); font-size: 12px; }
+    .demo-label .badge { padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--warm) 12%, transparent); color: var(--warm); font-size: 10.5px; }
+    .demo-line { position: relative; margin: 0; font-size: 14.5px; line-height: 1.7; overflow-wrap: anywhere; }
+    .demo-line mark { background: transparent; color: inherit; text-decoration: underline; text-decoration-color: var(--warm); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+    .demo-line.is-playing > :not(.demo-typing) { color: transparent; text-decoration: none; }
     .demo-typing { position: absolute; inset: 0; pointer-events: none; }
-    .demo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; }
-    .demo-actions p { margin: 0; flex: 1 1 220px; color: var(--muted); font-size: 13px; }
-    .demo-actions button { font: inherit; font-size: 13px; padding: 8px 12px; cursor: pointer; }
-    .compare .card p { font-size: 14.5px; }
-    section { margin-top: 52px; }
-    h2 { font-size: 24px; margin: 0 0 18px; letter-spacing: -0.01em; text-wrap: balance; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
-    .card {
-      position: relative;
-      overflow: hidden;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      transition:
-        transform 220ms var(--ease-out),
-        box-shadow 220ms var(--ease-out),
-        border-color 160ms ease;
+    .demo-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 16px; border-top: 1px solid var(--line); }
+    .demo-foot p { flex: 1 1 220px; margin: 0; color: var(--muted); font-size: 12.5px; }
+    .demo-foot .btn { min-height: 36px; padding: 0 14px; font-size: 13px; }
+    .keycaps { display: none; gap: 6px; justify-content: flex-end; margin-top: 14px; padding-inline-end: 6px; }
+    .keycaps span {
+      display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500;
+      box-shadow: 0 1px 0 var(--line);
     }
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 68%);
-      opacity: 0;
-      transition: opacity var(--dur-2) var(--ease-out);
-      pointer-events: none;
+    @media (min-width: 980px) { .keycaps { display: flex; } }
+
+    /* ---- Facts -------------------------------------------------------- */
+    .facts { display: grid; gap: 20px; padding-block: 8px 4px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    @media (min-width: 720px) { .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; } }
+    .fact { padding-block: 22px; min-width: 0; }
+    @media (min-width: 720px) { .fact + .fact { border-inline-start: 1px solid var(--line); padding-inline-start: 26px; } }
+    .fact b { display: block; font-size: clamp(26px, 3vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+    .fact span { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; }
+
+    /* ---- Sections ----------------------------------------------------- */
+    .section { padding-block: clamp(52px, 8vw, 104px) 0; }
+    .section-head { display: grid; gap: 10px 20px; margin-bottom: clamp(24px, 3vw, 40px); }
+    @media (min-width: 820px) { .section-head { grid-template-columns: 64px minmax(0, 1fr); align-items: baseline; } }
+    .section-head .index { color: var(--warm); }
+    .section-head h2 { margin: 0; font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.03em; line-height: 1.15; text-wrap: balance; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 15px; max-width: 54ch; }
+    @media (min-width: 820px) { .section-head p { grid-column: 2; } }
+
+    /* ---- Capabilities: editorial rows --------------------------------- */
+    .rows { border-top: 1px solid var(--line); }
+    .row {
+      display: grid; gap: 8px 24px; padding-block: 26px; min-width: 0;
+      border-bottom: 1px solid var(--line); position: relative;
+      transition: background-color var(--dur-2) var(--ease-out);
     }
+    @media (min-width: 760px) { .row { grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; } }
+    .row .num { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: 0.08em; }
+    .row h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 18px; letter-spacing: -0.01em; }
+    .row h3 svg { width: 19px; height: 19px; flex: none; color: var(--warm); }
+    .row p { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 52ch; }
     @media (hover: hover) and (pointer: fine) {
-      .card:hover { transform: translateY(-3px); box-shadow: var(--lift-shadow); border-color: color-mix(in srgb, var(--text) 16%, var(--border)); }
-      .card:hover::before { opacity: 1; }
+      .row:hover { background: color-mix(in srgb, var(--ink) 3%, transparent); }
+      .row:hover .num { color: var(--ink); }
     }
-    .card > * { position: relative; }
-    .card h3 { margin: 0 0 8px; font-size: 16px; }
-    .capabilities h3 { display: flex; align-items: flex-start; gap: 8px; }
-    .capabilities svg { width: 19px; height: 19px; margin-top: 3px; flex: none; color: var(--muted); }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .shot {
-      position: relative;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      margin: 0;
-      transform-style: preserve-3d;
-      transition:
-        transform 200ms var(--ease-out),
-        box-shadow 260ms var(--ease-out),
-        border-color 160ms ease;
+
+    /* ---- Compare ------------------------------------------------------ */
+    .diptych { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+    @media (min-width: 820px) { .diptych { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .diptych > div { background: var(--surface); padding: clamp(22px, 3vw, 34px); min-width: 0; }
+    .diptych > div.is-muted { background: color-mix(in srgb, var(--field) 70%, var(--surface)); }
+    .diptych h3 { margin: 0 0 10px; font-size: 17px; letter-spacing: -0.01em; }
+    .diptych p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .diptych .is-muted h3 { color: var(--muted); }
+    .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-top: 18px; }
+    .who b { font-size: 13px; font-weight: 600; }
+    .who span { color: var(--muted); font-size: 14px; }
+
+    /* ---- Plates (screenshots) ----------------------------------------- */
+    .plates { display: grid; gap: clamp(16px, 2vw, 24px); grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 900px) { .plates { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); } }
+    .plate {
+      display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; margin: 0;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out), border-color 260ms var(--ease-out);
     }
-    .shot img { width: 100%; height: auto; display: block; transition: transform 320ms var(--ease-soft); }
-    .shot figcaption {
-      padding: 10px 14px;
-      font-size: 13px;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      transition: color var(--dur-2) var(--ease-out);
-    }
+    .plate.wide { grid-column: 1 / -1; width: 100%; max-width: 780px; justify-self: center; }
+    .plate img { display: block; width: 100%; height: auto; background: var(--field); transition: transform 380ms var(--ease-soft); }
+    .plate figcaption { display: flex; align-items: baseline; gap: 10px; padding: 13px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .plate figcaption .n { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--warm); }
     @media (hover: hover) and (pointer: fine) {
-      .shot:hover { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); box-shadow: var(--lift-shadow); }
-      .shot:hover img { transform: scale(1.028); }
-      .shot:hover figcaption { color: var(--text); }
-      .shot:hover::after { animation: sheen 620ms var(--ease-out); }
+      .plate:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--line-strong); }
+      .plate:hover img { transform: scale(1.012); }
     }
-    .shot::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 0.18) 50%, transparent 60%);
-      transform: translateX(-120%);
-      pointer-events: none;
+
+    /* ---- Install terminal --------------------------------------------- */
+    .terminal {
+      position: relative; min-width: 0; border-radius: 18px; overflow: hidden;
+      background: #100f0d; color: #ece7de; border: 1px solid #26221c;
+      box-shadow: var(--shadow-lift);
     }
-    .install-steps { display: grid; gap: 8px; margin: 0; padding-inline-start: 1.5em; font-size: 14px; }
-    .install-steps li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
-    pre {
-      margin: 4px 0 0;
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      overflow-x: auto;
-      font-size: 13px;
-      line-height: 1.5;
-      user-select: text;
-    }
-    .install-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 8px 0 12px; }
-    .install-actions[hidden] { display: none; }
+    @media (prefers-color-scheme: dark) { .terminal { border-color: #322c24; } }
+    .terminal-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #26221c; color: #9b9284; font-size: 12px; }
+    .terminal-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a332b; }
+    .terminal-bar .grow { flex: 1; }
+    .install-steps { list-style: none; margin: 0; padding: 8px 0 4px; }
+    .install-steps li { display: grid; gap: 6px; padding: 12px 16px 16px; min-width: 0; }
+    .install-steps li + li { border-top: 1px solid #1e1a15; }
+    .install-steps .step-label { display: flex; align-items: center; gap: 8px; color: #a99f90; font-size: 12px; }
+    .install-steps .step-label b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #6f675b; font-weight: 400; }
+    .install-steps pre { margin: 0; max-width: 100%; overflow-x: auto; padding: 10px 12px; border-radius: 10px; background: #17140f; border: 1px solid #221d17; }
+    .install-steps code { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace; font-size: 12.5px; line-height: 1.7; color: #e7e0d4; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .terminal-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 16px; border-top: 1px solid #26221c; }
     .copy-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      min-width: 12em;
-      gap: 6px;
-      padding: 5px 10px;
-      font: inherit;
-      font-size: 13px;
-      color: var(--text);
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background-color var(--dur-2);
+      display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px;
+      border-radius: 999px; border: 1px solid #3a332b; background: #1b1712; color: #ece7de;
+      font: inherit; font-size: 13px; cursor: pointer;
+      transition: background-color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), transform var(--dur-1) var(--ease-out);
     }
-    .copy-btn[hidden], .demo-actions button[hidden], .lang-btn[hidden] { display: none; }
-    @media (hover: hover) and (pointer: fine) { .copy-btn:hover { background: var(--code-bg); } }
-    .copy-btn svg { width: 14px; height: 14px; flex: none; }
-    .install-feedback { min-height: 1.5em; margin: 0; color: var(--text); font-size: 13px; overflow-wrap: anywhere; }
+    .copy-btn svg { width: 14px; height: 14px; }
+    .copy-btn:active { transform: scale(0.97); }
+    @media (hover: hover) and (pointer: fine) { .copy-btn:hover { background: #241f18; border-color: #4a4237; } }
+    .install-feedback { margin: 0; color: #a99f90; font-size: 12.5px; }
     .note {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 18px;
-      font-size: 14px;
-      color: var(--muted);
+      margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
+      color: var(--muted); font-size: 13px; background: var(--surface);
     }
-    footer {
-      margin-top: 64px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--muted);
+    .note code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+
+    /* ---- Footer ------------------------------------------------------- */
+    .site-foot { margin-top: clamp(56px, 8vw, 110px); padding-block: 28px 40px; border-top: 1px solid var(--line); }
+    .foot-top { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 13px; color: var(--muted); }
+    .foot-top a { color: var(--muted); text-decoration: none; }
+    @media (hover: hover) and (pointer: fine) { .foot-top a:hover { color: var(--ink); } }
+    .wordmark {
+      margin: clamp(28px, 5vw, 56px) 0 0; font-size: clamp(56px, 13vw, 168px); line-height: 0.85;
+      letter-spacing: -0.05em; font-weight: 650; color: var(--ink); opacity: 0.09; user-select: none;
     }
-    footer a { color: var(--muted); text-decoration: none; }
-    @media (hover: hover) and (pointer: fine) { footer a:hover { color: var(--text); } }
-    footer a { transition: color var(--dur-2) var(--ease-out); }
-    [data-lang="zh"] { display: none; }
-    html.zh [data-lang="en"] { display: none; }
-    html.zh [data-lang="zh"] { display: initial; }
-    html.zh div[data-lang="zh"], html.zh section[data-lang="zh"] { display: block; }
-    html.zh p[data-lang="zh"], html.zh h1[data-lang="zh"], html.zh h2[data-lang="zh"] { display: block; }
-    @media (max-width: 620px) {
-      .container { padding-top: 20px; }
-      nav { flex-wrap: wrap; row-gap: 8px; padding-bottom: 16px; }
-      .nav-links { width: 100%; justify-content: flex-start; gap: 14px; }
-      .lang-btn { margin-left: auto; }
-      header.hero { padding-top: 28px; }
-      header.hero img.icon { width: 64px; height: 64px; margin-bottom: 10px; }
-      .kicker { margin: 0 0 8px; }
-      .lead { margin-bottom: 20px; font-size: 15px; line-height: 1.55; }
-      .hero-demo { margin-top: 20px; }
-      .demo-pair, .grid, .shots { grid-template-columns: minmax(0, 1fr); }
-    }
-    .scroll-progress {
-      position: fixed;
-      inset: 0 0 auto;
-      height: 2px;
-      z-index: 50;
-      pointer-events: none;
-    }
-    .scroll-progress span {
-      display: block;
-      height: 100%;
-      background: linear-gradient(90deg, color-mix(in srgb, var(--text) 35%, transparent), var(--text));
-      transform: scaleX(0);
-      transform-origin: 0 50%;
-      opacity: 0.75;
-    }
-    /* Motion layer. Class is added before first paint, so no-JS and reduced-motion users see static content. */
-    html.js-motion :where(
-      .hero h1, .hero .lead, .hero .cta-row, .hero .meta,
-      section > h2, .card, .shot, .note, footer > div
-    ) { opacity: 0; transform: translate3d(0, 16px, 0); }
+
+    /* ---- Motion ------------------------------------------------------- */
+    html.js-motion [data-reveal] { opacity: 0; transform: translate3d(0, 18px, 0); }
     html.js-motion .is-in {
-      opacity: 1;
-      transform: none;
-      transition: opacity 480ms var(--ease-soft), transform 480ms var(--ease-soft);
+      opacity: 1; transform: none;
+      transition: opacity 560ms var(--ease-soft), transform 560ms var(--ease-soft);
       transition-delay: var(--reveal-delay, 0ms);
     }
-    @media (hover: hover) and (pointer: fine) {
-      html.js-motion .card.is-in:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--lift-shadow);
-        border-color: color-mix(in srgb, var(--text) 16%, var(--border));
-        transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), border-color 160ms ease;
-        transition-delay: 0ms;
-      }
+    html.js-motion .display .line > span[data-lang] { transform: translateY(108%); }
+    html.js-motion .display.is-in .line > span[data-lang] {
+      transform: none;
+      transition: transform 760ms var(--ease-soft);
     }
-    @media (hover: hover) and (pointer: fine) {
-      html.js-motion .shot.is-in:hover {
-        transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
-        box-shadow: var(--lift-shadow);
-        transition: transform 200ms var(--ease-out), box-shadow 260ms var(--ease-out), border-color 160ms ease;
-        transition-delay: 0ms;
-      }
+    html.js-motion .display.is-in .line:nth-child(1) > span[data-lang] { transition-delay: 40ms; }
+    html.js-motion .display.is-in .line:nth-child(2) > span[data-lang] { transition-delay: 110ms; }
+    html.js-motion .display.is-in .line:nth-child(3) > span[data-lang] { transition-delay: 180ms; }
+    html.js-motion .hero-visual { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.99); }
+    html.js-motion .hero-visual.is-in {
+      opacity: 1; transform: none;
+      transition: opacity 720ms var(--ease-soft), transform 720ms var(--ease-soft);
+      transition-delay: 140ms;
     }
-    @keyframes drift {
-      from { transform: translate3d(-2%, 0, 0) scale(1); }
-      to { transform: translate3d(2%, -2%, 0) scale(1.06); }
-    }
-    @keyframes hero-pop {
-      from { opacity: 0; transform: scale(0.9) translateY(10px); }
-      to { opacity: 1; transform: none; }
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+    html.js-motion .keycaps span:nth-child(2) { animation: key 3.4s var(--ease-out) 600ms infinite; }
+    html.js-motion .keycaps span:nth-child(4) { animation: key 3.4s var(--ease-out) 2200ms infinite; }
+    @keyframes key {
+      0%, 92%, 100% { transform: translateY(0); box-shadow: 0 1px 0 var(--line); }
+      95% { transform: translateY(1.5px); box-shadow: none; }
     }
     @keyframes ripple {
-      to { transform: scale(2.4); opacity: 0; }
+      to { transform: scale(2.6); opacity: 0; }
     }
     @keyframes sheen {
       from { transform: translateX(-120%); opacity: 1; }
       to { transform: translateX(120%); opacity: 0; }
     }
+    .scroll-progress { position: fixed; inset: 0 0 auto; height: 2px; z-index: 60; pointer-events: none; }
+    .scroll-progress span { display: block; height: 100%; background: var(--warm); transform: scaleX(0); transform-origin: 0 50%; opacity: 0.9; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
-      .demo-line.is-playing > :not(.demo-typing) { color: inherit; }
-      .demo-line.is-playing mark { background: var(--code-bg); }
-      .demo-typing { display: none; }
-      .btn:active, .lang-btn:active,
-      .card:hover, .shot:hover, .shot:hover img,
-      html.js-motion .card.is-in:hover, html.js-motion .shot.is-in:hover { transform: none !important; }
-      .btn.primary:hover::after, .shot:hover::after { display: none !important; }
-      .btn, .lang-btn, .copy-btn, .shot, .shot img { transition-property: opacity, color, background-color, border-color, box-shadow; }
+      html.js-motion [data-reveal], html.js-motion .hero-visual { opacity: 1; transform: none; }
+      html.js-motion .display .line > span[data-lang] { transform: none; }
+      .btn:active, .copy-btn:active { transform: none; }
+      .plate:hover, .plate:hover img { transform: none; }
+      .btn.primary:hover::after { display: none; }
     }
   </style>
   <script>
@@ -465,245 +386,301 @@
       document.documentElement.classList.add('js-motion');
     }
   </script>
-  <noscript><style>
-    .hero-demo [data-lang="zh"] { display: block; margin-top: 4px; }
-    .hero-demo button[hidden] { display: none; }
-  </style></noscript>
 </head>
 <body>
+  <a class="skip" href="#main"><span data-lang="en">Skip to content</span><span data-lang="zh">跳到主要内容</span></a>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
-  <div class="container">
-    <nav>
+
+  <header class="site-head" id="siteHead">
+    <div class="wrap head-inner">
       <a class="brand" href="https://meteordu.github.io/bubuddy/">
-        <img src="assets/app-icon.png" alt="Bubuddy icon">
-        <span>Bubuddy</span>
+        <img src="assets/app-icon.png" width="26" height="26" alt="Bubuddy icon">
+        <span>bubuddy</span>
       </a>
-      <div class="nav-links">
-        <a href="https://github.com/meteordu/bubuddy">GitHub</a>
-        <a href="https://github.com/meteordu/bubuddy/releases/latest">Releases</a>
-        <a href="https://github.com/meteordu/bubuddy/issues">Issues</a>
+      <nav class="head-nav" aria-label="Sections">
+        <a href="#features"><span data-lang="en">Capabilities</span><span data-lang="zh">功能</span></a>
+        <a href="#compare"><span data-lang="en">Why bubuddy</span><span data-lang="zh">为什么</span></a>
+        <a href="#shots"><span data-lang="en">Screens</span><span data-lang="zh">界面</span></a>
+        <a href="#install"><span data-lang="en">Install</span><span data-lang="zh">安装</span></a>
+      </nav>
+      <div class="head-actions">
+        <a class="plain" href="https://github.com/meteordu/bubuddy">GitHub</a>
+        <a class="btn primary sm" href="https://github.com/meteordu/bubuddy/releases/latest">
+          <span data-lang="en">Download</span><span data-lang="zh">下载</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+        </a>
         <button class="lang-btn" id="langToggle" type="button" hidden>中文</button>
       </div>
-    </nav>
+    </div>
+  </header>
 
-    <header class="hero">
-      <img class="icon" src="assets/app-icon.png" alt="Bubuddy macOS app icon">
-      <h1 data-lang="en">Bubuddy — macOS AI Writing Assistant &amp; Desktop Pet</h1>
-      <h1 data-lang="zh">Bubuddy — macOS AI 写作助手与桌面宠物（布布）</h1>
-      <p class="kicker">
-        <span data-lang="en">Before you send: the facts stay put.</span>
-        <span data-lang="zh">发送前，把话理顺：数字、日期、条件一个不改。</span>
-      </p>
-
-      <p class="lead" data-lang="en">
-        Bubuddy is a macOS desktop app uniting an AI writing assistant, a desktop pet (布布), a keyboard companion, and schedule-based expression management. Select any draft, press a hotkey, and use one-click actions to polish, rewrite, shorten, translate, or improve prompts inside your workflow.
-      </p>
-      <p class="lead" data-lang="zh">
-        运行在 macOS 上的桌面应用，融合 AI 文本润色、桌面宠物（布布）、键盘陪伴与日程表情管理。选中草稿、按快捷键即可一键润色、改写、精简、翻译或优化提示词，布布在桌面上陪你打字并按日程切换表情。
-      </p>
-
-      <div class="cta-row">
-        <a class="btn primary" href="https://github.com/meteordu/bubuddy/releases/latest">
-          <span data-lang="en">Download for macOS (v0.2.127)</span>
-          <span data-lang="zh">下载 macOS 版 (v0.2.127)</span>
-        </a>
-        <a class="btn" href="https://edgeone.gh-proxy.org/https://github.com/meteordu/bubuddy/releases/download/v0.2.127/bubuddy_0.2.127_aarch64.dmg">
-          <span data-lang="en">China Fast Mirror</span>
-          <span data-lang="zh">国内高速下载</span>
-        </a>
-        <a class="btn" href="https://github.com/meteordu/bubuddy">
-          <span data-lang="en">View on GitHub</span>
-          <span data-lang="zh">查看 GitHub 仓库</span>
-        </a>
-      </div>
-      <div class="meta">
-        <span data-lang="en">Version 0.2.127 · ~33 MiB DMG · Apple silicon (arm64) · macOS 13.0 or later</span>
-        <span data-lang="zh">当前版本 0.2.127 · 约 33 MiB DMG · Apple 芯片 (arm64) · macOS 13.0 或更新版本</span>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-lang="en">macOS 13+ · Apple silicon · works offline</span><span data-lang="zh">macOS 13+ · Apple 芯片 · 离线可用</span></p>
+        <h1 class="display" id="heroTitle">
+          <span class="line"><span data-lang="en">Bubuddy — macOS</span><span data-lang="zh">Bubuddy — macOS</span></span>
+          <span class="line"><span data-lang="en">AI Writing Assistant</span><span data-lang="zh">AI 写作助手</span></span>
+          <span class="line"><span data-lang="en">&amp; Desktop Pet</span><span data-lang="zh">与桌面宠物（布布）</span></span>
+        </h1>
+        <p class="lead" data-lang="en">Select any draft, press a shortcut, and polish it in place. Numbers, dates and conditions are locked before the request and checked after it — 布布 keeps you company while you type.</p>
+        <p class="lead" data-lang="zh">选中任意草稿，按快捷键就地润色。数字、日期和限制条件在请求前锁定、返回后核对；布布在桌面上陪你打字。</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/meteordu/bubuddy/releases/latest">
+            <span data-lang="en">Download for macOS (v0.2.127)</span>
+            <span data-lang="zh">下载 macOS 版 (v0.2.127)</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+          </a>
+          <a class="btn" href="https://edgeone.gh-proxy.org/https://github.com/meteordu/bubuddy/releases/download/v0.2.127/bubuddy_0.2.127_aarch64.dmg">
+            <span data-lang="en">China mirror</span><span data-lang="zh">国内高速下载</span>
+          </a>
+        </div>
+        <p class="meta"><span data-lang="en">v0.2.127 · ~33 MiB DMG · arm64 · macOS 13.0+</span><span data-lang="zh">v0.2.127 · 约 33 MiB DMG · arm64 · macOS 13.0+</span></p>
       </div>
 
-      <div class="hero-demo" role="group" aria-label="Polishing example" id="polishExample">
-        <div class="demo-pair">
-          <div class="demo-example">
-            <h3><span data-lang="en">Original</span><span data-lang="zh" lang="zh-CN">原文</span></h3>
-            <p class="demo-line"><span data-lang="en">So, I’ll try to get you the proposal by Friday, but we still need the supplier to confirm the quote.</span><span data-lang="zh" lang="zh-CN">那个，方案我尽量周五前发你，报价还得等供应商确认。</span></p>
+      <div class="hero-visual">
+        <div class="demo-card" role="group" aria-label="Polishing example" id="polishExample">
+          <div class="demo-top">
+            <span class="dot" aria-hidden="true"></span>
+            <span data-lang="en">WeChat · replying to a client</span>
+            <span data-lang="zh">微信 · 回复客户</span>
+            <span class="grow"></span>
+            <span class="tag"><span data-lang="en">Example</span><span data-lang="zh">示例</span></span>
           </div>
-          <div class="demo-example">
-            <h3><span data-lang="en">Polished</span><span data-lang="zh" lang="zh-CN">润色后</span></h3>
-            <p class="demo-line" id="polishedExample"><span data-lang="en">I’ll <mark>aim to send you the proposal by Friday</mark>. The <mark>quote still needs supplier confirmation</mark>.</span><span data-lang="zh" lang="zh-CN">方案我会<mark>尽量在周五前</mark>发给你。<mark>报价还需等供应商确认</mark>。</span></p>
+          <div class="demo-body">
+            <div class="demo-block">
+              <p class="demo-label"><span data-lang="en">Original</span><span data-lang="zh">原文</span></p>
+              <p class="demo-line"><span data-lang="en">So, I’ll try to get you the proposal by Friday, but the quote still needs the supplier.</span><span data-lang="zh">那个，方案我尽量周五前发你，报价还得等供应商确认。</span></p>
+            </div>
+            <div class="demo-block">
+              <p class="demo-label"><span data-lang="en">Polished</span><span data-lang="zh">润色后</span><span class="badge"><span data-lang="en">facts kept</span><span data-lang="zh">原意保留</span></span></p>
+              <p class="demo-line" id="polishedExample"><span data-lang="en">I’ll <mark>send the proposal by Friday</mark>. The <mark>quote still needs supplier confirmation</mark>.</span><span data-lang="zh">方案我会<mark>尽量在周五前</mark>发给你。<mark>报价还需等供应商确认</mark>。</span></p>
+            </div>
+          </div>
+          <div class="demo-foot">
+            <p><span data-lang="en">Friday is the target; the quote is pending.</span><span data-lang="zh">尽量周五前发，报价仍待确认。</span></p>
+            <button type="button" class="btn" id="playPolish" hidden>
+              <span data-lang="en">Play example</span><span data-lang="zh">播放演示</span>
+            </button>
           </div>
         </div>
-        <div class="demo-actions">
-          <p><span data-lang="en">Kept in the rewrite: Friday is the target, and the quote is pending.</span><span data-lang="zh" lang="zh-CN">原意保留：尽量周五前发方案，报价仍待供应商确认。</span></p>
-          <button type="button" class="btn" id="playPolish" hidden><span data-lang="en">Play example</span><span data-lang="zh">播放润色演示</span></button>
-        </div>
-      </div>
-    </header>
-
-    <section>
-      <h2 data-lang="en">Core Capabilities</h2>
-      <h2 data-lang="zh">核心能力</h2>
-      <!-- Four capability icons from Lucide 0.577.0 (ISC and Feather MIT). See assets/lucide-LICENSE.txt. -->
-      <div class="grid capabilities">
-        <div class="card">
-          <h3><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-pen-line" aria-hidden="true" focusable="false"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"></path><path d="M14.487 7.858A1 1 0 0 1 14 7V2"></path><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"></path><path d="M8 18h1"></path></svg><span data-lang="en">AI Writing Assistant</span><span data-lang="zh">AI 文本润色</span></h3>
-          <p data-lang="en">Select a draft, press a hotkey or right-click, and run one-click polish, rewrite, shorten, translate, or improve prompts. Review diffs before replacing.</p>
-          <p data-lang="zh">选中草稿，按快捷键或右键菜单即可一键润色、改写、精简、翻译或优化提示词。支持对照原文预览与核对数字、日期和限制条件。</p>
-        </div>
-        <div class="card">
-          <h3><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-paw-print" aria-hidden="true" focusable="false"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"></path></svg><span data-lang="en">Desktop Pet (布布)</span><span data-lang="zh">桌面宠物（布布）</span></h3>
-          <p data-lang="en">Includes 60 built-in outfits, companion scenes, and offline-ready assets. Import your own PNG or GIF reactions.</p>
-          <p data-lang="zh">内置完整角色、60 套衣橱造型与陪伴场景，离线可用。支持导入自定义 PNG 或 GIF 表情。</p>
-        </div>
-        <div class="card">
-          <h3><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-keyboard" aria-hidden="true" focusable="false"><path d="M10 8h.01"></path><path d="M12 12h.01"></path><path d="M14 8h.01"></path><path d="M16 12h.01"></path><path d="M18 8h.01"></path><path d="M6 8h.01"></path><path d="M7 16h10"></path><path d="M8 12h.01"></path><rect width="20" height="16" x="2" y="4" rx="2"></rect></svg><span data-lang="en">Keyboard Companion</span><span data-lang="zh">键盘陪伴</span></h3>
-          <p data-lang="en">Reaches for the same key you press while typing. Adjust pet size, keyboard direction, and key sound effects.</p>
-          <p data-lang="zh">实时跟着你敲击对应键帽。支持调整桌宠大小、键盘方向和按键音效。</p>
-        </div>
-        <div class="card">
-          <h3><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days" aria-hidden="true" focusable="false"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg><span data-lang="en">Schedule Expressions</span><span data-lang="zh">日程表情管理</span></h3>
-          <p data-lang="en">Set weekday and weekend presets so Bubuddy switches expressions from work to lunch and breaks automatically.</p>
-          <p data-lang="zh">按工作日与周末预设时间表，让布布在不同时段自动切换对应动作和表情。</p>
+        <div class="keycaps" aria-hidden="true">
+          <span>E</span><span>N</span><span>K</span><span>A</span>
         </div>
       </div>
     </section>
 
-    <section class="compare">
-      <h2 data-lang="en">Why not just ask an AI?</h2>
-      <h2 data-lang="zh">为什么不是直接问 AI？</h2>
-      <div class="grid">
-        <div class="card">
-          <h3><span data-lang="en">Ask an AI directly</span><span data-lang="zh">直接问 AI</span></h3>
-          <p data-lang="en">Copy, switch windows, paste, copy back. It tends to rewrite, expand and change the tone; whether your numbers survive depends on the prompt.</p>
-          <p data-lang="zh">复制 → 切窗口 → 粘贴 → 再复制回来。它倾向重写、扩写、换语气；数字能不能保住，取决于提示词。</p>
+    <section class="facts wrap" aria-label="Facts">
+      <div class="fact" data-reveal><b>60</b><span data-lang="en">built-in outfits and companion scenes</span><span data-lang="zh">套内置衣橱造型与陪伴场景</span></div>
+      <div class="fact" data-reveal><b>0</b><span data-lang="en">cloud steps to open the pet or the sample</span><span data-lang="zh">个云端步骤，桌宠与示例离线可用</span></div>
+      <div class="fact" data-reveal><b>1</b><span data-lang="en">shortcut: select, press, compare, keep</span><span data-lang="zh">个快捷键：选中、按下、对照、保留</span></div>
+    </section>
+
+    <section class="section wrap" id="features" aria-labelledby="featuresTitle">
+      <div class="section-head" data-reveal>
+        <span class="index mono">01</span>
+        <h2 id="featuresTitle"><span data-lang="en">Four things, one small app</span><span data-lang="zh">四件事，一个小应用</span></h2>
+        <p><span data-lang="en">Each one removes a step you would otherwise do by hand.</span><span data-lang="zh">每一件，都替你省掉一步手动操作。</span></p>
+      </div>
+      <div class="rows">
+        <div class="row" data-reveal>
+          <span class="num">01</span>
+          <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/><path d="M8 18h1"/></svg><span data-lang="en">AI writing assistant</span><span data-lang="zh">AI 文本润色</span></h3>
+          <p data-lang="en">Polish, rewrite, shorten, translate or improve a prompt from the selection. Compare the diff before anything is written back.</p>
+          <p data-lang="zh">选中即可润色、改写、精简、翻译或优化提示词；写回前先看对照，确认后再替换。</p>
         </div>
-        <div class="card">
+        <div class="row" data-reveal>
+          <span class="num">02</span>
+          <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg><span data-lang="en">Desktop pet (布布)</span><span data-lang="zh">桌面宠物（布布）</span></h3>
+          <p data-lang="en">60 outfits, companion scenes and offline assets. Import your own PNG or GIF reactions when you want a different look.</p>
+          <p data-lang="zh">60 套衣橱造型、陪伴场景与离线素材；想换风格时，也可以导入自己的 PNG、GIF 表情。</p>
+        </div>
+        <div class="row" data-reveal>
+          <span class="num">03</span>
+          <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg><span data-lang="en">Keyboard companion</span><span data-lang="zh">键盘陪伴</span></h3>
+          <p data-lang="en">Reaches for the key you just pressed. Adjust the pet size, keyboard direction and key sound.</p>
+          <p data-lang="zh">你敲哪个键，它就按哪个键帽。桌宠大小、键盘方向和按键音效都能调。</p>
+        </div>
+        <div class="row" data-reveal>
+          <span class="num">04</span>
+          <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg><span data-lang="en">Schedule expressions</span><span data-lang="zh">日程表情管理</span></h3>
+          <p data-lang="en">Weekday and weekend presets switch the expression from work to lunch and back, without you touching it.</p>
+          <p data-lang="zh">工作日与周末分别预设，从工作到午饭、再回工作，表情自己换，不用你管。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="compare" aria-labelledby="compareTitle">
+      <div class="section-head" data-reveal>
+        <span class="index mono">02</span>
+        <h2 id="compareTitle"><span data-lang="en">Why not just ask an AI?</span><span data-lang="zh">为什么不直接问 AI？</span></h2>
+        <p><span data-lang="en">The difference is not the model. It is where the text goes, and what happens to the numbers.</span><span data-lang="zh">差别不在模型，而在文字去了哪里、数字被怎么对待。</span></p>
+      </div>
+      <div class="diptych" data-reveal>
+        <div class="is-muted">
+          <h3><span data-lang="en">Asking an AI directly</span><span data-lang="zh">直接问 AI</span></h3>
+          <p data-lang="en">Copy, switch windows, paste, copy back. It tends to rewrite and expand, and whether your numbers survive depends on the prompt.</p>
+          <p data-lang="zh">复制、切窗口、粘贴、再复制回来。它倾向重写和扩写，数字能不能保住，取决于你怎么写提示词。</p>
+        </div>
+        <div>
           <h3><span data-lang="en">With bubuddy</span><span data-lang="zh">用 bubuddy</span></h3>
-          <p data-lang="en">Select in the original box and double-tap Control. It only smooths the wording: numbers, dates and conditions are locked before the request and checked after it. If a check fails, nothing is written back.</p>
-          <p data-lang="zh">在原输入框里选中，双击 Control。只理表达：数字、日期和限制条件在请求前锁定、返回后核对；核验不过就不写回。</p>
+          <p data-lang="en">Select in the box you are already writing in and press once. Numbers, dates and conditions are locked before the request, then checked after it — if a check fails, nothing is written back.</p>
+          <p data-lang="zh">就在原来的输入框里选中、按一次。数字、日期与限制条件在请求前锁定、返回后核对；核验不过，不写回。</p>
         </div>
-        <div class="card">
-          <h3><span data-lang="en">Who it is for</span><span data-lang="zh">适合谁</span></h3>
-          <p data-lang="en">People who send messages every day and cannot afford a wrong number: client replies, requirements, parent notices, and drafts handed to an AI.</p>
-          <p data-lang="zh">每天要发消息、又怕改错一个数字的人：客户回复、需求说明、家长通知，以及发给 AI 的草稿。</p>
-        </div>
+      </div>
+      <p class="who"><b><span data-lang="en">Who it is for</span><span data-lang="zh">适合谁</span></b><span data-lang="en">Client replies, requirement notes, parent notices, and drafts you hand to an AI.</span><span data-lang="zh">客户回复、需求说明、家长通知，以及你准备交给 AI 的草稿。</span></p>
+    </section>
+
+    <section class="section wrap" id="shots" aria-labelledby="shotsTitle">
+      <div class="section-head" data-reveal>
+        <span class="index mono">03</span>
+        <h2 id="shotsTitle"><span data-lang="en">What it looks like</span><span data-lang="zh">界面长什么样</span></h2>
+        <p><span data-lang="en">Three real screens: polishing, the pet and schedule, and the first-run guide.</span><span data-lang="zh">三张真实界面：润色、桌宠与日程、首次打开的引导。</span></p>
+      </div>
+      <div class="plates">
+        <figure class="plate" data-reveal>
+          <img src="assets/polish.png" width="1520" height="1052" alt="Bubuddy AI text polishing panel with a diff between the original and polished text" loading="lazy" decoding="async">
+          <figcaption><span class="n">01</span><span data-lang="en">Polish in place, then compare before replacing</span><span data-lang="zh">就地润色，替换前先对照</span></figcaption>
+        </figure>
+        <figure class="plate" data-reveal>
+          <img src="assets/companion.png" width="1284" height="1180" alt="Bubuddy desktop pet, outfits and schedule presets" loading="lazy" decoding="async">
+          <figcaption><span class="n">02</span><span data-lang="en">The pet, the wardrobe and the schedule</span><span data-lang="zh">桌宠、衣橱与日程预设</span></figcaption>
+        </figure>
+        <figure class="plate wide" data-reveal>
+          <img src="assets/onboarding-demo.png" width="1260" height="1048" alt="Bubuddy first-run guide with a built-in offline example" loading="lazy" decoding="async">
+          <figcaption><span class="n">03</span><span data-lang="en">First run: a built-in example, no key required</span><span data-lang="zh">首次打开：内置示例，无需密钥</span></figcaption>
+        </figure>
       </div>
     </section>
 
-    <section>
-      <h2 data-lang="en">Screenshots</h2>
-      <h2 data-lang="zh">界面预览</h2>
-      <div class="shots">
-        <figure class="shot">
-          <img src="assets/polish.png" width="1520" height="1052" alt="Bubuddy AI text polishing preview on macOS" loading="lazy">
-          <figcaption><span data-lang="en">One-click AI polish and diff preview</span><span data-lang="zh">一键 AI 润色与原文对照预览</span></figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/companion.png" width="1284" height="1180" alt="Bubuddy desktop pet and schedule management on macOS" loading="lazy">
-          <figcaption><span data-lang="en">Desktop pet, outfits, and schedule presets</span><span data-lang="zh">桌面宠物造型与日程表情管理</span></figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/onboarding-demo.png" width="1260" height="1048" alt="Bubuddy macOS onboarding demo" loading="lazy">
-          <figcaption><span data-lang="en">Built-in onboarding draft demo</span><span data-lang="zh">内置新手引导示例草稿</span></figcaption>
-        </figure>
+    <section class="section wrap" id="install" aria-labelledby="installTitle">
+      <div class="section-head" data-reveal>
+        <span class="index mono">04</span>
+        <h2 id="installTitle"><span data-lang="en">Install from the terminal</span><span data-lang="zh">从终端安装</span></h2>
+        <p><span data-lang="en">Three commands, checksums verified against the repository.</span><span data-lang="zh">三条命令，校验和与仓库比对。</span></p>
       </div>
-    </section>
-
-    <section>
-      <h2 data-lang="en">Quick Install (CLI / AI Agent)</h2>
-      <h2 data-lang="zh">快速安装（终端 / AI Agent）</h2>
-      <ol class="install-steps" id="installSteps">
-        <li><span data-lang="en">Download the script</span><span data-lang="zh">下载脚本</span><pre tabindex="0"><code>(curl -fsSL https://cdn.jsdelivr.net/gh/meteordu/bubuddy@main/install.sh   || curl -fsSL https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh   || curl -fsSL https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh)   -o /tmp/bubuddy-install.sh</code></pre></li>
-        <li><span data-lang="en">Check before installing</span><span data-lang="zh">安装前检查</span><pre tabindex="0"><code>bash /tmp/bubuddy-install.sh --check</code></pre></li>
-        <li><span data-lang="en">Install</span><span data-lang="zh">安装</span><pre tabindex="0"><code>bash /tmp/bubuddy-install.sh</code></pre></li>
-      </ol>
-      <div class="install-actions" hidden>
-        <button type="button" id="copyInstall" class="copy-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-          <span data-lang="en">Copy all commands</span><span data-lang="zh">复制全部命令</span>
-        </button>
-        <p class="install-feedback" role="status" aria-live="polite" id="installFeedback"></p>
+      <div class="terminal" data-reveal>
+        <div class="terminal-bar"><i></i><i></i><i></i><span class="grow"></span><span class="mono">install.sh</span></div>
+        <ol class="install-steps" id="installSteps">
+          <li><span class="step-label"><b>1</b><span data-lang="en">Download the script</span><span data-lang="zh">下载脚本</span></span><pre tabindex="0"><code>(curl -fsSL https://cdn.jsdelivr.net/gh/meteordu/bubuddy@main/install.sh   || curl -fsSL https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh   || curl -fsSL https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh)   -o /tmp/bubuddy-install.sh</code></pre></li>
+          <li><span class="step-label"><b>2</b><span data-lang="en">Check before installing</span><span data-lang="zh">安装前检查</span></span><pre tabindex="0"><code>bash /tmp/bubuddy-install.sh --check</code></pre></li>
+          <li><span class="step-label"><b>3</b><span data-lang="en">Install</span><span data-lang="zh">安装</span></span><pre tabindex="0"><code>bash /tmp/bubuddy-install.sh</code></pre></li>
+        </ol>
+        <div class="terminal-foot">
+          <button type="button" id="copyInstall" class="copy-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span data-lang="en">Copy all commands</span><span data-lang="zh">复制全部命令</span>
+          </button>
+          <p class="install-feedback" role="status" aria-live="polite" id="installFeedback"></p>
+        </div>
       </div>
       <div class="note">
         <span data-lang="en">Self-signed notice: the installer is locally self-signed and not Apple-notarized. Open <code>/Applications/bubuddy.app</code> and allow it in <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> if prompted. SHA-256 checksums are verified in <code>install.sh</code> against <code>SHA256SUMS</code>.</span>
         <span data-lang="zh">签名说明：安装包为本地自签名，尚未通过 Apple 公证。安装后打开 <code>/Applications/bubuddy.app</code>，如遇拦截请前往「系统设置 → 隐私与安全性」点击「仍要打开」。脚本会基于仓库 <code>SHA256SUMS</code> 进行校验。</span>
       </div>
     </section>
+  </main>
 
-    <footer>
-      <div>
-        <a href="https://github.com/meteordu/bubuddy">github.com/meteordu/bubuddy</a> ·
-        <a href="https://github.com/meteordu/bubuddy/blob/main/guide.en.md">English Guide</a> ·
-        <a href="https://github.com/meteordu/bubuddy/blob/main/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md">使用说明</a>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-top">
+        <div>
+          <a href="https://github.com/meteordu/bubuddy">github.com/meteordu/bubuddy</a> ·
+          <a href="https://github.com/meteordu/bubuddy/blob/main/guide.en.md">English guide</a> ·
+          <a href="https://github.com/meteordu/bubuddy/blob/main/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md">使用说明</a> ·
+          <a href="https://github.com/meteordu/bubuddy/issues"><span data-lang="en">Issues</span><span data-lang="zh">反馈</span></a>
+        </div>
+        <div>Bubuddy v0.2.127 · macOS 13.0+ (arm64)</div>
       </div>
-      <div>Bubuddy v0.2.127 · macOS 13.0+ (arm64)</div>
-    </footer>
-  </div>
+      <p class="wordmark" aria-hidden="true">bubuddy</p>
+    </div>
+  </footer>
+
   <script>
     (function () {
+      var root = document.documentElement;
       var btn = document.getElementById('langToggle');
-      var reduce = !document.documentElement.classList.contains('js-motion');
       var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
       var demo = document.getElementById('polishedExample');
       var play = document.getElementById('playPolish');
+      var demoFrame = 0;
       var overlay = document.createElement('span');
       overlay.className = 'demo-typing';
       overlay.setAttribute('aria-hidden', 'true');
-      var demoFrame = 0;
+
       function stopExample() {
         cancelAnimationFrame(demoFrame);
         demo.classList.remove('is-playing');
         overlay.remove();
       }
-      function syncMotion() {
-        stopExample();
-        play.hidden = motion.matches;
-        document.documentElement.classList.toggle('js-motion', !motion.matches && !reduce);
-      }
-      motion.addEventListener('change', syncMotion);
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) stopExample();
-      });
-      syncMotion();
-      play.addEventListener('click', function () {
-        stopExample();
-        if (motion.matches) return;
-        var lang = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
-        var text = Array.from(demo.querySelector('[data-lang="' + lang + '"]').textContent);
-        var start = performance.now();
-        overlay.textContent = '';
-        demo.append(overlay);
-        demo.classList.add('is-playing');
-        function type(now) {
-          var count = Math.min(text.length, Math.floor((now - start) * text.length / 920));
-          if (count === text.length) {
-            stopExample();
-            return;
-          }
-          overlay.textContent = text.slice(0, count).join('');
-          demoFrame = requestAnimationFrame(type);
-        }
-        demoFrame = requestAnimationFrame(type);
-      });
 
-      var copyBtn = document.getElementById('copyInstall');
-      var feedback = document.getElementById('installFeedback');
       var copyState = '';
       var copying = false;
+      var feedback = document.getElementById('installFeedback');
       function updateCopyFeedback() {
-        var zh = document.documentElement.classList.contains('zh');
+        var zh = root.classList.contains('zh');
         feedback.textContent = copyState === 'success'
           ? (zh ? '已复制安装命令。' : 'Install commands copied.')
           : copyState === 'error'
             ? (zh ? '复制失败，可选中上面的命令手动复制。' : 'Could not copy. Select the commands above to copy them manually.')
             : '';
       }
-      copyBtn.parentElement.hidden = false;
+
+      function setLang(lang) {
+        stopExample();
+        var zh = lang === 'zh';
+        root.classList.toggle('zh', zh);
+        root.lang = zh ? 'zh-CN' : 'en';
+        btn.textContent = zh ? 'English' : '中文';
+        document.getElementById('polishExample').setAttribute('aria-label', zh ? '润色示例' : 'Polishing example');
+        try { localStorage.setItem('bubuddy.lang', lang); } catch (error) {}
+        updateCopyFeedback();
+      }
+
+      btn.hidden = false;
+      setLang(root.classList.contains('zh') ? 'zh' : 'en');
+      btn.addEventListener('click', function () {
+        setLang(root.classList.contains('zh') ? 'en' : 'zh');
+      });
+
+      // Demo playback: types the polished line, then returns to the static state.
+      function syncMotion() {
+        stopExample();
+        play.hidden = motion.matches;
+      }
+      if (motion.addEventListener) motion.addEventListener('change', syncMotion);
+      syncMotion();
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) stopExample();
+      });
+      play.addEventListener('click', function () {
+        stopExample();
+        if (motion.matches) return;
+        var lang = root.classList.contains('zh') ? 'zh' : 'en';
+        var source = demo.querySelector('[data-lang="' + lang + '"]');
+        if (!source) return;
+        var text = Array.from(source.textContent);
+        var start = performance.now();
+        overlay.textContent = '';
+        demo.append(overlay);
+        demo.classList.add('is-playing');
+        function type(now) {
+          var count = Math.min(text.length, Math.floor((now - start) * text.length / 900));
+          if (count >= text.length) { stopExample(); return; }
+          overlay.textContent = text.slice(0, count).join('');
+          demoFrame = requestAnimationFrame(type);
+        }
+        demoFrame = requestAnimationFrame(type);
+      });
+
+      // Copy the install commands.
+      var copyBtn = document.getElementById('copyInstall');
       copyBtn.addEventListener('click', async function () {
         if (copying) return;
         copying = true;
         copyState = '';
         updateCopyFeedback();
-        var commands = Array.from(document.querySelectorAll('#installSteps code'), function (code) {
+        var commands = Array.prototype.map.call(document.querySelectorAll('#installSteps code'), function (code) {
           return code.textContent;
         }).join('\n');
         try {
@@ -717,121 +694,60 @@
         }
       });
 
-      function setLang(lang) {
-        stopExample();
-        var zh = lang === 'zh';
-        document.documentElement.classList.toggle('zh', zh);
-        document.documentElement.lang = zh ? 'zh-CN' : 'en';
-        btn.textContent = zh ? 'English' : '中文';
-        document.getElementById('polishExample').setAttribute('aria-label', zh ? '润色示例' : 'Polishing example');
-        try { localStorage.setItem('bubuddy.lang', lang); } catch (error) {}
-        updateCopyFeedback();
-      }
-      btn.hidden = false;
-      setLang(document.documentElement.classList.contains('zh') ? 'zh' : 'en');
-      btn.addEventListener('click', function () {
-        var next = document.documentElement.classList.contains('zh') ? 'en' : 'zh';
-        setLang(next);
-      });
-      if (reduce) return;
-
-      // Scroll progress indicator.
+      // Sticky header border + scroll progress.
+      var head = document.getElementById('siteHead');
       var bar = document.querySelector('.scroll-progress span');
       var ticking = false;
-      function drawProgress() {
+      function onScroll() {
         ticking = false;
-        var doc = document.documentElement;
-        var max = doc.scrollHeight - doc.clientHeight;
-        var p = max > 0 ? Math.min(1, Math.max(0, doc.scrollTop / max)) : 0;
-        bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+        var top = window.scrollY || root.scrollTop;
+        head.classList.toggle('is-stuck', top > 8);
+        var max = root.scrollHeight - root.clientHeight;
+        bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, top / max)) : 0).toFixed(4) + ')';
       }
-      window.addEventListener('scroll', function () {
-        if (!ticking) { ticking = true; requestAnimationFrame(drawProgress); }
-      }, { passive: true });
-      window.addEventListener('resize', drawProgress, { passive: true });
-      drawProgress();
+      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
 
-      // Scroll reveal with per-group stagger.
-      var targets = Array.prototype.slice.call(document.querySelectorAll(
-        '.hero h1, .hero .lead, .hero .cta-row, .hero .meta, section > h2, .card, .shot, .note, footer > div'
-      ));
-      var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          var el = entry.target;
-          var group = el.parentElement;
-          var siblings = targets.filter(function (t) { return t.parentElement === group && !t.classList.contains('seen'); });
-          var index = Math.max(0, siblings.indexOf(el));
-          var step = group && group.classList && group.classList.contains('hero') ? 55 : 65;
-          el.style.setProperty('--reveal-delay', Math.min(index, 5) * step + 'ms');
-          el.classList.add('seen', 'is-in');
-          io.unobserve(el);
-        });
-      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }) : null;
-      if (io) {
+      if (!root.classList.contains('js-motion')) { onScroll(); return; }
+      onScroll();
+
+      // Reveal on scroll, once per element, staggering siblings.
+      var targets = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+            var siblings = targets.filter(function (t) {
+              return t.parentElement === el.parentElement && !t.classList.contains('seen');
+            });
+            el.style.setProperty('--reveal-delay', Math.min(Math.max(0, siblings.indexOf(el)), 4) * 60 + 'ms');
+            el.classList.add('seen', 'is-in');
+            io.unobserve(el);
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
         targets.forEach(function (t) { io.observe(t); });
       } else {
         targets.forEach(function (t) { t.classList.add('seen', 'is-in'); });
       }
 
-      // Pointer spotlight on cards.
-      var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      if (fine) {
-        Array.prototype.forEach.call(document.querySelectorAll('.card'), function (card) {
-          var queued = false;
-          var px = 0, py = 0;
-          card.addEventListener('pointermove', function (e) {
-            var rect = card.getBoundingClientRect();
-            px = e.clientX - rect.left;
-            py = e.clientY - rect.top;
-            if (!queued) {
-              queued = true;
-              requestAnimationFrame(function () {
-                queued = false;
-                card.style.setProperty('--mx', px + 'px');
-                card.style.setProperty('--my', py + 'px');
-              });
-            }
-          }, { passive: true });
-        });
+      // Hero: headline lines and the demo card enter together.
+      var heroBits = [document.getElementById('heroTitle'), document.querySelector('.hero-visual')];
+      requestAnimationFrame(function () {
+        heroBits.forEach(function (el) { if (el) el.classList.add('is-in'); });
+      });
 
-        // Subtle 3D tilt on screenshots (kept under 2 degrees for legibility).
-        Array.prototype.forEach.call(document.querySelectorAll('.shot'), function (shot) {
-          var queued = false;
-          var rx = 0, ry = 0;
-          shot.addEventListener('pointermove', function (e) {
-            var rect = shot.getBoundingClientRect();
-            var nx = (e.clientX - rect.left) / rect.width - 0.5;
-            var ny = (e.clientY - rect.top) / rect.height - 0.5;
-            rx = (-ny * 2.4).toFixed(2) + 'deg';
-            ry = (nx * 2.4).toFixed(2) + 'deg';
-            if (!queued) {
-              queued = true;
-              requestAnimationFrame(function () {
-                queued = false;
-                shot.style.setProperty('--rx', rx);
-                shot.style.setProperty('--ry', ry);
-              });
-            }
-          }, { passive: true });
-          shot.addEventListener('pointerleave', function () {
-            shot.style.setProperty('--rx', '0deg');
-            shot.style.setProperty('--ry', '0deg');
-          }, { passive: true });
-        });
-      }
-
-      // Ripple on buttons (React Bits style).
+      // Pointer spotlight-free hover is CSS; ripple on primary download button.
       Array.prototype.forEach.call(document.querySelectorAll('.btn'), function (el) {
         el.addEventListener('pointerdown', function (e) {
-          if (motion.matches || e.button !== 0) return;
+          if (e.button !== 0 || motion.matches) return;
           var rect = el.getBoundingClientRect();
-          var size = Math.max(rect.width, rect.height) * 1.2;
+          var size = Math.max(rect.width, rect.height) * 1.15;
           var ripple = document.createElement('span');
           ripple.className = 'ripple';
-          ripple.style.width = ripple.style.height = size + 'px';
-          ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
-          ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+          ripple.style.cssText = 'position:absolute;border-radius:50%;background:currentColor;opacity:.18;pointer-events:none;z-index:-1;' +
+            'width:' + size + 'px;height:' + size + 'px;left:' + (e.clientX - rect.left - size / 2) + 'px;top:' + (e.clientY - rect.top - size / 2) + 'px;' +
+            'transform:scale(.3);animation:ripple 560ms cubic-bezier(.23,1,.32,1) forwards';
           el.appendChild(ripple);
           ripple.addEventListener('animationend', function () { ripple.remove(); });
         });
