@@ -27,7 +27,6 @@
     "alternateName": ["bubuddy", "布布", "布布桌宠", "布布一二桌宠"],
     "applicationCategory": "ProductivityApplication",
     "operatingSystem": "macOS 13.0+ (Apple silicon)",
-    "softwareVersion": "0.2.127",
     "description": "macOS desktop app combining an AI writing assistant (select draft, press shortcut, one-click polish), a desktop pet (布布), keyboard companion, and schedule-based expression management.",
     "url": "https://meteordu.github.io/bubuddy/",
     "downloadUrl": "https://github.com/meteordu/bubuddy/releases/latest",
@@ -219,11 +218,16 @@
     .preview-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 12px; }
     .preview-controls .btn { min-height:40px; padding:0 15px; border-radius:8px; font:inherit; font-size:14px; font-weight:600; }
     .preview-controls [aria-pressed=true] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
-    .preview-note { margin:10px 0 0; color:var(--muted); text-align:center; font-size:12px; }
+    .preview-note { margin:0 0 10px; color:var(--muted); text-align:center; font-size:12px; }
     @media (max-width: 600px) {
-      .preview-stage { min-height:0; padding:20px 24px 57px; }
-      .preview-window { width:min(100%, 340px); border-radius:9px; }
-      .preview-character { top:auto; right:12px; bottom:5px; width:54px; }
+      .preview-stage { min-height:0; align-items:start; padding:62px 24px 24px; }
+      .preview-window, .preview-stage::after { grid-area:1 / 1; width:min(100%, 340px); }
+      .preview-window { aspect-ratio:390 / 760; border-radius:9px; }
+      .preview-window.polish-preview { width:min(100%, 340px); aspect-ratio:1; }
+      .preview-window img { height:100%; object-fit:contain; }
+      /* Reserve the narrow settings screenshot's height in both preview states. */
+      .preview-stage::after { content:""; aspect-ratio:390 / 760; }
+      .preview-character { top:7px; right:24px; width:54px; }
       .cta .btn { min-height:44px; padding-inline:14px; font-size:13px; }
     }
     @media (prefers-color-scheme: dark) {
@@ -470,19 +474,20 @@
         <p class="lead" data-lang="zh">按快捷键润色选中文字，先看对照再采用。桌宠造型、键盘动作和音效都能在设置里调整。</p>
         <div class="cta">
           <a class="btn primary" href="https://github.com/meteordu/bubuddy/releases/latest">
-            <span data-lang="en">Download for macOS (v0.2.127)</span>
-            <span data-lang="zh">下载 macOS 版 (v0.2.127)</span>
+            <span data-lang="en">Latest macOS release</span>
+            <span data-lang="zh">下载最新版</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
           </a>
           <a class="btn" href="https://edgeone.gh-proxy.org/https://github.com/meteordu/bubuddy/releases/download/v0.2.127/bubuddy_0.2.127_aarch64.dmg">
-            <span data-lang="en">China mirror</span><span data-lang="zh">国内高速下载</span>
+            <span data-lang="en">China mirror (v0.2.127)</span><span data-lang="zh">国内镜像 v0.2.127</span>
           </a>
         </div>
-        <p class="meta"><span data-lang="en">v0.2.127 · ~33 MiB DMG · arm64 · macOS 13.0+</span><span data-lang="zh">v0.2.127 · 约 33 MiB DMG · arm64 · macOS 13.0+</span></p>
+        <p class="meta">Apple Silicon (arm64) · macOS 13.0+</p>
       </div>
 
       <div class="hero-visual">
         <figure class="product-preview">
+          <figcaption class="preview-note" id="previewCaption"><span data-lang="en">App preview · v0.2.129 release candidate</span><span data-lang="zh">应用预览 · v0.2.129 候选版</span></figcaption>
           <div class="preview-controls" role="group" aria-labelledby="previewCaption" hidden>
             <button class="btn" type="button" aria-pressed="true" aria-controls="previewSettings"><span data-lang="en">Pet settings</span><span data-lang="zh">桌宠设置</span></button>
             <button class="btn" type="button" aria-pressed="false" aria-controls="previewPolish"><span data-lang="en">AI polishing</span><span data-lang="zh">AI 润色</span></button>
@@ -499,7 +504,6 @@
             </div>
             <img class="preview-character" src="assets/candidate/companion.webp" alt="" aria-hidden="true">
           </div>
-          <figcaption class="preview-note" id="previewCaption"><span data-lang="en">App preview · captured from the candidate interface</span><span data-lang="zh">应用预览 · 候选版界面</span></figcaption>
         </figure>
       </div>
     </section>
@@ -649,7 +653,7 @@
           <a href="https://github.com/meteordu/bubuddy/blob/main/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md">使用说明</a> ·
           <a href="https://github.com/meteordu/bubuddy/issues"><span data-lang="en">Issues</span><span data-lang="zh">反馈</span></a>
         </div>
-        <div>Bubuddy v0.2.127 · macOS 13.0+ (arm64)</div>
+        <div>Bubuddy · macOS 13.0+ (arm64)</div>
       </div>
       <p class="wordmark" aria-hidden="true">bubuddy</p>
     </div>
