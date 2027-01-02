@@ -405,7 +405,9 @@
       }
     }
     @media (prefers-reduced-motion: no-preference) {
-      .hero-visual.is-in .preview-character { animation: preview-pet-settle 880ms var(--ease-mira) 260ms both; }
+      .hero-visual.is-in:not(.has-reacted) .preview-character { animation: preview-pet-settle 880ms var(--ease-mira) 260ms both; }
+      .hero-visual.is-in .preview-character.is-reacting,
+      .preview-character.is-reacting { animation: preview-pet-react 520ms var(--ease-mira-spring) both; }
     }
     @keyframes preview-pet-settle {
       0%, 100% { transform: none; }
@@ -1104,6 +1106,8 @@
       var previewButtons = Array.from(previewControls.querySelectorAll('button'));
       var previewSub = document.getElementById('previewSub');
       var previewChar = document.getElementById('previewCharacter');
+      var heroCopy = document.querySelector('.hero-copy');
+      var heroVisual = document.querySelector('.hero-visual');
       var petTrigger = document.getElementById('petTrigger');
       var petBubble = document.getElementById('petBubble');
       var petBubbleTimer = 0;
@@ -1113,6 +1117,13 @@
         { zh: '数字和日期我会帮你原样锁死，不乱改～', en: 'I lock your numbers and dates so nothing drifts.' },
         { zh: '60 套衣橱离线可用，随时陪你打字！', en: '60 offline outfits ready on your Mac desk!' }
       ];
+      function triggerPetReact() {
+        if (!previewChar || motion.matches) return;
+        if (heroVisual) heroVisual.classList.add('has-reacted');
+        previewChar.classList.remove('is-reacting');
+        void previewChar.offsetWidth;
+        previewChar.classList.add('is-reacting');
+      }
       if (petTrigger && petBubble) {
         petTrigger.addEventListener('click', function () {
           var zh = root.classList.contains('zh');
@@ -1120,11 +1131,7 @@
           petLineIdx++;
           petBubble.textContent = zh ? line.zh : line.en;
           petBubble.classList.add('is-open');
-          if (previewChar && !motion.matches) {
-            previewChar.classList.remove('is-reacting');
-            void previewChar.offsetWidth;
-            previewChar.classList.add('is-reacting');
-          }
+          triggerPetReact();
           clearTimeout(petBubbleTimer);
           petBubbleTimer = window.setTimeout(function () {
             petBubble.classList.remove('is-open');
@@ -1164,11 +1171,7 @@
             previewSub.classList.add('is-swapping');
           }
         }
-        if (previewChar && !motion.matches) {
-          previewChar.classList.remove('is-reacting');
-          void previewChar.offsetWidth;
-          previewChar.classList.add('is-reacting');
-        }
+        triggerPetReact();
       }
 
       previewControls.hidden = false;
@@ -1368,11 +1371,9 @@
       }
 
       // Hero: Mira blur-rise cascade + corner replay button.
-      var heroCopy = document.querySelector('.hero-copy');
-      var heroVisual = document.querySelector('.hero-visual');
       function playHeroEntrance() {
         if (heroCopy) heroCopy.classList.remove('is-in');
-        if (heroVisual) heroVisual.classList.remove('is-in');
+        if (heroVisual) heroVisual.classList.remove('is-in', 'has-reacted');
         if (previewChar) previewChar.classList.remove('is-reacting');
         requestAnimationFrame(function () {
           requestAnimationFrame(function () {
