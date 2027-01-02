@@ -218,15 +218,15 @@
     .preview-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 12px; }
     .preview-controls .btn { min-height:40px; padding:0 15px; border-radius:8px; font:inherit; font-size:14px; font-weight:600; }
     .preview-controls [aria-pressed=true] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
-    .preview-note { margin:0 0 10px; color:var(--muted); text-align:center; font-size:12px; }
+    .preview-note { margin:0 0 10px; color:var(--ink-soft); text-align:center; font-size:12px; }
     @media (max-width: 600px) {
-      .preview-stage { min-height:0; align-items:start; padding:62px 24px 24px; }
+      .preview-stage { --settings-preview-ratio:390 / 438; min-height:0; align-items:start; padding:62px 24px 24px; }
       .preview-window, .preview-stage::after { grid-area:1 / 1; width:min(100%, 340px); }
-      .preview-window { aspect-ratio:390 / 760; border-radius:9px; }
+      .preview-window { aspect-ratio:var(--settings-preview-ratio); border-radius:9px; }
       .preview-window.polish-preview { width:min(100%, 340px); aspect-ratio:1; }
       .preview-window img { height:100%; object-fit:contain; }
       /* Reserve the narrow settings screenshot's height in both preview states. */
-      .preview-stage::after { content:""; aspect-ratio:390 / 760; }
+      .preview-stage::after { content:""; aspect-ratio:var(--settings-preview-ratio); }
       .preview-character { top:7px; right:24px; width:54px; }
       .cta .btn { min-height:44px; padding-inline:14px; font-size:13px; }
     }
@@ -494,10 +494,10 @@
           </div>
           <div class="preview-stage">
             <picture class="preview-window" id="previewSettings">
-              <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/candidate/settings-narrow-dark.png" width="390" height="760">
-              <source media="(max-width: 600px)" srcset="assets/candidate/settings-narrow.png" width="390" height="760">
+              <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/candidate/settings-narrow-dark.png" width="390" height="438">
+              <source media="(max-width: 600px)" srcset="assets/candidate/settings-narrow.png" width="390" height="438">
               <source media="(prefers-color-scheme: dark)" srcset="assets/candidate/settings-dark.png">
-              <img src="assets/candidate/settings-light.png" width="1080" height="720" alt="Bubuddy desktop pet settings with appearance, window and keyboard controls">
+              <img src="assets/candidate/settings-light.png" width="1080" height="720" alt="Bubuddy pet appearance and live preview, with shortcuts to window, keyboard and permissions settings">
             </picture>
             <div class="preview-window polish-preview" id="previewPolish" hidden>
               <img src="assets/candidate/polish-result.png" width="760" height="760" alt="Bubuddy polishing panel showing the original text beside the revised result">
