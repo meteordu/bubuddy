@@ -354,7 +354,7 @@
       82% { transform: translateY(1px) rotate(-0.8deg) scale(1.01, 0.99); }
     }
     @media (max-width: 600px) {
-      .preview-stage { --settings-preview-ratio: 390 / 445; min-height: 0; align-items: start; padding: 62px 24px 24px; }
+      .preview-stage { --settings-preview-ratio: 390 / 438; min-height: 0; align-items: start; padding: 62px 24px 24px; }
       .preview-window, .preview-stage::after { grid-area: 1 / 1; width: min(100%, 340px); }
       .preview-window { aspect-ratio: var(--settings-preview-ratio); border-radius: 10px; }
       .preview-window.polish-preview { width: min(100%, 340px); aspect-ratio: 1; }
@@ -508,7 +508,7 @@
     }
 
     /* ---- Compare ------------------------------------------------------ */
-    .diptych { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+    .diptych { display: grid; gap: 1px; background: var(--line); border: 0; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-border); }
     @media (min-width: 820px) { .diptych { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .diptych > div { background: var(--surface); padding: clamp(22px, 3vw, 34px); min-width: 0; }
     .diptych > div.is-muted { background: color-mix(in srgb, var(--field) 70%, var(--surface)); }
@@ -524,8 +524,9 @@
     @media (min-width: 900px) { .plates { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); } }
     .plate {
       display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; margin: 0;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
-      transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out), border-color 260ms var(--ease-out);
+      background: var(--surface); border: 0; border-radius: 16px; overflow: hidden;
+      box-shadow: var(--shadow-border);
+      transition: transform 240ms var(--ease-mira-ui), box-shadow 240ms var(--ease-mira-ui);
     }
     .plate.wide { grid-column: 1 / -1; width: 100%; max-width: 780px; justify-self: center; }
     .plate img { display: block; width: 100%; height: auto; background: var(--field); transition: transform 380ms var(--ease-soft); }
@@ -581,8 +582,9 @@
       to { opacity: 1; transform: none; }
     }
     .note {
-      margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
+      margin-top: 16px; padding: 14px 16px; border: 0; border-radius: 12px;
       color: var(--muted); font-size: 13px; background: var(--surface);
+      box-shadow: var(--shadow-border);
     }
     .note code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
 
@@ -730,8 +732,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
             </button>
             <picture class="preview-window" id="previewSettings">
-              <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/candidate/settings-narrow-dark.png" width="390" height="445">
-              <source media="(max-width: 600px)" srcset="assets/candidate/settings-narrow.png" width="390" height="445">
+              <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/candidate/settings-narrow-dark.png" width="390" height="438">
+              <source media="(max-width: 600px)" srcset="assets/candidate/settings-narrow.png" width="390" height="438">
               <source media="(prefers-color-scheme: dark)" srcset="assets/candidate/settings-dark.png">
               <img src="assets/candidate/settings-light.png" width="1080" height="720" alt="Bubuddy pet appearance and live preview, with shortcuts to window, keyboard and permissions settings">
             </picture>
