@@ -217,6 +217,13 @@
     html.zh .lead { max-width: 38em; }
     .cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
     .meta { margin: 0; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .trust-strip {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px;
+      margin: 12px 0 0; padding: 0; list-style: none;
+      color: var(--ink-soft); font-size: 12.5px;
+    }
+    .trust-strip li { display: inline-flex; align-items: center; gap: 6px; }
+    .trust-strip svg { width: 13px; height: 13px; color: var(--ok); flex: none; }
 
     .product-preview { margin: 0; min-width: 0; }
     .preview-bar {
@@ -340,12 +347,32 @@
       /* Lock stage height across every tablet and desktop width so switching tabs never shifts the page. */
       .preview-stage::after { content: ""; grid-area: 1 / 1; height: var(--stage-content-h); width: 1px; pointer-events: none; visibility: hidden; }
     }
-    .preview-character {
+    .preview-character-btn {
       position: absolute; right: clamp(8px, 2.2vw, 28px); top: clamp(18px, 5vw, 72px);
-      width: clamp(68px, 12.5vw, 156px); pointer-events: none;
+      z-index: 4; padding: 0; border: 0; background: transparent; cursor: pointer;
+      width: clamp(68px, 12.5vw, 156px); border-radius: 16px;
+    }
+    .preview-character-btn:focus-visible { outline: 2px solid var(--warm); outline-offset: 4px; }
+    .preview-character {
+      display: block; width: 100%; height: auto; pointer-events: none;
       transform-origin: bottom center;
       filter: drop-shadow(0 12px 18px rgb(42 28 16 / 0.18));
+      transition: transform 180ms var(--ease-mira-spring);
     }
+    @media (hover: hover) and (pointer: fine) {
+      .preview-character-btn:hover .preview-character { transform: translateY(-3px) rotate(-1.5deg); }
+    }
+    .pet-bubble {
+      position: absolute; right: 10px; bottom: calc(100% + 6px);
+      width: max-content; max-width: min(210px, 60vw);
+      padding: 7px 11px; border-radius: 11px 11px 3px 11px;
+      border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+      font-size: 12px; font-weight: 500; line-height: 1.45; text-align: left;
+      box-shadow: var(--shadow-soft); pointer-events: none;
+      opacity: 0; transform: translateY(6px) scale(0.94); transform-origin: bottom right;
+      transition: opacity 200ms var(--ease-mira), transform 240ms var(--ease-mira-spring);
+    }
+    .pet-bubble.is-open { opacity: 1; transform: none; }
     .preview-character.is-reacting { animation: preview-pet-react 520ms var(--ease-mira-spring) both; }
     @keyframes preview-pet-react {
       0%, 100% { transform: none; }
@@ -360,7 +387,8 @@
       .preview-window.polish-preview { width: min(100%, 340px); aspect-ratio: 1; }
       /* Reserve the narrow settings screenshot's height in both preview states. */
       .preview-stage::after { content: ""; aspect-ratio: var(--settings-preview-ratio); }
-      .preview-character { top: 7px; right: 24px; width: 54px; }
+      .preview-character-btn { top: 7px; right: 24px; width: 54px; }
+      .pet-bubble { right: 0; bottom: auto; top: calc(100% + 4px); border-radius: 11px 3px 11px 11px; transform-origin: top right; }
       .cta .btn { min-height: 44px; padding-inline: 14px; font-size: 13px; }
     }
     @media (prefers-color-scheme: dark) {
@@ -425,6 +453,12 @@
       color: var(--warm);
     }
     .demo-top .tag { padding: 1px 7px; border: 1px solid var(--line); border-radius: 5px; font-size: 10.5px; }
+    @media (max-width: 520px) {
+      .demo-top .tag { display: none; }
+      .demo-top .grow { display: none; }
+      .demo-top { row-gap: 8px; }
+      .demo-modes { margin-inline-start: auto; }
+    }
     .demo-body { display: grid; gap: 0; }
     .demo-body.is-switching { animation: mira-mode-in 340ms var(--ease-mira) both; }
     @keyframes mira-mode-in {
@@ -520,21 +554,38 @@
     .who span { color: var(--muted); font-size: 14px; }
 
     /* ---- Plates (screenshots) ----------------------------------------- */
-    .plates { display: grid; gap: clamp(16px, 2vw, 24px); grid-template-columns: minmax(0, 1fr); }
-    @media (min-width: 900px) { .plates { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); } }
+    /* Match 3:2 landscape (1.5fr) beside 1:1 square (1fr) so both plates share the exact same image height with zero void. */
+    .plates { display: grid; gap: clamp(16px, 2vw, 24px); grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+    @media (min-width: 900px) { .plates { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
     .plate {
       display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; margin: 0;
       background: var(--surface); border: 0; border-radius: 16px; overflow: hidden;
       box-shadow: var(--shadow-border);
       transition: transform 240ms var(--ease-mira-ui), box-shadow 240ms var(--ease-mira-ui);
     }
-    .plate.wide { grid-column: 1 / -1; width: 100%; max-width: 780px; justify-self: center; }
+    .plate.wide { grid-column: 1 / -1; width: 100%; max-width: 820px; justify-self: center; }
+    .plate-mat {
+      display: grid; place-items: center; padding: clamp(18px, 2.8vw, 30px);
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, color-mix(in srgb, var(--surface) 75%, transparent) 0%, transparent 72%),
+        radial-gradient(circle, rgb(68 50 36 / 0.13) 1px, transparent 1px) 0 0 / 14px 14px,
+        var(--field);
+    }
+    .plate-mat img {
+      border-radius: 16px; border: 1px solid rgb(40 31 24 / 0.12);
+      box-shadow: 0 14px 36px -14px rgb(30 22 14 / 0.24), 0 1px 2px rgb(30 22 14 / 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      .plate-mat { background: radial-gradient(circle, rgb(242 204 162 / 0.12) 1px, transparent 1px) 0 0 / 14px 14px, var(--field); }
+      .plate-mat img { border-color: rgb(255 255 255 / 0.12); box-shadow: 0 18px 42px -16px rgb(0 0 0 / 0.72); }
+    }
     .plate img { display: block; width: 100%; height: auto; background: var(--field); transition: transform 380ms var(--ease-soft); }
+    .plate > picture { display: block; width: 100%; height: 100%; }
+    .plate > picture > img { height: 100%; object-fit: cover; object-position: top center; }
     .plate figcaption { display: flex; align-items: baseline; gap: 10px; padding: 13px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
     .plate figcaption .n { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--warm); }
     @media (hover: hover) and (pointer: fine) {
-      .plate:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--line-strong); }
-      .plate:hover img { transform: scale(1.012); }
+      .plate:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
     }
 
     /* ---- Install terminal --------------------------------------------- */
@@ -588,8 +639,16 @@
     }
     .note code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
 
-    /* ---- Footer ------------------------------------------------------- */
-    .site-foot { margin-top: clamp(56px, 8vw, 110px); padding-block: 28px 40px; border-top: 1px solid var(--line); }
+    /* ---- Closing CTA & Footer ----------------------------------------- */
+    .closing-cta {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 18px 24px; margin-top: clamp(44px, 6vw, 72px); padding: clamp(22px, 3vw, 32px);
+      border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-border);
+    }
+    .closing-cta h2 { margin: 0 0 6px; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -0.025em; line-height: 1.25; }
+    .closing-cta p { margin: 0; color: var(--muted); font-size: 14px; }
+    .closing-cta .cta { margin: 0; justify-content: flex-start; }
+    .site-foot { margin-top: clamp(36px, 5vw, 64px); padding-block: 28px 40px; border-top: 1px solid var(--line); }
     .foot-top { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 13px; color: var(--muted); }
     .foot-top a { color: var(--muted); text-decoration: none; }
     @media (hover: hover) and (pointer: fine) { .foot-top a:hover { color: var(--ink); } }
@@ -715,6 +774,11 @@
           </a>
         </div>
         <p class="meta">Apple Silicon (arm64) · macOS 13.0+</p>
+        <ul class="trust-strip" aria-label="Highlights">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span data-lang="en">Free &amp; offline pet</span><span data-lang="zh">免费下载 · 60 套离线衣橱</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span data-lang="en">Numbers &amp; dates locked</span><span data-lang="zh">数字与日期核验锁定</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span data-lang="en">No account required</span><span data-lang="zh">免登录，本机直连</span></li>
+        </ul>
       </div>
 
       <div class="hero-visual">
@@ -740,7 +804,10 @@
             <div class="preview-window polish-preview" id="previewPolish" hidden>
               <img src="assets/candidate/polish-result.png" width="760" height="760" alt="Bubuddy polishing panel showing the original text beside the revised result">
             </div>
-            <img class="preview-character" id="previewCharacter" src="assets/candidate/companion.webp" alt="" aria-hidden="true">
+            <button type="button" class="preview-character-btn" id="petTrigger" aria-label="点一点布布">
+              <span class="pet-bubble" id="petBubble" role="status" aria-live="polite"></span>
+              <img class="preview-character" id="previewCharacter" src="assets/candidate/companion.webp" alt="" aria-hidden="true">
+            </button>
             <button type="button" class="stage-arrow next" id="stageNext" aria-label="下一个预览" hidden>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
             </button>
@@ -850,18 +917,20 @@
       </div>
       <div class="plates">
         <figure class="plate" data-reveal>
-          <img src="assets/candidate/polish-result.png" width="760" height="760" alt="Bubuddy AI text polishing panel with a diff between the original and polished text" loading="lazy" decoding="async">
-          <figcaption><span class="n">01</span><span data-lang="en">Polish in place, then compare before replacing</span><span data-lang="zh">就地润色，替换前先对照</span></figcaption>
-        </figure>
-        <figure class="plate" data-reveal>
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="assets/candidate/settings-dark.png">
             <img src="assets/candidate/settings-light.png" width="1080" height="720" alt="Bubuddy desktop pet appearance, window and keyboard settings" loading="lazy" decoding="async">
           </picture>
-          <figcaption><span class="n">02</span><span data-lang="en">Appearance, window and keyboard settings</span><span data-lang="zh">外观、窗口与键盘设置</span></figcaption>
+          <figcaption><span class="n">01</span><span data-lang="en">Appearance, window and keyboard settings</span><span data-lang="zh">外观、窗口与键盘设置</span></figcaption>
+        </figure>
+        <figure class="plate" data-reveal>
+          <img src="assets/candidate/polish-result.png" width="760" height="760" alt="Bubuddy AI text polishing panel with a diff between the original and polished text" loading="lazy" decoding="async">
+          <figcaption><span class="n">02</span><span data-lang="en">Polish in place, then compare before replacing</span><span data-lang="zh">就地润色，替换前先对照</span></figcaption>
         </figure>
         <figure class="plate wide" data-reveal>
-          <img src="assets/candidate/onboarding-demo.png" width="1260" height="928" alt="Bubuddy first-run guide with a built-in offline example" loading="lazy" decoding="async">
+          <div class="plate-mat">
+            <img src="assets/candidate/onboarding-demo.png" width="1260" height="928" alt="Bubuddy first-run guide with a built-in offline example" loading="lazy" decoding="async">
+          </div>
           <figcaption><span class="n">03</span><span data-lang="en">First run: a built-in example, no key required</span><span data-lang="zh">首次打开：内置示例，无需密钥</span></figcaption>
         </figure>
       </div>
@@ -894,6 +963,21 @@
       <div class="note">
         <span data-lang="en">Self-signed notice: the installer is locally self-signed and not Apple-notarized. Open <code>/Applications/bubuddy.app</code> and allow it in <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> if prompted. SHA-256 checksums are verified in <code>install.sh</code> against <code>SHA256SUMS</code>.</span>
         <span data-lang="zh">签名说明：安装包为本地自签名，尚未通过 Apple 公证。安装后打开 <code>/Applications/bubuddy.app</code>，如遇拦截请前往「系统设置 → 隐私与安全性」点击「仍要打开」。脚本会基于仓库 <code>SHA256SUMS</code> 进行校验。</span>
+      </div>
+      <div class="closing-cta" data-reveal>
+        <div>
+          <h2><span data-lang="en">Ready to let Bubu sit on your desk?</span><span data-lang="zh">现在就把布布领回你的 Mac 桌面</span></h2>
+          <p><span data-lang="en">Offline pet and sample work out of the box. Connect your own model key whenever you want.</span><span data-lang="zh">下载即用桌宠与离线润色示例，需要时再填自己的模型密钥。</span></p>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/meteordu/bubuddy/releases/latest">
+            <span data-lang="en">Latest macOS release</span><span data-lang="zh">下载最新版</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+          </a>
+          <a class="btn" href="https://edgeone.gh-proxy.org/https://github.com/meteordu/bubuddy/releases/download/v0.2.127/bubuddy_0.2.127_aarch64.dmg">
+            <span data-lang="en">China mirror (v0.2.127)</span><span data-lang="zh">国内镜像 v0.2.127</span>
+          </a>
+        </div>
       </div>
     </section>
   </main>
@@ -1020,6 +1104,33 @@
       var previewButtons = Array.from(previewControls.querySelectorAll('button'));
       var previewSub = document.getElementById('previewSub');
       var previewChar = document.getElementById('previewCharacter');
+      var petTrigger = document.getElementById('petTrigger');
+      var petBubble = document.getElementById('petBubble');
+      var petBubbleTimer = 0;
+      var petLineIdx = 0;
+      var PET_LINES = [
+        { zh: '选中文字双击 Control，我帮你把话说顺！', en: 'Select text and double-tap Control to polish!' },
+        { zh: '数字和日期我会帮你原样锁死，不乱改～', en: 'I lock your numbers and dates so nothing drifts.' },
+        { zh: '60 套衣橱离线可用，随时陪你打字！', en: '60 offline outfits ready on your Mac desk!' }
+      ];
+      if (petTrigger && petBubble) {
+        petTrigger.addEventListener('click', function () {
+          var zh = root.classList.contains('zh');
+          var line = PET_LINES[petLineIdx % PET_LINES.length];
+          petLineIdx++;
+          petBubble.textContent = zh ? line.zh : line.en;
+          petBubble.classList.add('is-open');
+          if (previewChar && !motion.matches) {
+            previewChar.classList.remove('is-reacting');
+            void previewChar.offsetWidth;
+            previewChar.classList.add('is-reacting');
+          }
+          clearTimeout(petBubbleTimer);
+          petBubbleTimer = window.setTimeout(function () {
+            petBubble.classList.remove('is-open');
+          }, 2800);
+        });
+      }
       var stagePrev = document.getElementById('stagePrev');
       var stageNext = document.getElementById('stageNext');
       var replayHero = document.getElementById('replayHero');
@@ -1097,6 +1208,8 @@
         root.lang = zh ? 'zh-CN' : 'en';
         btn.textContent = zh ? 'English' : '中文';
         document.getElementById('polishExample').setAttribute('aria-label', zh ? '润色示例' : 'Polishing example');
+        if (petTrigger) petTrigger.setAttribute('aria-label', zh ? '点一点布布' : 'Say hi to Bubu');
+        if (petBubble) petBubble.classList.remove('is-open');
         if (stagePrev) stagePrev.setAttribute('aria-label', zh ? '上一个预览' : 'Previous preview');
         if (stageNext) stageNext.setAttribute('aria-label', zh ? '下一个预览' : 'Next preview');
         if (replayHero) {
