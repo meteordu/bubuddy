@@ -1,13 +1,13 @@
 {
-  "version": "0.2.127",
+  "version": "0.2.130",
   "distribution": "installers-only-core-source-private",
   "macOS": {
-    "file": "bubuddy_0.2.127_aarch64.dmg",
+    "file": "bubuddy_0.2.130_aarch64.dmg",
     "minimumOS": "13.0",
     "architecture": "arm64",
     "signing": "local-self-signed-not-notarized",
-    "sha256": "b3651f7d0d9f5d27a41deac52d85ce233cbb8f4cf2d89ea3ee3cfe2f21b2d3cf",
-    "bytes": 35073614,
+    "sha256": "3df446113b31ff387f7ea476e9c4cee64bc50bd05047f10c8b7f9a5d7a76973f",
+    "bytes": 35125568,
     "nativeAcceptance": "pending"
   },
   "windows": {
@@ -19,8 +19,8 @@
   "bundledAssets": {
     "sharedFiles": 279,
     "savedBytes": 7839195,
-    "bytes": 41272797,
-    "files": 1963
+    "bytes": 41326184,
+    "files": 1964
   },
   "privacy": {
     "coreSourceIncluded": false,
