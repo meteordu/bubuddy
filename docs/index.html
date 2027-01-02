@@ -7,7 +7,7 @@
   <meta name="description" content="布布一二桌宠 Bubuddy：macOS AI 提示词优化、一键文本润色、跟着打字的桌面宠物与日程表情管理。macOS desktop app combining an AI writing &amp; prompt assistant (one-click polish, rewrite, shorten, translate, improve prompts), desktop pet (布布), keyboard companion, and schedule expressions.">
   <meta name="keywords" content="布布一二桌宠, 布布桌宠, macOS桌宠, AI提示词优化, 文本润色工具, 写作助手, 跟着打字的桌宠, Bubuddy, bubuddy, macOS, AI writing assistant, writing assistant, desktop pet, keyboard companion, schedule expression management, text polishing, one-click polish, prompt optimization, prompt engineering, shimeji">
   <link rel="canonical" href="https://meteordu.github.io/bubuddy/">
-  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/meteordu/bubuddy/main/images/app-icon.png">
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Bubuddy 布布一二桌宠 — macOS AI 提示词优化与文本润色工具">
   <meta property="og:description" content="布布一二桌宠 · macOS AI 提示词优化与一键文本润色工具，跟着打字的桌面宠物与日程表情管理。">
@@ -31,7 +31,7 @@
     "description": "macOS desktop app combining an AI writing assistant (select draft, press shortcut, one-click polish), a desktop pet (布布), keyboard companion, and schedule-based expression management.",
     "url": "https://meteordu.github.io/bubuddy/",
     "downloadUrl": "https://github.com/meteordu/bubuddy/releases/latest",
-    "image": "https://raw.githubusercontent.com/meteordu/bubuddy/main/images/app-icon.png",
+    "image": "https://meteordu.github.io/bubuddy/assets/app-icon.png",
     "sameAs": [
       "https://github.com/meteordu/bubuddy"
     ],
@@ -105,7 +105,7 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 6px;
-      min-height: 30px;
+      min-height: 44px;
       padding: 5px 12px;
       cursor: pointer;
       font-size: 13px;
@@ -203,20 +203,36 @@
       pointer-events: none;
       z-index: -1;
     }
-    .meta { font-size: 13px; color: var(--muted); }
+    .meta { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
     .kicker {
       display: inline-flex; align-items: center; gap: 8px;
       margin: 16px 0 0; padding: 5px 13px;
       border: 1px solid var(--border); border-radius: 999px;
       background: var(--card); color: var(--muted); font-size: 13px;
     }
-    .hero-demo { margin: 30px auto 0; max-width: 780px; }
-    .hero-demo .frame {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 10px; box-shadow: var(--lift-shadow);
+    .hero-demo { margin: 30px auto 0; max-width: 780px; text-align: start; }
+    .demo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .demo-example {
+      min-width: 0;
+      padding: 14px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
-    .hero-demo img { display: block; width: 100%; height: auto; border-radius: 12px; }
-    .hero-demo figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+    .demo-example h3 { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+    .demo-line { position: relative; margin: 0; overflow-wrap: anywhere; }
+    .demo-line mark {
+      background: var(--code-bg);
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+    .demo-line.is-playing > :not(.demo-typing) { color: transparent; background: transparent; text-decoration: none; }
+    .demo-line.is-playing mark { background: transparent; }
+    .demo-typing { position: absolute; inset: 0; pointer-events: none; }
+    .demo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; }
+    .demo-actions p { margin: 0; flex: 1 1 220px; color: var(--muted); font-size: 13px; }
+    .demo-actions button { font: inherit; font-size: 13px; padding: 8px 12px; cursor: pointer; }
     .compare .card p { font-size: 14.5px; }
     section { margin-top: 52px; }
     h2 { font-size: 24px; margin: 0 0 18px; letter-spacing: -0.01em; text-wrap: balance; }
@@ -248,6 +264,8 @@
     }
     .card > * { position: relative; }
     .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .capabilities h3 { display: flex; align-items: flex-start; gap: 8px; }
+    .capabilities svg { width: 19px; height: 19px; margin-top: 3px; flex: none; color: var(--muted); }
     .card p { margin: 0; color: var(--muted); font-size: 14px; }
     .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .shot {
@@ -285,41 +303,42 @@
       transform: translateX(-120%);
       pointer-events: none;
     }
+    .install-steps { display: grid; gap: 8px; margin: 0; padding-inline-start: 1.5em; font-size: 14px; }
+    .install-steps li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
     pre {
-      position: relative;
+      margin: 4px 0 0;
       background: var(--code-bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 12px 16px;
       overflow-x: auto;
       font-size: 13px;
       line-height: 1.5;
+      user-select: text;
     }
+    .install-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 8px 0 12px; }
+    .install-actions[hidden] { display: none; }
     .copy-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 12em;
       gap: 6px;
       padding: 5px 10px;
       font: inherit;
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 13px;
+      color: var(--text);
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 8px;
       cursor: pointer;
-      opacity: 0;
-      transform: translateY(-4px);
-      transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out), color var(--dur-2), background-color var(--dur-2);
+      transition: background-color var(--dur-2);
     }
-    @media (hover: hover) and (pointer: fine) { pre:hover .copy-btn { opacity: 1; transform: none; } }
-    .copy-btn:focus-visible { opacity: 1; transform: none; }
-    @media (hover: none) { .copy-btn { opacity: 1; transform: none; } }
-    @media (hover: hover) and (pointer: fine) { .copy-btn:hover { color: var(--text); background: var(--code-bg); } }
-    .copy-btn.copied { color: var(--text); }
-    .copy-btn svg { width: 13px; height: 13px; flex: none; }
+    .copy-btn[hidden], .demo-actions button[hidden], .lang-btn[hidden] { display: none; }
+    @media (hover: hover) and (pointer: fine) { .copy-btn:hover { background: var(--code-bg); } }
+    .copy-btn svg { width: 14px; height: 14px; flex: none; }
+    .install-feedback { min-height: 1.5em; margin: 0; color: var(--text); font-size: 13px; overflow-wrap: anywhere; }
     .note {
       background: var(--card);
       border: 1px solid var(--border);
@@ -343,14 +362,21 @@
     @media (hover: hover) and (pointer: fine) { footer a:hover { color: var(--text); } }
     footer a { transition: color var(--dur-2) var(--ease-out); }
     [data-lang="zh"] { display: none; }
-    body.zh [data-lang="en"] { display: none; }
-    body.zh [data-lang="zh"] { display: initial; }
-    body.zh div[data-lang="zh"], body.zh section[data-lang="zh"] { display: block; }
-    body.zh p[data-lang="zh"], body.zh h1[data-lang="zh"], body.zh h2[data-lang="zh"] { display: block; }
+    html.zh [data-lang="en"] { display: none; }
+    html.zh [data-lang="zh"] { display: initial; }
+    html.zh div[data-lang="zh"], html.zh section[data-lang="zh"] { display: block; }
+    html.zh p[data-lang="zh"], html.zh h1[data-lang="zh"], html.zh h2[data-lang="zh"] { display: block; }
     @media (max-width: 620px) {
-      nav { flex-wrap: wrap; row-gap: 10px; }
+      .container { padding-top: 20px; }
+      nav { flex-wrap: wrap; row-gap: 8px; padding-bottom: 16px; }
       .nav-links { width: 100%; justify-content: flex-start; gap: 14px; }
       .lang-btn { margin-left: auto; }
+      header.hero { padding-top: 28px; }
+      header.hero img.icon { width: 64px; height: 64px; margin-bottom: 10px; }
+      .kicker { margin: 0 0 8px; }
+      .lead { margin-bottom: 20px; font-size: 15px; line-height: 1.55; }
+      .hero-demo { margin-top: 20px; }
+      .demo-pair, .grid, .shots { grid-template-columns: minmax(0, 1fr); }
     }
     .scroll-progress {
       position: fixed;
@@ -370,7 +396,7 @@
     /* Motion layer. Class is added before first paint, so no-JS and reduced-motion users see static content. */
     html.js-motion :where(
       .hero h1, .hero .lead, .hero .cta-row, .hero .meta,
-      section > h2, .card, .shot, pre, .note, footer > div
+      section > h2, .card, .shot, .note, footer > div
     ) { opacity: 0; transform: translate3d(0, 16px, 0); }
     html.js-motion .is-in {
       opacity: 1;
@@ -416,6 +442,9 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+      .demo-line.is-playing > :not(.demo-typing) { color: inherit; }
+      .demo-line.is-playing mark { background: var(--code-bg); }
+      .demo-typing { display: none; }
       .btn:active, .lang-btn:active,
       .card:hover, .shot:hover, .shot:hover img,
       html.js-motion .card.is-in:hover, html.js-motion .shot.is-in:hover { transform: none !important; }
@@ -424,29 +453,41 @@
     }
   </style>
   <script>
+    (function () {
+      var stored;
+      try { stored = localStorage.getItem('bubuddy.lang'); } catch (error) {}
+      if (stored === 'zh' || (!stored && /^zh/i.test(navigator.language || ''))) {
+        document.documentElement.classList.add('zh');
+        document.documentElement.lang = 'zh-CN';
+      }
+    })();
     if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('js-motion');
     }
   </script>
+  <noscript><style>
+    .hero-demo [data-lang="zh"] { display: block; margin-top: 4px; }
+    .hero-demo button[hidden] { display: none; }
+  </style></noscript>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <div class="container">
     <nav>
       <a class="brand" href="https://meteordu.github.io/bubuddy/">
-        <img src="https://raw.githubusercontent.com/meteordu/bubuddy/main/images/app-icon.png" alt="Bubuddy icon">
+        <img src="assets/app-icon.png" alt="Bubuddy icon">
         <span>Bubuddy</span>
       </a>
       <div class="nav-links">
         <a href="https://github.com/meteordu/bubuddy">GitHub</a>
         <a href="https://github.com/meteordu/bubuddy/releases/latest">Releases</a>
         <a href="https://github.com/meteordu/bubuddy/issues">Issues</a>
-        <button class="lang-btn" id="langToggle" type="button">中文</button>
+        <button class="lang-btn" id="langToggle" type="button" hidden>中文</button>
       </div>
     </nav>
 
     <header class="hero">
-      <img class="icon" src="https://raw.githubusercontent.com/meteordu/bubuddy/main/images/app-icon.png" alt="Bubuddy macOS app icon">
+      <img class="icon" src="assets/app-icon.png" alt="Bubuddy macOS app icon">
       <h1 data-lang="en">Bubuddy — macOS AI Writing Assistant &amp; Desktop Pet</h1>
       <h1 data-lang="zh">Bubuddy — macOS AI 写作助手与桌面宠物（布布）</h1>
       <p class="kicker">
@@ -480,38 +521,46 @@
         <span data-lang="zh">当前版本 0.2.127 · 约 33 MiB DMG · Apple 芯片 (arm64) · macOS 13.0 或更新版本</span>
       </div>
 
-      <figure class="hero-demo">
-        <div class="frame">
-          <img src="assets/hero-demo.gif" alt="Bubuddy demo: a draft is selected, Control is double-tapped, the result appears and the two protected facts are kept" width="1280" height="800" loading="eager">
+      <div class="hero-demo" role="group" aria-label="Polishing example" id="polishExample">
+        <div class="demo-pair">
+          <div class="demo-example">
+            <h3><span data-lang="en">Original</span><span data-lang="zh" lang="zh-CN">原文</span></h3>
+            <p class="demo-line"><span data-lang="en">So, I’ll try to get you the proposal by Friday, but we still need the supplier to confirm the quote.</span><span data-lang="zh" lang="zh-CN">那个，方案我尽量周五前发你，报价还得等供应商确认。</span></p>
+          </div>
+          <div class="demo-example">
+            <h3><span data-lang="en">Polished</span><span data-lang="zh" lang="zh-CN">润色后</span></h3>
+            <p class="demo-line" id="polishedExample"><span data-lang="en">I’ll <mark>aim to send you the proposal by Friday</mark>. The <mark>quote still needs supplier confirmation</mark>.</span><span data-lang="zh" lang="zh-CN">方案我会<mark>尽量在周五前</mark>发给你。<mark>报价还需等供应商确认</mark>。</span></p>
+          </div>
         </div>
-        <figcaption>
-          <span data-lang="en">Select → double-tap Control → polish: numbers, dates and conditions stay exactly as written (interaction sample).</span>
-          <span data-lang="zh">选中 → 双击 Control → 润色：数字、日期与限制条件原样保留（交互演示样张）。</span>
-        </figcaption>
-      </figure>
+        <div class="demo-actions">
+          <p><span data-lang="en">Kept in the rewrite: Friday is the target, and the quote is pending.</span><span data-lang="zh" lang="zh-CN">原意保留：尽量周五前发方案，报价仍待供应商确认。</span></p>
+          <button type="button" class="btn" id="playPolish" hidden><span data-lang="en">Play example</span><span data-lang="zh">播放润色演示</span></button>
+        </div>
+      </div>
     </header>
 
     <section>
       <h2 data-lang="en">Core Capabilities</h2>
       <h2 data-lang="zh">核心能力</h2>
-      <div class="grid">
+      <!-- Four capability icons from Lucide 0.577.0 (ISC and Feather MIT). See assets/lucide-LICENSE.txt. -->
+      <div class="grid capabilities">
         <div class="card">
-          <h3><span data-lang="en">AI Writing Assistant</span><span data-lang="zh">AI 文本润色</span></h3>
+          <h3><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-pen-line" aria-hidden="true" focusable="false"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"></path><path d="M14.487 7.858A1 1 0 0 1 14 7V2"></path><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"></path><path d="M8 18h1"></path></svg><span data-lang="en">AI Writing Assistant</span><span data-lang="zh">AI 文本润色</span></h3>
           <p data-lang="en">Select a draft, press a hotkey or right-click, and run one-click polish, rewrite, shorten, translate, or improve prompts. Review diffs before replacing.</p>
           <p data-lang="zh">选中草稿，按快捷键或右键菜单即可一键润色、改写、精简、翻译或优化提示词。支持对照原文预览与核对数字、日期和限制条件。</p>
         </div>
         <div class="card">
-          <h3><span data-lang="en">Desktop Pet (布布)</span><span data-lang="zh">桌面宠物（布布）</span></h3>
+          <h3><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-paw-print" aria-hidden="true" focusable="false"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"></path></svg><span data-lang="en">Desktop Pet (布布)</span><span data-lang="zh">桌面宠物（布布）</span></h3>
           <p data-lang="en">Includes 60 built-in outfits, companion scenes, and offline-ready assets. Import your own PNG or GIF reactions.</p>
           <p data-lang="zh">内置完整角色、60 套衣橱造型与陪伴场景，离线可用。支持导入自定义 PNG 或 GIF 表情。</p>
         </div>
         <div class="card">
-          <h3><span data-lang="en">Keyboard Companion</span><span data-lang="zh">键盘陪伴</span></h3>
+          <h3><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-keyboard" aria-hidden="true" focusable="false"><path d="M10 8h.01"></path><path d="M12 12h.01"></path><path d="M14 8h.01"></path><path d="M16 12h.01"></path><path d="M18 8h.01"></path><path d="M6 8h.01"></path><path d="M7 16h10"></path><path d="M8 12h.01"></path><rect width="20" height="16" x="2" y="4" rx="2"></rect></svg><span data-lang="en">Keyboard Companion</span><span data-lang="zh">键盘陪伴</span></h3>
           <p data-lang="en">Reaches for the same key you press while typing. Adjust pet size, keyboard direction, and key sound effects.</p>
           <p data-lang="zh">实时跟着你敲击对应键帽。支持调整桌宠大小、键盘方向和按键音效。</p>
         </div>
         <div class="card">
-          <h3><span data-lang="en">Schedule Expressions</span><span data-lang="zh">日程表情管理</span></h3>
+          <h3><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days" aria-hidden="true" focusable="false"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg><span data-lang="en">Schedule Expressions</span><span data-lang="zh">日程表情管理</span></h3>
           <p data-lang="en">Set weekday and weekend presets so Bubuddy switches expressions from work to lunch and breaks automatically.</p>
           <p data-lang="zh">按工作日与周末预设时间表，让布布在不同时段自动切换对应动作和表情。</p>
         </div>
@@ -545,15 +594,15 @@
       <h2 data-lang="zh">界面预览</h2>
       <div class="shots">
         <figure class="shot">
-          <img src="https://raw.githubusercontent.com/meteordu/bubuddy/main/images/polish.png" alt="Bubuddy AI text polishing preview on macOS" loading="lazy">
+          <img src="assets/polish.png" width="1520" height="1052" alt="Bubuddy AI text polishing preview on macOS" loading="lazy">
           <figcaption><span data-lang="en">One-click AI polish and diff preview</span><span data-lang="zh">一键 AI 润色与原文对照预览</span></figcaption>
         </figure>
         <figure class="shot">
-          <img src="https://raw.githubusercontent.com/meteordu/bubuddy/main/images/companion.png" alt="Bubuddy desktop pet and schedule management on macOS" loading="lazy">
+          <img src="assets/companion.png" width="1284" height="1180" alt="Bubuddy desktop pet and schedule management on macOS" loading="lazy">
           <figcaption><span data-lang="en">Desktop pet, outfits, and schedule presets</span><span data-lang="zh">桌面宠物造型与日程表情管理</span></figcaption>
         </figure>
         <figure class="shot">
-          <img src="https://raw.githubusercontent.com/meteordu/bubuddy/main/images/onboarding-demo.png" alt="Bubuddy macOS onboarding demo" loading="lazy">
+          <img src="assets/onboarding-demo.png" width="1260" height="1048" alt="Bubuddy macOS onboarding demo" loading="lazy">
           <figcaption><span data-lang="en">Built-in onboarding draft demo</span><span data-lang="zh">内置新手引导示例草稿</span></figcaption>
         </figure>
       </div>
@@ -562,9 +611,18 @@
     <section>
       <h2 data-lang="en">Quick Install (CLI / AI Agent)</h2>
       <h2 data-lang="zh">快速安装（终端 / AI Agent）</h2>
-      <pre><code>(curl -fsSL https://cdn.jsdelivr.net/gh/meteordu/bubuddy@main/install.sh   || curl -fsSL https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh   || curl -fsSL https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh)   -o /tmp/bubuddy-install.sh
-bash /tmp/bubuddy-install.sh --check
-bash /tmp/bubuddy-install.sh</code></pre>
+      <ol class="install-steps" id="installSteps">
+        <li><span data-lang="en">Download the script</span><span data-lang="zh">下载脚本</span><pre tabindex="0"><code>(curl -fsSL https://cdn.jsdelivr.net/gh/meteordu/bubuddy@main/install.sh   || curl -fsSL https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh   || curl -fsSL https://raw.githubusercontent.com/meteordu/bubuddy/main/install.sh)   -o /tmp/bubuddy-install.sh</code></pre></li>
+        <li><span data-lang="en">Check before installing</span><span data-lang="zh">安装前检查</span><pre tabindex="0"><code>bash /tmp/bubuddy-install.sh --check</code></pre></li>
+        <li><span data-lang="en">Install</span><span data-lang="zh">安装</span><pre tabindex="0"><code>bash /tmp/bubuddy-install.sh</code></pre></li>
+      </ol>
+      <div class="install-actions" hidden>
+        <button type="button" id="copyInstall" class="copy-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span data-lang="en">Copy all commands</span><span data-lang="zh">复制全部命令</span>
+        </button>
+        <p class="install-feedback" role="status" aria-live="polite" id="installFeedback"></p>
+      </div>
       <div class="note">
         <span data-lang="en">Self-signed notice: the installer is locally self-signed and not Apple-notarized. Open <code>/Applications/bubuddy.app</code> and allow it in <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> if prompted. SHA-256 checksums are verified in <code>install.sh</code> against <code>SHA256SUMS</code>.</span>
         <span data-lang="zh">签名说明：安装包为本地自签名，尚未通过 Apple 公证。安装后打开 <code>/Applications/bubuddy.app</code>，如遇拦截请前往「系统设置 → 隐私与安全性」点击「仍要打开」。脚本会基于仓库 <code>SHA256SUMS</code> 进行校验。</span>
@@ -584,75 +642,97 @@ bash /tmp/bubuddy-install.sh</code></pre>
     (function () {
       var btn = document.getElementById('langToggle');
       var reduce = !document.documentElement.classList.contains('js-motion');
-      function setLang(lang) {
-        if (lang === 'zh') {
-          document.body.classList.add('zh');
-          document.documentElement.lang = 'zh-CN';
-          btn.textContent = 'English';
-        } else {
-          document.body.classList.remove('zh');
-          document.documentElement.lang = 'en';
-          btn.textContent = '中文';
+      var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var demo = document.getElementById('polishedExample');
+      var play = document.getElementById('playPolish');
+      var overlay = document.createElement('span');
+      overlay.className = 'demo-typing';
+      overlay.setAttribute('aria-hidden', 'true');
+      var demoFrame = 0;
+      function stopExample() {
+        cancelAnimationFrame(demoFrame);
+        demo.classList.remove('is-playing');
+        overlay.remove();
+      }
+      function syncMotion() {
+        stopExample();
+        play.hidden = motion.matches;
+        document.documentElement.classList.toggle('js-motion', !motion.matches && !reduce);
+      }
+      motion.addEventListener('change', syncMotion);
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) stopExample();
+      });
+      syncMotion();
+      play.addEventListener('click', function () {
+        stopExample();
+        if (motion.matches) return;
+        var lang = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
+        var text = Array.from(demo.querySelector('[data-lang="' + lang + '"]').textContent);
+        var start = performance.now();
+        overlay.textContent = '';
+        demo.append(overlay);
+        demo.classList.add('is-playing');
+        function type(now) {
+          var count = Math.min(text.length, Math.floor((now - start) * text.length / 920));
+          if (count === text.length) {
+            stopExample();
+            return;
+          }
+          overlay.textContent = text.slice(0, count).join('');
+          demoFrame = requestAnimationFrame(type);
         }
-        try { localStorage.setItem('bubuddy.lang', lang); } catch (e) {}
-        updateCopyLabel();
-      }
-      var saved = null;
-      try { saved = localStorage.getItem('bubuddy.lang'); } catch (e) {}
-      var initial = saved || (((navigator.language || '').toLowerCase().indexOf('zh') === 0) ? 'zh' : 'en');
-      setLang(initial);
-
-      function animateSwap(fromLang) {
-        if (reduce) return;
-        var selector = 'body.zh [data-lang="zh"], body:not(.zh) [data-lang="en"]';
-        var i = 0;
-        Array.prototype.forEach.call(document.querySelectorAll(selector), function (el) {
-          if (!el.offsetParent) return;
-          el.animate(
-            [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
-            { duration: 320, delay: Math.min(i++ * 18, 180), easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
-          );
-        });
-      }
-      btn.addEventListener('click', function () {
-        var next = document.body.classList.contains('zh') ? 'en' : 'zh';
-        setLang(next);
-        animateSwap(next);
+        demoFrame = requestAnimationFrame(type);
       });
 
-      // Copy button for the install snippet.
-      var pre = document.querySelector('pre');
-      var copyBtn = null;
-      function updateCopyLabel() {
-        if (!copyBtn) return;
-        var zh = document.body.classList.contains('zh');
-        copyBtn.setAttribute('aria-label', zh ? '复制安装命令' : 'Copy install commands');
-        if (!copyBtn.classList.contains('copied')) {
-          copyBtn.querySelector('span').textContent = zh ? '复制命令' : 'Copy';
+      var copyBtn = document.getElementById('copyInstall');
+      var feedback = document.getElementById('installFeedback');
+      var copyState = '';
+      var copying = false;
+      function updateCopyFeedback() {
+        var zh = document.documentElement.classList.contains('zh');
+        feedback.textContent = copyState === 'success'
+          ? (zh ? '已复制安装命令。' : 'Install commands copied.')
+          : copyState === 'error'
+            ? (zh ? '复制失败，可选中上面的命令手动复制。' : 'Could not copy. Select the commands above to copy them manually.')
+            : '';
+      }
+      copyBtn.parentElement.hidden = false;
+      copyBtn.addEventListener('click', async function () {
+        if (copying) return;
+        copying = true;
+        copyState = '';
+        updateCopyFeedback();
+        var commands = Array.from(document.querySelectorAll('#installSteps code'), function (code) {
+          return code.textContent;
+        }).join('\n');
+        try {
+          await navigator.clipboard.writeText(commands);
+          copyState = 'success';
+        } catch (error) {
+          copyState = 'error';
+        } finally {
+          copying = false;
+          updateCopyFeedback();
         }
-      }
-      if (pre && navigator.clipboard) {
-        copyBtn = document.createElement('button');
-        copyBtn.type = 'button';
-        copyBtn.className = 'copy-btn';
-        copyBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span></span>';
-        pre.appendChild(copyBtn);
-        var resetTimer = 0;
-        copyBtn.addEventListener('click', function () {
-          var text = (pre.querySelector('code') || pre).innerText;
-          navigator.clipboard.writeText(text).then(function () {
-            copyBtn.classList.add('copied');
-            copyBtn.querySelector('span').textContent = document.body.classList.contains('zh') ? '已复制' : 'Copied';
-            clearTimeout(resetTimer);
-            resetTimer = setTimeout(function () {
-              copyBtn.classList.remove('copied');
-              updateCopyLabel();
-            }, 1800);
-          }, function () {});
-        });
-      }
-      updateCopyLabel();
+      });
 
+      function setLang(lang) {
+        stopExample();
+        var zh = lang === 'zh';
+        document.documentElement.classList.toggle('zh', zh);
+        document.documentElement.lang = zh ? 'zh-CN' : 'en';
+        btn.textContent = zh ? 'English' : '中文';
+        document.getElementById('polishExample').setAttribute('aria-label', zh ? '润色示例' : 'Polishing example');
+        try { localStorage.setItem('bubuddy.lang', lang); } catch (error) {}
+        updateCopyFeedback();
+      }
+      btn.hidden = false;
+      setLang(document.documentElement.classList.contains('zh') ? 'zh' : 'en');
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.classList.contains('zh') ? 'en' : 'zh';
+        setLang(next);
+      });
       if (reduce) return;
 
       // Scroll progress indicator.
@@ -673,7 +753,7 @@ bash /tmp/bubuddy-install.sh</code></pre>
 
       // Scroll reveal with per-group stagger.
       var targets = Array.prototype.slice.call(document.querySelectorAll(
-        '.hero h1, .hero .lead, .hero .cta-row, .hero .meta, section > h2, .card, .shot, pre, .note, footer > div'
+        '.hero h1, .hero .lead, .hero .cta-row, .hero .meta, section > h2, .card, .shot, .note, footer > div'
       ));
       var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
@@ -695,7 +775,7 @@ bash /tmp/bubuddy-install.sh</code></pre>
       }
 
       // Pointer spotlight on cards.
-      var fine = window.matchMedia('(pointer: fine)').matches;
+      var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       if (fine) {
         Array.prototype.forEach.call(document.querySelectorAll('.card'), function (card) {
           var queued = false;
@@ -744,7 +824,7 @@ bash /tmp/bubuddy-install.sh</code></pre>
       // Ripple on buttons (React Bits style).
       Array.prototype.forEach.call(document.querySelectorAll('.btn'), function (el) {
         el.addEventListener('pointerdown', function (e) {
-          if (e.button !== 0) return;
+          if (motion.matches || e.button !== 0) return;
           var rect = el.getBoundingClientRect();
           var size = Math.max(rect.width, rect.height) * 1.2;
           var ripple = document.createElement('span');
