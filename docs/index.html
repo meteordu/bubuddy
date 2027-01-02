@@ -61,6 +61,9 @@
       --shadow-lift: 0 24px 56px -26px rgb(28 22 14 / 0.36), 0 0 0 1px rgb(28 22 14 / 0.08);
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
       --ease-mira: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-mira-rise: cubic-bezier(0.2, 0.7, 0.2, 1);
+      --ease-mira-ui: cubic-bezier(0.21, 0.47, 0.32, 0.98);
+      --ease-mira-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
       --ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
       --dur-1: 140ms;
       --dur-2: 220ms;
@@ -158,16 +161,21 @@
       min-height: 48px; padding: 0 22px; border-radius: 999px;
       border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
       font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer;
-      transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-2) var(--ease-out),
-        background-color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+      transition:
+        transform 160ms var(--ease-mira-spring),
+        box-shadow 180ms var(--ease-mira-ui),
+        background-color 160ms var(--ease-mira-ui),
+        border-color 160ms var(--ease-mira-ui),
+        color 160ms var(--ease-mira-ui);
     }
     .btn svg { width: 16px; height: 16px; flex: none; }
     .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
     .btn.sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
-    .btn:active { transform: scale(0.965); }
+    .btn:active { transform: scale(0.968); transition-duration: 100ms; }
     @media (hover: hover) and (pointer: fine) {
-      .btn:hover { box-shadow: var(--shadow-soft); border-color: var(--muted); }
-      .btn.primary:hover { box-shadow: var(--shadow-lift); border-color: var(--ink); }
+      .btn:hover { transform: translateY(-1.5px); box-shadow: var(--shadow-soft); border-color: var(--muted); }
+      .btn.primary:hover { transform: translateY(-1.5px); box-shadow: var(--shadow-lift); border-color: var(--ink); }
+      .btn:active { transform: scale(0.968) translateY(0); }
     }
     .btn.primary::after {
       content: ""; position: absolute; inset: -60% -40%; z-index: -1; pointer-events: none;
@@ -236,8 +244,16 @@
       border: 0; border-radius: 8px; background: transparent; color: var(--muted);
       font: inherit; font-size: 13.5px; font-weight: 500; box-shadow: none;
     }
-    .preview-controls .btn:hover { box-shadow: none; color: var(--ink); }
+    .preview-controls .btn:hover { transform: none; box-shadow: none; color: var(--ink); }
     .preview-controls [aria-pressed="true"] { background: transparent; color: var(--ink); font-weight: 600; border-color: transparent; }
+    .preview-sub {
+      margin: 0; min-height: 1.5em; color: var(--muted); font-size: 12.5px; text-align: center;
+    }
+    .preview-sub.is-swapping { animation: mira-caption-in 240ms var(--ease-mira) both; }
+    @keyframes mira-caption-in {
+      from { opacity: 0; transform: translateX(6px); }
+      to { opacity: 1; transform: none; }
+    }
     @media (prefers-color-scheme: dark) {
       .preview-controls::before {
         background: #2b2621;
@@ -271,11 +287,52 @@
         0 32px 68px -28px rgb(30 22 14 / 0.16);
     }
     .preview-window img { display: block; width: 100%; height: 100%; object-fit: contain; }
-    .preview-window.is-entering { animation: preview-panel-in 320ms var(--ease-mira) both; }
-    @keyframes preview-panel-in {
-      from { opacity: 0; transform: translateY(6px) scale(0.988); filter: blur(2px); }
+    .preview-window.is-entering[data-dir="next"] { animation: mira-slide-next 420ms var(--ease-mira) both; }
+    .preview-window.is-entering[data-dir="prev"] { animation: mira-slide-prev 420ms var(--ease-mira) both; }
+    @keyframes mira-slide-next {
+      from { opacity: 0; transform: translateX(36px) scale(0.968); filter: blur(2.5px); }
       to { opacity: 1; transform: none; filter: none; }
     }
+    @keyframes mira-slide-prev {
+      from { opacity: 0; transform: translateX(-36px) scale(0.968); filter: blur(2.5px); }
+      to { opacity: 1; transform: none; filter: none; }
+    }
+    .stage-arrow {
+      position: absolute; top: 50%; z-index: 3; display: none; place-items: center;
+      width: 38px; height: 38px; margin-top: -19px; padding: 0;
+      border: 1px solid var(--line-strong); border-radius: 50%;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      color: var(--ink-soft); cursor: pointer;
+      box-shadow: 0 4px 14px -6px rgb(28 22 14 / 0.22);
+      transition:
+        transform 180ms var(--ease-mira-spring),
+        border-color 140ms var(--ease-mira-ui),
+        background-color 140ms var(--ease-mira-ui),
+        color 140ms var(--ease-mira-ui);
+    }
+    .stage-arrow svg { width: 16px; height: 16px; }
+    .stage-arrow.prev { left: clamp(12px, 1.8vw, 24px); }
+    .stage-arrow.next { right: clamp(12px, 1.8vw, 24px); }
+    @media (min-width: 860px) { .stage-arrow { display: grid; } }
+    @media (hover: hover) and (pointer: fine) {
+      .stage-arrow.prev:hover { transform: translateX(-2.5px); border-color: var(--muted); background: var(--surface); color: var(--ink); }
+      .stage-arrow.next:hover { transform: translateX(2.5px); border-color: var(--muted); background: var(--surface); color: var(--ink); }
+      .stage-arrow:active { transform: scale(0.93); }
+    }
+    .stage-replay {
+      position: absolute; right: 14px; bottom: 14px; z-index: 3;
+      display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0;
+      border: 1px solid var(--line); border-radius: 50%;
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      color: var(--muted); cursor: pointer;
+      transition: transform 180ms var(--ease-mira-spring), color 140ms var(--ease-mira-ui), border-color 140ms var(--ease-mira-ui);
+    }
+    .stage-replay svg { width: 14px; height: 14px; }
+    @media (hover: hover) and (pointer: fine) {
+      .stage-replay:hover { color: var(--ink); border-color: var(--line-strong); transform: rotate(-28deg); }
+      .stage-replay:active { transform: rotate(-90deg) scale(0.92); }
+    }
+    @media (max-width: 600px) { .stage-replay { right: 10px; bottom: 10px; width: 28px; height: 28px; } }
     @media (min-width: 601px) {
       .preview-stage { --stage-content-h: clamp(380px, 42vw, 500px); }
       .preview-window { width: min(100%, calc(var(--stage-content-h) * 1.5)); aspect-ratio: 1080 / 720; }
@@ -288,6 +345,13 @@
       width: clamp(68px, 12.5vw, 156px); pointer-events: none;
       transform-origin: bottom center;
       filter: drop-shadow(0 12px 18px rgb(42 28 16 / 0.18));
+    }
+    .preview-character.is-reacting { animation: preview-pet-react 520ms var(--ease-mira-spring) both; }
+    @keyframes preview-pet-react {
+      0%, 100% { transform: none; }
+      25% { transform: translateY(2px) rotate(-2deg) scale(1.035, 0.955); }
+      55% { transform: translateY(-7px) rotate(2.8deg) scale(0.975, 1.038); }
+      82% { transform: translateY(1px) rotate(-0.8deg) scale(1.01, 0.99); }
     }
     @media (max-width: 600px) {
       .preview-stage { --settings-preview-ratio: 390 / 445; min-height: 0; align-items: start; padding: 62px 24px 24px; }
@@ -329,18 +393,32 @@
       background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
       box-shadow: var(--shadow-border); overflow: hidden;
     }
-    .demo-top { display: flex; align-items: center; gap: 8px; padding: 11px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-    .demo-top .dot { width: 8px; height: 8px; border-radius: 3px; background: #07c160; }
+    .demo-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .demo-top .dot { width: 8px; height: 8px; border-radius: 3px; background: #07c160; transition: background-color 180ms var(--ease-mira-ui); }
+    .demo-card[data-scene="prompt"] .demo-top .dot { background: var(--warm); }
+    .demo-modes {
+      display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+      border: 1px solid var(--line); border-radius: 8px; background: var(--field);
+    }
+    .demo-modes button {
+      min-height: 26px; padding: 0 10px; border: 0; border-radius: 6px;
+      background: transparent; color: var(--muted); font: inherit; font-size: 12px; font-weight: 500;
+      cursor: pointer; transition: color 160ms var(--ease-mira-ui), background-color 160ms var(--ease-mira-ui), transform 130ms var(--ease-mira-spring);
+    }
+    .demo-modes button[aria-pressed="true"] {
+      background: var(--surface); color: var(--ink); font-weight: 600;
+      box-shadow: 0 1px 2px rgb(28 22 14 / 0.1);
+    }
     .demo-top .grow { flex: 1; }
     .demo-top .demo-kbd {
       display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
       border: 1px solid var(--line-strong); border-radius: 6px;
       background: var(--surface); color: var(--ink-soft); font-size: 11px; font-weight: 500;
       box-shadow: 0 1.5px 0 var(--line-strong);
-      transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out), background-color 140ms var(--ease-out);
+      transition: transform 110ms var(--ease-out), box-shadow 110ms var(--ease-out), background-color 140ms var(--ease-out);
     }
     .demo-top .demo-kbd.is-pressed {
-      transform: translateY(1.5px) scale(0.96);
+      transform: translateY(1.5px) scale(0.95);
       box-shadow: 0 0 0 var(--line-strong);
       background: var(--warm-soft);
       border-color: var(--warm);
@@ -348,18 +426,31 @@
     }
     .demo-top .tag { padding: 1px 7px; border: 1px solid var(--line); border-radius: 5px; font-size: 10.5px; }
     .demo-body { display: grid; gap: 0; }
+    .demo-body.is-switching { animation: mira-mode-in 340ms var(--ease-mira) both; }
+    @keyframes mira-mode-in {
+      from { opacity: 0.35; transform: scale(0.986); filter: blur(2px); }
+      to { opacity: 1; transform: none; filter: none; }
+    }
     .demo-block { padding: 16px 18px; min-width: 0; }
     .demo-block + .demo-block { border-top: 1px solid var(--line); background: var(--field); }
     .demo-label { display: flex; align-items: center; gap: 8px; margin: 0 0 7px; color: var(--muted); font-size: 12px; }
     .demo-label .badge {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 2px 8px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 9px; border-radius: 999px;
       background: color-mix(in srgb, var(--ok) 12%, transparent);
       color: var(--ok); font-size: 11px; font-weight: 500;
-      transition: transform 220ms var(--ease-out), background-color 220ms var(--ease-out);
+      transition: transform 240ms var(--ease-mira-spring), background-color 180ms var(--ease-mira-ui), color 180ms var(--ease-mira-ui);
     }
-    .demo-label .badge.is-verified { transform: scale(1.04); }
-    .demo-line { position: relative; margin: 0; font-size: 14.5px; line-height: 1.7; overflow-wrap: anywhere; }
+    .demo-label .badge.is-busy { background: var(--ink); color: var(--bg); }
+    .demo-label .badge.is-verified { transform: scale(1.06); }
+    .demo-spin {
+      display: none; width: 10px; height: 10px; border-radius: 50%;
+      border: 1.5px solid color-mix(in srgb, currentColor 28%, transparent);
+      border-top-color: currentColor; animation: demo-spin 720ms linear infinite;
+    }
+    .demo-label .badge.is-busy .demo-spin { display: inline-block; }
+    @keyframes demo-spin { to { transform: rotate(360deg); } }
+    .demo-line { position: relative; margin: 0; font-size: 14.5px; line-height: 1.7; overflow-wrap: anywhere; white-space: pre-line; }
     .demo-orig-hl {
       padding: 1px 2px; border-radius: 3px;
       background-image: linear-gradient(var(--warm-soft), var(--warm-soft));
@@ -476,9 +567,19 @@
     }
     .icon-swap > [data-current="false"] { opacity: 0; transform: scale(0.35); filter: blur(2px); }
     .icon-swap .icon-check { color: #7bd89b; }
+    .icon-swap .icon-check path {
+      stroke-dasharray: 28; stroke-dashoffset: 28;
+      transition: stroke-dashoffset 280ms var(--ease-mira) 50ms;
+    }
+    .icon-swap .icon-check[data-current="true"] path { stroke-dashoffset: 0; }
     .copy-btn:active { transform: scale(0.97); }
     @media (hover: hover) and (pointer: fine) { .copy-btn:hover { background: #241f18; border-color: #4a4237; } }
     .install-feedback { margin: 0; color: #a99f90; font-size: 12.5px; }
+    .install-feedback.is-pop { animation: mira-pop 240ms var(--ease-mira-spring) both; }
+    @keyframes mira-pop {
+      from { opacity: 0; transform: translateY(4px) scale(0.96); }
+      to { opacity: 1; transform: none; }
+    }
     .note {
       margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
       color: var(--muted); font-size: 13px; background: var(--surface);
@@ -495,26 +596,35 @@
       letter-spacing: -0.05em; font-weight: 650; color: var(--ink); opacity: 0.09; user-select: none;
     }
 
-    /* ---- Motion ------------------------------------------------------- */
-    html.js-motion [data-reveal] { opacity: 0; transform: translate3d(0, 18px, 0); }
+    /* ---- Motion (aligned with Mira timing & easing grammar) ----------- */
+    html.js-motion [data-reveal] { opacity: 0; transform: translate3d(0, 16px, 0); }
+    html.js-motion .section-head[data-reveal] {
+      opacity: 0; transform: perspective(520px) rotateX(-14deg) translateY(14px); transform-origin: 50% 100%;
+    }
     html.js-motion .is-in {
       opacity: 1; transform: none;
-      transition: opacity 560ms var(--ease-soft), transform 560ms var(--ease-soft);
+      transition: opacity 560ms var(--ease-mira), transform 580ms var(--ease-mira);
       transition-delay: var(--reveal-delay, 0ms);
     }
-    html.js-motion .display .line > span[data-lang] { transform: translateY(108%); }
-    html.js-motion .display.is-in .line > span[data-lang] {
-      transform: none;
-      transition: transform 760ms var(--ease-soft);
+    /* Mira Hero blur-rise stagger: 700ms cubic-bezier(.2,.7,.2,1), 0 / 140 / 220 / 300 / 360 / 420ms */
+    @keyframes mira-rise {
+      from { opacity: 0; transform: translateY(14px); filter: blur(8px); }
+      to { opacity: 1; transform: none; filter: none; }
     }
-    html.js-motion .display.is-in .line:nth-child(1) > span[data-lang] { transition-delay: 40ms; }
-    html.js-motion .display.is-in .line:nth-child(2) > span[data-lang] { transition-delay: 110ms; }
-    html.js-motion .display.is-in .line:nth-child(3) > span[data-lang] { transition-delay: 180ms; }
-    html.js-motion .hero-visual { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.99); }
-    html.js-motion .hero-visual.is-in {
-      opacity: 1; transform: none;
-      transition: opacity 720ms var(--ease-soft), transform 720ms var(--ease-soft);
-      transition-delay: 140ms;
+    html.js-motion .display .line,
+    html.js-motion .hero-copy .lead,
+    html.js-motion .hero-copy .cta,
+    html.js-motion .hero-copy .meta,
+    html.js-motion .hero-visual { opacity: 0; }
+    html.js-motion .hero-copy.is-in .display .line:nth-child(1) { animation: mira-rise 700ms var(--ease-mira-rise) 0ms both; }
+    html.js-motion .hero-copy.is-in .display .line:nth-child(2) { animation: mira-rise 700ms var(--ease-mira-rise) 140ms both; }
+    html.js-motion .hero-copy.is-in .lead { animation: mira-rise 700ms var(--ease-mira-rise) 220ms both; }
+    html.js-motion .hero-copy.is-in .cta { animation: mira-rise 700ms var(--ease-mira-rise) 300ms both; }
+    html.js-motion .hero-copy.is-in .meta { animation: mira-rise 700ms var(--ease-mira-rise) 360ms both; }
+    html.js-motion .hero-visual.is-in { animation: mira-rise 700ms var(--ease-mira-rise) 420ms both; }
+    html.js-motion .hero-copy.is-in .display-underline path {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 680ms var(--ease-mira) 340ms;
     }
     html.js-motion .keycaps span:nth-child(2) { animation: key 3.4s var(--ease-out) 600ms infinite; }
     html.js-motion .keycaps span:nth-child(4) { animation: key 3.4s var(--ease-out) 2200ms infinite; }
@@ -533,11 +643,11 @@
     .scroll-progress span { display: block; height: 100%; background: var(--warm); transform: scaleX(0); transform-origin: 0 50%; opacity: 0.9; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-      html.js-motion [data-reveal], html.js-motion .hero-visual { opacity: 1; transform: none; }
-      html.js-motion .display .line > span[data-lang] { transform: none; }
+      html.js-motion [data-reveal], html.js-motion .hero-visual,
+      html.js-motion .display .line, html.js-motion .hero-copy .lead,
+      html.js-motion .hero-copy .cta, html.js-motion .hero-copy .meta { opacity: 1; transform: none; filter: none; }
       html.js-motion .display-underline path { stroke-dashoffset: 0; transition: none; }
-      .preview-controls::before, .icon-swap > svg, .demo-orig-hl, .demo-line mark { transition: none !important; }
-      .btn:active, .copy-btn:active { transform: none; }
+      .btn:active, .copy-btn:active, .btn:hover, .stage-arrow:hover { transform: none; }
       .plate:hover, .plate:hover img { transform: none; }
       .btn.primary:hover::after { display: none; }
     }
@@ -613,8 +723,12 @@
               <button class="btn" type="button" aria-pressed="true" aria-controls="previewSettings"><span data-lang="en">Pet settings</span><span data-lang="zh">桌宠设置</span></button>
               <button class="btn" type="button" aria-pressed="false" aria-controls="previewPolish"><span data-lang="en">AI polishing</span><span data-lang="zh">AI 润色</span></button>
             </div>
+            <p class="preview-sub" id="previewSub"><span data-lang="en">Live character, size &amp; opacity preview with quick jumps</span><span data-lang="zh">角色、大小与透明度实时预览，分组一键直达</span></p>
           </div>
           <div class="preview-stage">
+            <button type="button" class="stage-arrow prev" id="stagePrev" aria-label="上一个预览" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
             <picture class="preview-window" id="previewSettings">
               <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/candidate/settings-narrow-dark.png" width="390" height="445">
               <source media="(max-width: 600px)" srcset="assets/candidate/settings-narrow.png" width="390" height="445">
@@ -624,7 +738,13 @@
             <div class="preview-window polish-preview" id="previewPolish" hidden>
               <img src="assets/candidate/polish-result.png" width="760" height="760" alt="Bubuddy polishing panel showing the original text beside the revised result">
             </div>
-            <img class="preview-character" src="assets/candidate/companion.webp" alt="" aria-hidden="true">
+            <img class="preview-character" id="previewCharacter" src="assets/candidate/companion.webp" alt="" aria-hidden="true">
+            <button type="button" class="stage-arrow next" id="stageNext" aria-label="下一个预览" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button type="button" class="stage-replay" id="replayHero" aria-label="重播动效" title="重播动效" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
           </div>
         </figure>
       </div>
@@ -642,27 +762,30 @@
         <h2 id="featuresTitle"><span data-lang="en">Four things, one small app</span><span data-lang="zh">四件事，一个小应用</span></h2>
         <p><span data-lang="en">Each one removes a step you would otherwise do by hand.</span><span data-lang="zh">每一件，都替你省掉一步手动操作。</span></p>
       </div>
-      <div class="demo-card" role="group" aria-label="Polishing example" id="polishExample">
+      <div class="demo-card" role="group" aria-label="Polishing example" id="polishExample" data-scene="reply">
           <div class="demo-top">
             <span class="dot" aria-hidden="true"></span>
-            <span data-lang="en">WeChat · replying to a client</span>
-            <span data-lang="zh">微信 · 回复客户</span>
+            <span id="demoAppTitle"><span data-lang="en">WeChat · replying to a client</span><span data-lang="zh">微信 · 回复客户</span></span>
+            <div class="demo-modes" role="group" aria-label="Demo scenario" id="demoModes" hidden>
+              <button type="button" data-scene="reply" aria-pressed="true"><span data-lang="en">Polish reply</span><span data-lang="zh">把话说顺</span></button>
+              <button type="button" data-scene="prompt" aria-pressed="false"><span data-lang="en">Prompt struct</span><span data-lang="zh">发给 AI</span></button>
+            </div>
             <span class="grow"></span>
             <span class="demo-kbd" id="demoKbd"><span data-lang="en">Double-tap Control</span><span data-lang="zh">双击 Control</span></span>
             <span class="tag"><span data-lang="en">Example</span><span data-lang="zh">示例</span></span>
           </div>
-          <div class="demo-body">
+          <div class="demo-body" id="demoBody">
             <div class="demo-block">
               <p class="demo-label"><span data-lang="en">Original</span><span data-lang="zh">原文</span></p>
               <p class="demo-line"><span class="demo-orig-hl" id="demoOrigEn" data-lang="en">So, I’ll try to get you the proposal by Friday, but the quote still needs the supplier.</span><span class="demo-orig-hl" id="demoOrigZh" data-lang="zh">那个，方案我尽量周五前发你，报价还得等供应商确认。</span></p>
             </div>
             <div class="demo-block">
-              <p class="demo-label"><span data-lang="en">Polished</span><span data-lang="zh">润色后</span><span class="badge" id="demoBadge"><span data-lang="en">facts kept</span><span data-lang="zh">原意保留</span></span></p>
+              <p class="demo-label"><span data-lang="en">Polished</span><span data-lang="zh">润色后</span><span class="badge" id="demoBadge"><i class="demo-spin" aria-hidden="true"></i><span id="demoBadgeText"><span data-lang="en">facts kept</span><span data-lang="zh">原意保留</span></span></span></p>
               <p class="demo-line" id="polishedExample"><span data-lang="en">I’ll <mark>aim to send the proposal by Friday</mark>. The <mark>quote still needs supplier confirmation</mark>.</span><span data-lang="zh">方案我会<mark>尽量在周五前</mark>发给你。<mark>报价还需等供应商确认</mark>。</span></p>
             </div>
           </div>
           <div class="demo-foot">
-            <p><span data-lang="en">Friday is the target. The quote is pending.</span><span data-lang="zh">尽量周五前发，报价仍待确认。</span></p>
+            <p id="demoFootNote"><span data-lang="en">Friday is the target. The quote is pending.</span><span data-lang="zh">尽量周五前发，报价仍待确认。</span></p>
             <button type="button" class="btn" id="playPolish" hidden>
               <span data-lang="en">Play example</span><span data-lang="zh">播放演示</span>
             </button>
@@ -729,11 +852,14 @@
           <figcaption><span class="n">01</span><span data-lang="en">Polish in place, then compare before replacing</span><span data-lang="zh">就地润色，替换前先对照</span></figcaption>
         </figure>
         <figure class="plate" data-reveal>
-          <img src="assets/candidate/settings-light.png" width="1080" height="720" alt="Bubuddy desktop pet appearance, window and keyboard settings" loading="lazy" decoding="async">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/candidate/settings-dark.png">
+            <img src="assets/candidate/settings-light.png" width="1080" height="720" alt="Bubuddy desktop pet appearance, window and keyboard settings" loading="lazy" decoding="async">
+          </picture>
           <figcaption><span class="n">02</span><span data-lang="en">Appearance, window and keyboard settings</span><span data-lang="zh">外观、窗口与键盘设置</span></figcaption>
         </figure>
         <figure class="plate wide" data-reveal>
-          <img src="assets/onboarding-demo.png" width="1260" height="1048" alt="Bubuddy first-run guide with a built-in offline example" loading="lazy" decoding="async">
+          <img src="assets/candidate/onboarding-demo.png" width="1260" height="928" alt="Bubuddy first-run guide with a built-in offline example" loading="lazy" decoding="async">
           <figcaption><span class="n">03</span><span data-lang="en">First run: a built-in example, no key required</span><span data-lang="zh">首次打开：内置示例，无需密钥</span></figcaption>
         </figure>
       </div>
@@ -798,53 +924,168 @@
       overlay.setAttribute('aria-hidden', 'true');
 
       var demoTimer = 0;
+      var demoTimer2 = 0;
+      var demoCard = document.getElementById('polishExample');
+      var demoBody = document.getElementById('demoBody');
+      var demoModes = document.getElementById('demoModes');
+      var demoAppTitle = document.getElementById('demoAppTitle');
+      var demoFootNote = document.getElementById('demoFootNote');
       var demoKbd = document.getElementById('demoKbd');
       var demoBadge = document.getElementById('demoBadge');
+      var demoBadgeText = document.getElementById('demoBadgeText');
       var demoOrigZh = document.getElementById('demoOrigZh');
       var demoOrigEn = document.getElementById('demoOrigEn');
+      var activeScene = 'reply';
+
+      var DEMO_SCENES = {
+        reply: {
+          titleZh: '微信 · 回复客户',
+          titleEn: 'WeChat · replying to a client',
+          origZh: '那个，方案我尽量周五前发你，报价还得等供应商确认。',
+          origEn: 'So, I’ll try to get you the proposal by Friday, but the quote still needs the supplier.',
+          polishedZhHtml: '方案我会<mark>尽量在周五前</mark>发给你。<mark>报价还需等供应商确认</mark>。',
+          polishedEnHtml: 'I’ll <mark>aim to send the proposal by Friday</mark>. The <mark>quote still needs supplier confirmation</mark>.',
+          footZh: '尽量周五前发，报价仍待确认。',
+          footEn: 'Friday is the target. The quote is pending.'
+        },
+        prompt: {
+          titleZh: '发给 AI · 提示词整理',
+          titleEn: 'Prompt · structured for AI',
+          origZh: '帮我写个周报。这周改了登录流程，修了三个 bug，周四要上线，不超过 300 字。',
+          origEn: 'Write my weekly update: redesigned login, fixed 3 bugs, shipping Thursday, keep under 300 words.',
+          polishedZhHtml: '请帮我整理本周周报：\n背景：完成登录流程改版，修复 <mark>3 个问题</mark>，计划<mark>周四上线</mark>。\n要求：简明清晰，<mark>不超过 300 字</mark>。',
+          polishedEnHtml: 'Draft a weekly update:\nContext: redesigned login flow, fixed <mark>3 bugs</mark>, shipping <mark>Thursday</mark>.\nConstraint: concise, <mark>under 300 words</mark>.',
+          footZh: '3 个问题、周四上线与 300 字上限全部原样锁定。',
+          footEn: '3 bugs, Thursday ship date, and 300-word limit all locked.'
+        }
+      };
+
+      function setBadgeIdle() {
+        if (!demoBadge || !demoBadgeText) return;
+        demoBadge.classList.remove('is-busy', 'is-verified');
+        demoBadgeText.innerHTML = '<span data-lang="en">facts kept</span><span data-lang="zh">原意保留</span>';
+      }
 
       function stopExample() {
         cancelAnimationFrame(demoFrame);
         clearTimeout(demoTimer);
+        clearTimeout(demoTimer2);
         demo.classList.remove('is-playing', 'is-revealing-marks');
         if (demoKbd) demoKbd.classList.remove('is-pressed');
-        if (demoBadge) demoBadge.classList.remove('is-verified');
         if (demoOrigZh) demoOrigZh.classList.remove('is-selected');
         if (demoOrigEn) demoOrigEn.classList.remove('is-selected');
+        setBadgeIdle();
         overlay.remove();
       }
 
-      var previewControls = document.querySelector('.preview-controls');
-      var previewButtons = Array.from(previewControls.querySelectorAll('button'));
-      previewControls.hidden = false;
-      previewButtons.forEach(function (button, idx) {
-        button.addEventListener('click', function () {
-          if (button.getAttribute('aria-pressed') === 'true') return;
-          previewControls.dataset.active = String(idx);
-          previewButtons.forEach(function (item) {
-            var active = item === button;
-            item.setAttribute('aria-pressed', String(active));
-            var panel = document.getElementById(item.getAttribute('aria-controls'));
-            panel.classList.remove('is-entering');
-            panel.hidden = !active;
-            if (active && !motion.matches) {
-              void panel.offsetWidth;
-              panel.classList.add('is-entering');
-            }
+      function renderScene(sceneKey, animateSwitch) {
+        stopExample();
+        activeScene = DEMO_SCENES[sceneKey] ? sceneKey : 'reply';
+        var s = DEMO_SCENES[activeScene];
+        if (demoCard) demoCard.dataset.scene = activeScene;
+        if (demoAppTitle) demoAppTitle.innerHTML = '<span data-lang="en">' + s.titleEn + '</span><span data-lang="zh">' + s.titleZh + '</span>';
+        if (demoOrigEn) demoOrigEn.textContent = s.origEn;
+        if (demoOrigZh) demoOrigZh.textContent = s.origZh;
+        demo.innerHTML = '<span data-lang="en">' + s.polishedEnHtml + '</span><span data-lang="zh">' + s.polishedZhHtml + '</span>';
+        if (demoFootNote) demoFootNote.innerHTML = '<span data-lang="en">' + s.footEn + '</span><span data-lang="zh">' + s.footZh + '</span>';
+        if (demoModes) {
+          Array.prototype.forEach.call(demoModes.querySelectorAll('button'), function (b) {
+            b.setAttribute('aria-pressed', String(b.dataset.scene === activeScene));
+          });
+        }
+        if (animateSwitch && !motion.matches && demoBody) {
+          demoBody.classList.remove('is-switching');
+          void demoBody.offsetWidth;
+          demoBody.classList.add('is-switching');
+        }
+      }
+
+      if (demoModes) {
+        demoModes.hidden = false;
+        Array.prototype.forEach.call(demoModes.querySelectorAll('button'), function (b) {
+          b.addEventListener('click', function () {
+            if (b.dataset.scene === activeScene) return;
+            renderScene(b.dataset.scene, true);
           });
         });
+      }
+
+      var PREVIEW_SUBS = [
+        { zh: '角色、大小与透明度实时预览，分组一键直达', en: 'Live character, size & opacity preview with quick jumps' },
+        { zh: '三档力度、逐句红绿对照，数字日期锁死不改', en: 'Three polish depths with inline diff and locked facts' }
+      ];
+      var previewControls = document.querySelector('.preview-controls');
+      var previewButtons = Array.from(previewControls.querySelectorAll('button'));
+      var previewSub = document.getElementById('previewSub');
+      var previewChar = document.getElementById('previewCharacter');
+      var stagePrev = document.getElementById('stagePrev');
+      var stageNext = document.getElementById('stageNext');
+      var replayHero = document.getElementById('replayHero');
+      var activePreviewIdx = 0;
+
+      function switchPreview(targetIdx, explicitDir) {
+        var nextIdx = (targetIdx + previewButtons.length) % previewButtons.length;
+        if (nextIdx === activePreviewIdx) return;
+        var dir = explicitDir || (nextIdx > activePreviewIdx ? 'next' : 'prev');
+        activePreviewIdx = nextIdx;
+        previewControls.dataset.active = String(nextIdx);
+        previewButtons.forEach(function (item, i) {
+          var active = i === nextIdx;
+          item.setAttribute('aria-pressed', String(active));
+          var panel = document.getElementById(item.getAttribute('aria-controls'));
+          panel.classList.remove('is-entering');
+          delete panel.dataset.dir;
+          panel.hidden = !active;
+          if (active && !motion.matches) {
+            panel.dataset.dir = dir;
+            void panel.offsetWidth;
+            panel.classList.add('is-entering');
+          }
+        });
+        if (previewSub) {
+          var sub = PREVIEW_SUBS[nextIdx];
+          previewSub.innerHTML = '<span data-lang="en">' + sub.en + '</span><span data-lang="zh">' + sub.zh + '</span>';
+          if (!motion.matches) {
+            previewSub.classList.remove('is-swapping');
+            void previewSub.offsetWidth;
+            previewSub.classList.add('is-swapping');
+          }
+        }
+        if (previewChar && !motion.matches) {
+          previewChar.classList.remove('is-reacting');
+          void previewChar.offsetWidth;
+          previewChar.classList.add('is-reacting');
+        }
+      }
+
+      previewControls.hidden = false;
+      previewButtons.forEach(function (button, idx) {
+        button.addEventListener('click', function () { switchPreview(idx); });
       });
+      if (stagePrev) {
+        stagePrev.hidden = false;
+        stagePrev.addEventListener('click', function () { switchPreview(activePreviewIdx - 1, 'prev'); });
+      }
+      if (stageNext) {
+        stageNext.hidden = false;
+        stageNext.addEventListener('click', function () { switchPreview(activePreviewIdx + 1, 'next'); });
+      }
 
       var copyState = '';
       var copying = false;
       var feedback = document.getElementById('installFeedback');
-      function updateCopyFeedback() {
+      function updateCopyFeedback(pop) {
         var zh = root.classList.contains('zh');
         feedback.textContent = copyState === 'success'
           ? (zh ? '已复制安装命令。' : 'Install commands copied.')
           : copyState === 'error'
             ? (zh ? '复制失败，可选中上面的命令手动复制。' : 'Could not copy. Select the commands above to copy them manually.')
             : '';
+        if (pop && copyState && !motion.matches) {
+          feedback.classList.remove('is-pop');
+          void feedback.offsetWidth;
+          feedback.classList.add('is-pop');
+        }
       }
 
       function setLang(lang) {
@@ -854,8 +1095,14 @@
         root.lang = zh ? 'zh-CN' : 'en';
         btn.textContent = zh ? 'English' : '中文';
         document.getElementById('polishExample').setAttribute('aria-label', zh ? '润色示例' : 'Polishing example');
+        if (stagePrev) stagePrev.setAttribute('aria-label', zh ? '上一个预览' : 'Previous preview');
+        if (stageNext) stageNext.setAttribute('aria-label', zh ? '下一个预览' : 'Next preview');
+        if (replayHero) {
+          replayHero.setAttribute('aria-label', zh ? '重播动效' : 'Replay entrance');
+          replayHero.title = zh ? '重播动效' : 'Replay entrance';
+        }
         try { localStorage.setItem('bubuddy.lang', lang); } catch (error) {}
-        updateCopyFeedback();
+        updateCopyFeedback(false);
       }
 
       btn.hidden = false;
@@ -864,10 +1111,11 @@
         setLang(root.classList.contains('zh') ? 'en' : 'zh');
       });
 
-      // Demo playback: types the polished line, then returns to the static state.
+      // Demo playback: 5-beat Mira/Doubao sequence (select -> double-tap Control -> busy pill -> stream -> Rough Notation marks).
       function syncMotion() {
         stopExample();
         play.hidden = motion.matches;
+        if (replayHero) replayHero.hidden = motion.matches;
       }
       if (motion.addEventListener) motion.addEventListener('change', syncMotion);
       syncMotion();
@@ -886,38 +1134,56 @@
         demo.append(overlay);
         demo.classList.add('is-playing');
         if (orig) orig.classList.add('is-selected');
+        // Beat 1->2: Double-tap Control keycap
         demoTimer = window.setTimeout(function () {
           if (demoKbd) demoKbd.classList.add('is-pressed');
-          demoTimer = window.setTimeout(function () {
+          demoTimer2 = window.setTimeout(function () {
             if (demoKbd) demoKbd.classList.remove('is-pressed');
-            var start = performance.now();
-            function type(now) {
-              var count = Math.min(text.length, Math.floor((now - start) * text.length / 820));
-              if (count >= text.length) {
-                demo.classList.remove('is-playing');
-                overlay.remove();
-                demo.classList.add('is-revealing-marks');
-                requestAnimationFrame(function () {
-                  requestAnimationFrame(function () {
-                    demo.classList.remove('is-revealing-marks');
-                    if (demoBadge) demoBadge.classList.add('is-verified');
-                    demoTimer = window.setTimeout(function () {
-                      if (orig) orig.classList.remove('is-selected');
-                      if (demoBadge) demoBadge.classList.remove('is-verified');
-                    }, 900);
-                  });
-                });
-                return;
+            demoTimer = window.setTimeout(function () {
+              if (demoKbd) demoKbd.classList.add('is-pressed');
+              // Beat 3: Busy status pill
+              if (demoBadge && demoBadgeText) {
+                demoBadge.classList.add('is-busy');
+                demoBadgeText.innerHTML = '<span data-lang="en">polishing…</span><span data-lang="zh">润色中…</span>';
               }
-              overlay.textContent = text.slice(0, count).join('');
-              demoFrame = requestAnimationFrame(type);
-            }
-            demoFrame = requestAnimationFrame(type);
-          }, 180);
-        }, 280);
+              demoTimer2 = window.setTimeout(function () {
+                if (demoKbd) demoKbd.classList.remove('is-pressed');
+                // Beat 4: Stream polished characters
+                var start = performance.now();
+                function type(now) {
+                  var count = Math.min(text.length, Math.floor((now - start) * text.length / 760));
+                  if (count >= text.length) {
+                    demo.classList.remove('is-playing');
+                    overlay.remove();
+                    demo.classList.add('is-revealing-marks');
+                    if (demoBadge && demoBadgeText) {
+                      demoBadge.classList.remove('is-busy');
+                      demoBadgeText.innerHTML = '<span data-lang="en">facts verified</span><span data-lang="zh">原意已核验</span>';
+                    }
+                    // Beat 5: Draw Rough Notation underlines + spring verified badge
+                    requestAnimationFrame(function () {
+                      requestAnimationFrame(function () {
+                        demo.classList.remove('is-revealing-marks');
+                        if (demoBadge) demoBadge.classList.add('is-verified');
+                        demoTimer = window.setTimeout(function () {
+                          if (orig) orig.classList.remove('is-selected');
+                          setBadgeIdle();
+                        }, 1100);
+                      });
+                    });
+                    return;
+                  }
+                  overlay.textContent = text.slice(0, count).join('');
+                  demoFrame = requestAnimationFrame(type);
+                }
+                demoFrame = requestAnimationFrame(type);
+              }, 160);
+            }, 130);
+          }, 120);
+        }, 260);
       });
 
-      // Copy the install commands with contextual icon swap.
+      // Copy the install commands with Mira checkmark stroke-draw & toast pop.
       var copyBtn = document.getElementById('copyInstall');
       var copyIcon = copyBtn.querySelector('.icon-copy');
       var checkIcon = copyBtn.querySelector('.icon-check');
@@ -930,7 +1196,7 @@
         if (copying) return;
         copying = true;
         copyState = '';
-        updateCopyFeedback();
+        updateCopyFeedback(false);
         var commands = Array.prototype.map.call(document.querySelectorAll('#installSteps code'), function (code) {
           return code.textContent;
         }).join('\n');
@@ -945,7 +1211,7 @@
           setCopyIcon(false);
         } finally {
           copying = false;
-          updateCopyFeedback();
+          updateCopyFeedback(true);
         }
       });
 
@@ -976,7 +1242,7 @@
             var siblings = targets.filter(function (t) {
               return t.parentElement === el.parentElement && !t.classList.contains('seen');
             });
-            el.style.setProperty('--reveal-delay', Math.min(Math.max(0, siblings.indexOf(el)), 4) * 60 + 'ms');
+            el.style.setProperty('--reveal-delay', Math.min(Math.max(0, siblings.indexOf(el)), 4) * 55 + 'ms');
             el.classList.add('seen', 'is-in');
             io.unobserve(el);
           });
@@ -986,11 +1252,27 @@
         targets.forEach(function (t) { t.classList.add('seen', 'is-in'); });
       }
 
-      // Hero: headline lines and the demo card enter together.
-      var heroBits = [document.getElementById('heroTitle'), document.querySelector('.hero-visual')];
-      requestAnimationFrame(function () {
-        heroBits.forEach(function (el) { if (el) el.classList.add('is-in'); });
-      });
+      // Hero: Mira blur-rise cascade + corner replay button.
+      var heroCopy = document.querySelector('.hero-copy');
+      var heroVisual = document.querySelector('.hero-visual');
+      function playHeroEntrance() {
+        if (heroCopy) heroCopy.classList.remove('is-in');
+        if (heroVisual) heroVisual.classList.remove('is-in');
+        if (previewChar) previewChar.classList.remove('is-reacting');
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            if (heroCopy) heroCopy.classList.add('is-in');
+            if (heroVisual) heroVisual.classList.add('is-in');
+          });
+        });
+      }
+      playHeroEntrance();
+      if (replayHero) {
+        replayHero.addEventListener('click', function () {
+          if (motion.matches) return;
+          playHeroEntrance();
+        });
+      }
 
       // Pointer spotlight-free hover is CSS; ripple on primary download button.
       Array.prototype.forEach.call(document.querySelectorAll('.btn'), function (el) {
